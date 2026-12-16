@@ -423,25 +423,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
     }
   }
 
-  // 4) Rune upgrades whose materials are ready
-  for (const r of RUNES) {
-    if (hasMaterialsForRuneUpgrade(state, r.id)) {
-      const nextR = RUNE_BY_ID[r.upgradeTo!];
-      list.push({
-        kind: 'rune_upgrade',
-        targetId: String(r.id),
-        label: `符文升级 → ${nextR.nameZh} (#${nextR.id})`,
-        subLabel: `${r.nameZh} ×${r.upgradeCount}`,
-        icon: nextR.icon,
-        timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
-        canCraft: !r.requiresFurnace || hasSlot,
-        ...getTargetStatus(state, 'rune_upgrade', String(r.id)),
-        ingredients: [
-          { label: r.nameZh, icon: r.icon, owned: state.runes[r.id] ?? 0, needed: r.upgradeCount! },
-        ],
-      });
-    }
-  }
+  // Note: Rune upgrades have their own dedicated "符文升级" tab and are intentionally excluded from "当前可合成"
 
   // Prioritize: 1) Unregistered in album (albumCount === 0) & not owned/crafting
   //             2) Unowned items (ownedCount === 0 & inFurnaceCount === 0)
