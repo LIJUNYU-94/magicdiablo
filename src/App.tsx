@@ -70,6 +70,11 @@ export const App: React.FC = () => {
   const [furnaceModalOpen, setFurnaceModalOpen] = useState(false);
   const [merchantModalMode, setMerchantModalMode] = useState<'daily' | 'timed' | null>(null);
   const [claimedPopup, setClaimedPopup] = useState<ClaimedCraftResult | null>(null);
+  const [levelUpPopup, setLevelUpPopup] = useState<{
+    fromLevel: number;
+    toLevel: number;
+    unlocks: string[];
+  } | null>(null);
   const [devMode, setDevMode] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
@@ -140,10 +145,35 @@ export const App: React.FC = () => {
     return () => window.clearTimeout(t);
   }, [state, session]);
 
+  const collectUnlocks = (fromLv: number, toLv: number): string[] => {
+    const list: string[] = [];
+    if (fromLv < 20 && toLv >= 20) list.push('🐄 解锁【秘密奶牛关】— 开始收集 34 套绿色装备！');
+    if (fromLv < 25 && toLv >= 25) list.push('🔥 解锁【地狱熔炉】— 每 8 小时领取高阶符文与全绿装 Bonus！');
+    if (fromLv < 26 && toLv >= 26)
+      list.push('⚔️ 解锁【噩梦难度】、第 4 个炼卡槽（2 槽并发）、称号「噩梦行者」与蓝银边框！');
+    if (fromLv < 51 && toLv >= 51)
+      list.push('💀 解锁【地狱难度】、第 5 个炼卡槽（3 槽并发）、称号「地狱征服者」与烈焰边框！');
+    if (fromLv < 75 && toLv >= 75) list.push('✨ 解锁第 6 个炼卡槽与称号「赫拉迪克导师」！');
+    if (fromLv < 90 && toLv >= 90)
+      list.push('👑 解锁第 7 个炼卡槽、称号「不朽秘录大师」与暗金荣耀边框！');
+    if (fromLv < 99 && toLv >= 99) list.push('🏆 达成 Lv.99 满级！解锁终极称号「庇护所传奇」！');
+    return list;
+  };
+
   const commitState = (next: GameState) => {
+    const prevLv = getLevelInfo(state.xp).level;
     const settled = settleState(next, Date.now() + timeOffsetMs);
+    const nextLv = getLevelInfo(settled.xp).level;
     storage.save(settled);
     setState(settled);
+    if (nextLv > prevLv) {
+      sound.play('level_up');
+      setLevelUpPopup({
+        fromLevel: prevLv,
+        toLevel: nextLv,
+        unlocks: collectUnlocks(prevLv, nextLv),
+      });
+    }
   };
 
   const levelInfo = useMemo(() => getLevelInfo(state.xp), [state.xp]);
@@ -183,6 +213,33 @@ export const App: React.FC = () => {
 
   const hellforgeCd = Math.max(0, state.hellforgeReadyAt - effectiveNow);
   const nextTimedCd = Math.max(0, merchantInfo.nextTimedRefreshAt - effectiveNow);
+
+  const cowIntervalMs = BALANCE.stamina.cowLegRegenSeconds * 1000;
+  const cowNextMs =
+    state.cowLegs >= BALANCE.stamina.cowLegMax
+      ? 0
+      : Math.max(0, state.cowLegLastTickAt + cowIntervalMs - effectiveNow);
+  const cowFullMs =
+    state.cowLegs >= BALANCE.stamina.cowLegMax
+      ? 0
+      : cowNextMs + (BALANCE.stamina.cowLegMax - state.cowLegs - 1) * cowIntervalMs;
+
+  const towerIntervalMs = BALANCE.stamina.towerRegenSeconds * 1000;
+  const towerNextMs =
+    state.towerStamina >= BALANCE.stamina.towerMax
+      ? 0
+      : Math.max(0, state.towerLastTickAt + towerIntervalMs - effectiveNow);
+  const towerFullMs =
+    state.towerStamina >= BALANCE.stamina.towerMax
+      ? 0
+      : towerNextMs + (BALANCE.stamina.towerMax - state.towerStamina - 1) * towerIntervalMs;
+
+  const formatMinSec = (ms: number) => {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  };
 
   // SYNCHRONOUS challenge execution (fixes React 19 batching empty-drops bug!)
   const handleChallengeExecute = (
@@ -429,32 +486,58 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="pill clickable"
-            onClick={() => setChallengeModal('countess')}
-            title="点击挑战遗忘之塔女伯爵"
-          >
-            <img src={assetUrl(ASSETS.resources.tower_stamina)} alt="高塔体力" />
-            高塔 <strong>{state.towerStamina}/40</strong>
-          </button>
+          <div className="pill-tip-wrap">
+            <button
+              type="button"
+              className="pill clickable"
+              onClick={() => setChallengeModal('countess')}
+            >
+              <img src={assetUrl(ASSETS.resources.tower_stamina)} alt="高塔体力" />
+              高塔 <strong>{state.towerStamina}/40</strong>
+            </button>
+            <div className="pill-tooltip">
+              <div>遗忘之塔 · 女伯爵</div>
+              {towerNextMs === 0 ? (
+                <div style={{ color: '#7eff7e' }}>体力已满 (40/40)</div>
+              ) : (
+                <>
+                  <div>下 1 点恢复：<strong>{formatMinSec(towerNextMs)}</strong></div>
+                  <div style={{ color: '#9e8d74' }}>全部回满：{formatDuration(towerFullMs)}</div>
+                </>
+              )}
+            </div>
+          </div>
 
-          <button
-            type="button"
-            className={`pill ${levelInfo.cowUnlocked ? 'clickable' : 'locked-pill'}`}
-            disabled={!levelInfo.cowUnlocked}
-            onClick={() => levelInfo.cowUnlocked && setChallengeModal('cow')}
-            title={levelInfo.cowUnlocked ? '点击进入秘密奶牛关' : '达到 Lv.20 解锁奶牛关'}
-          >
-            <img src={assetUrl(ASSETS.resources.wirts_leg)} alt="牛腿" />
-            {levelInfo.cowUnlocked ? (
-              <>
-                牛腿 <strong>{state.cowLegs}/40</strong>
-              </>
-            ) : (
-              <span>🔒 Lv.20</span>
-            )}
-          </button>
+          <div className="pill-tip-wrap">
+            <button
+              type="button"
+              className={`pill ${levelInfo.cowUnlocked ? 'clickable' : 'locked-pill'}`}
+              disabled={!levelInfo.cowUnlocked}
+              onClick={() => levelInfo.cowUnlocked && setChallengeModal('cow')}
+            >
+              <img src={assetUrl(ASSETS.resources.wirts_leg)} alt="牛腿" />
+              {levelInfo.cowUnlocked ? (
+                <>
+                  牛腿 <strong>{state.cowLegs}/40</strong>
+                </>
+              ) : (
+                <span>🔒 Lv.20</span>
+              )}
+            </button>
+            <div className="pill-tooltip">
+              <div>秘密奶牛关</div>
+              {!levelInfo.cowUnlocked ? (
+                <div style={{ color: '#ffad8a' }}>达到 Lv.20 解锁</div>
+              ) : cowNextMs === 0 ? (
+                <div style={{ color: '#7eff7e' }}>牛腿已满 (40/40)</div>
+              ) : (
+                <>
+                  <div>下 1 条恢复：<strong>{formatMinSec(cowNextMs)}</strong></div>
+                  <div style={{ color: '#9e8d74' }}>全部回满：{formatDuration(cowFullMs)}</div>
+                </>
+              )}
+            </div>
+          </div>
 
           <button
             type="button"
@@ -796,6 +879,56 @@ export const App: React.FC = () => {
               onClick={() => setClaimedPopup(null)}
             >
               收入仓库
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* LEVEL UP & UNLOCK CELEBRATION POPUP */}
+      {levelUpPopup && (
+        <div
+          className="modal-overlay"
+          style={{ zIndex: 180 }}
+          onClick={() => setLevelUpPopup(null)}
+        >
+          <div
+            className="modal-box levelup-modal"
+            style={{ maxWidth: 460, padding: 24, textAlign: 'center' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ fontSize: 13, color: '#d8b56c', letterSpacing: 2, marginBottom: 4 }}>
+              LEVEL UP
+            </div>
+            <h2 style={{ fontSize: 24, color: '#ffd700', marginBottom: 8 }}>
+              🌟 等级提升！Lv.{levelUpPopup.fromLevel} → Lv.{levelUpPopup.toLevel}
+            </h2>
+            <div style={{ fontSize: 13, color: '#e8dcc8', marginBottom: 14 }}>
+              当前称号：<strong style={{ color: '#ffe69b' }}>{levelInfo.title}</strong> · Bonus 概率提升至{' '}
+              <strong style={{ color: '#7eff7e' }}>
+                {((BALANCE.dropRates.bonusBaseChance + levelInfo.level * BALANCE.dropRates.bonusPerLevel) * 100).toFixed(1)}%
+              </strong>
+            </div>
+
+            {levelUpPopup.unlocks.length > 0 && (
+              <div className="unlock-box">
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#ffd700', marginBottom: 6 }}>
+                  🎉 新功能与里程碑已解锁：
+                </div>
+                {levelUpPopup.unlocks.map((u, idx) => (
+                  <div key={idx} style={{ fontSize: 12.5, color: '#e8ffe8', padding: '3px 0' }}>
+                    {u}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ width: '100%', marginTop: 16 }}
+              onClick={() => setLevelUpPopup(null)}
+            >
+              太棒了
             </button>
           </div>
         </div>
