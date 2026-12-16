@@ -1783,3 +1783,73 @@ button {
   text-align: left;
   line-height: 1.55;
 }
+
+/* ===== FOCUSED FULL-WIDTH SET SYNTHESIS TREE (ZERO NESTING CONFUSION) ===== */
+.ellipsis-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-overview-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mcard.elite.focused-piece {
+  border: 2.5px solid #ffd700;
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.45);
+  transform: translateY(-3px);
+}
+
+.focus-tree-panel {
+  border-radius: 10px;
+  border: 1.5px solid #6b5234;
+  background: linear-gradient(180deg, rgba(22, 16, 13, 0.92), rgba(12, 9, 8, 0.96));
+  padding: 14px 16px 18px;
+}
+
+.focus-tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(117, 91, 56, 0.45);
+}
+
+.focus-tree-root {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.focus-branches-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: max-content;
+  margin: 0 auto;
+  padding-top: 10px;
+  border-top: 2px solid rgba(0, 230, 0, 0.45);
+}
+
+.focus-branch-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.focus-leaf-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 2px solid rgba(88, 209, 255, 0.48);
+}

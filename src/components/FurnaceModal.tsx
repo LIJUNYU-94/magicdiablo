@@ -35,6 +35,19 @@ interface Props {
   onCraftRuneword: (runewordId: string) => void;
 }
 
+const SLOT_ZH: Record<string, string> = {
+  Weapon: '武器',
+  Armor: '铠甲',
+  Helm: '头盔',
+  Shield: '盾牌',
+  Offhand: '副手',
+  Belt: '腰带',
+  Boots: '靴子',
+  Gloves: '手套',
+  Ring: '戒指',
+  Amulet: '项链',
+};
+
 export const FurnaceModal: React.FC<Props> = ({
   state,
   onClose,
@@ -47,6 +60,7 @@ export const FurnaceModal: React.FC<Props> = ({
   const [mode, setMode] = useState<CraftMode>('craftable');
   const [setTierFilter, setSetTierFilter] = useState<SetTier>('elite_class');
   const [selectedSetId, setSelectedSetId] = useState<string | null>(null);
+  const [focusedPieceId, setFocusedPieceId] = useState<string | null>(null);
   const [rwSearch, setRwSearch] = useState('');
   const [onlyCraftableRw, setOnlyCraftableRw] = useState(false);
 
@@ -54,6 +68,18 @@ export const FurnaceModal: React.FC<Props> = ({
   const craftableNow = useMemo(() => getAllCraftableNow(state), [state]);
 
   const currentSet: SetDef | null = selectedSetId ? SET_BY_ID[selectedSetId] ?? null : null;
+  const focusedPiece = useMemo(() => {
+    if (!currentSet) return null;
+    if (focusedPieceId && currentSet.items.some((it) => it.id === focusedPieceId)) {
+      return currentSet.items.find((it) => it.id === focusedPieceId)!;
+    }
+    // Default focus on first craftable or missing piece
+    return (
+      currentSet.items.find((it) => canCraftSetItem(state, it.id)) ??
+      currentSet.items.find((it) => (state.setItems[it.id] ?? 0) === 0) ??
+      currentSet.items[0]
+    );
+  }, [currentSet, focusedPieceId, state]);
 
   const setsInTier = useMemo(
     () => SETS.filter((s) => s.tier === setTierFilter),
@@ -80,7 +106,7 @@ export const FurnaceModal: React.FC<Props> = ({
     else if (entry.kind === 'rune_upgrade') onUpgradeRune(Number(entry.targetId));
   };
 
-  const renderIngredientCard = (ing: RecipeIngredient, keyPrefix: string) => {
+  const renderFocusBranch = (ing: RecipeIngredient, keyPrefix: string) => {
     const owned = getIngredientOwned(state, ing);
     const enough = owned >= ing.count;
 
@@ -92,10 +118,10 @@ export const FurnaceModal: React.FC<Props> = ({
       const hrs = item.craftTimeSeconds ? Math.round(item.craftTimeSeconds / 3600) : null;
 
       return (
-        <div key={`${keyPrefix}-${ing.id}`} className="tree-sub-unit">
-          <div className={`mcard ${tierClass} ${enough ? 'has-stock' : 'low-stock'}`}>
+        <div key={`${keyPrefix}-${ing.id}`} className="focus-branch-col">
+          <div className={`mcard ${tierClass} ${enough ? 'has-stock' : 'low-stock'}`} style={{ width: 112 }}>
             <div className="mcard-top">
-              <span>{parent.nameZh.slice(0, 4)}</span>
+              <span className="ellipsis-text">{SLOT_ZH[item.slot] ?? item.slot}</span>
               {hrs !== null && <span>{hrs}h</span>}
             </div>
             <div className="mcard-art">
@@ -105,16 +131,20 @@ export const FurnaceModal: React.FC<Props> = ({
               </span>
             </div>
             <div className="mcard-foot">
-              <div className="mcard-name" title={item.nameZh}>
+              <div className="mcard-name" title={`${item.nameZh} (${parent.nameZh})`}>
                 {item.nameZh}
+              </div>
+              <div style={{ fontSize: 9.5, color: '#9e8d74' }} className="ellipsis-text">
+                {parent.nameZh}
               </div>
               {canCraftThis && (
                 <button
                   type="button"
                   className="mini-craft-btn"
+                  style={{ width: '100%' }}
                   onClick={() => onCraftSetItem(item.id)}
                 >
-                  合成
+                  合成 ({hrs}h)
                 </button>
               )}
             </div>
@@ -123,10 +153,8 @@ export const FurnaceModal: React.FC<Props> = ({
           {item.craftable && item.recipe.length > 0 && (
             <>
               <div className="tree-line cyan" />
-              <div className="tree-children sub">
-                {item.recipe.map((subIng, idx) =>
-                  renderIngredientCard(subIng, `${keyPrefix}-sub-${idx}`)
-                )}
+              <div className="focus-leaf-row">
+                {item.recipe.map((subIng, idx) => renderFocusBranch(subIng, `${keyPrefix}-sub-${idx}`))}
               </div>
             </>
           )}
@@ -136,11 +164,12 @@ export const FurnaceModal: React.FC<Props> = ({
       const rw = RUNEWORD_BY_ID[ing.id];
       const canCraftRw = canCraftRuneword(state, rw.id);
       const hrs = Math.round(rw.craftTimeSeconds / 3600);
+      const neededRunes = getRuneCountsNeeded(rw);
       return (
-        <div key={`${keyPrefix}-rw-${ing.id}`} className="tree-sub-unit">
-          <div className={`mcard rw ${enough ? 'has-stock' : 'low-stock'}`}>
+        <div key={`${keyPrefix}-rw-${ing.id}`} className="focus-branch-col">
+          <div className={`mcard rw ${enough ? 'has-stock' : 'low-stock'}`} style={{ width: 118 }}>
             <div className="mcard-top">
-              <span>符文语</span>
+              <span>符文之语</span>
               <span>{hrs}h</span>
             </div>
             <div className="mcard-art">
@@ -149,15 +178,20 @@ export const FurnaceModal: React.FC<Props> = ({
                 {owned}/{ing.count}
               </span>
             </div>
-            <div className="mcard-runes">
-              {rw.runeIds.map((rid, idx) => (
-                <img
-                  key={`${rid}-${idx}`}
-                  src={assetUrl(RUNE_BY_ID[rid].icon)}
-                  alt={RUNE_BY_ID[rid].nameEn}
-                  title={`${RUNE_BY_ID[rid].nameZh} (${RUNE_BY_ID[rid].nameEn})`}
-                />
-              ))}
+            <div className="mcard-runes" style={{ gap: 3 }}>
+              {rw.runeIds.map((rid, idx) => {
+                const rDef = RUNE_BY_ID[rid];
+                const ok = (state.runes[rid] ?? 0) >= (neededRunes[rid] ?? 1);
+                return (
+                  <span
+                    key={`${rid}-${idx}`}
+                    className={`rw-rune-dot ${ok ? 'ok' : 'lack'}`}
+                    title={`${rDef.nameZh} 库存:${state.runes[rid] ?? 0}`}
+                  >
+                    <img src={assetUrl(rDef.icon)} alt={rDef.nameEn} />
+                  </span>
+                );
+              })}
             </div>
             <div className="mcard-foot">
               <div className="mcard-name" title={rw.nameZh}>
@@ -167,9 +201,10 @@ export const FurnaceModal: React.FC<Props> = ({
                 <button
                   type="button"
                   className="mini-craft-btn gold"
+                  style={{ width: '100%' }}
                   onClick={() => onCraftRuneword(rw.id)}
                 >
-                  制作
+                  制作 ({hrs}h)
                 </button>
               )}
             </div>
@@ -341,7 +376,10 @@ export const FurnaceModal: React.FC<Props> = ({
                         type="button"
                         className={`album-set-card clickable-card ${anyCraftable ? 'can-register' : ''}`}
                         style={{ textAlign: 'left', color: 'inherit', opacity: 1 }}
-                        onClick={() => setSelectedSetId(s.id)}
+                        onClick={() => {
+                          setSelectedSetId(s.id);
+                          setFocusedPieceId(null);
+                        }}
                       >
                         <div className="album-card-top">
                           <span style={{ color: anyCraftable ? '#7eff7e' : '#c8b698' }}>
@@ -441,58 +479,94 @@ export const FurnaceModal: React.FC<Props> = ({
 
                 <div className="tree-top-connector" />
 
-                <div
-                  className="tree-piece-cols"
-                  style={{ gridTemplateColumns: `repeat(${currentSet.items.length}, minmax(150px, 1fr))` }}
-                >
+                {/* LEVEL 2: CLICKABLE PIECE SELECTOR ROW */}
+                <div className="tree-overview-row">
                   {currentSet.items.map((piece) => {
                     const owned = state.setItems[piece.id] ?? 0;
                     const canCraftPiece = canCraftSetItem(state, piece.id);
                     const hrs = piece.craftTimeSeconds
                       ? Math.round(piece.craftTimeSeconds / 3600)
                       : null;
+                    const isFocused = focusedPiece?.id === piece.id;
 
                     return (
-                      <div key={piece.id} className="tree-col">
-                        <div className={`mcard elite ${owned >= 1 ? 'has-stock' : 'low-stock'}`}>
-                          <div className="mcard-top">
-                            <span>{piece.slot}</span>
-                            {hrs !== null && <span>{hrs}h</span>}
-                          </div>
-                          <div className="mcard-art elite-art">
-                            <img src={assetUrl(piece.icon)} alt={piece.nameZh} />
-                            <span className={`stock-pill ${owned >= 1 ? 'ok' : 'lack'}`}>
-                              {owned}/1
-                            </span>
-                          </div>
-                          <div className="mcard-foot">
-                            <div className="mcard-name">{piece.nameZh}</div>
-                            {canCraftPiece && (
-                              <button
-                                type="button"
-                                className="mini-craft-btn"
-                                onClick={() => onCraftSetItem(piece.id)}
-                              >
-                                合成 ({hrs}h)
-                              </button>
-                            )}
-                          </div>
+                      <div
+                        key={piece.id}
+                        className={`mcard elite clickable-card ${owned >= 1 ? 'has-stock' : 'low-stock'} ${
+                          isFocused ? 'focused-piece' : ''
+                        }`}
+                        onClick={() => setFocusedPieceId(piece.id)}
+                      >
+                        <div className="mcard-top">
+                          <span>{SLOT_ZH[piece.slot] ?? piece.slot}</span>
+                          {hrs !== null && <span>{hrs}h</span>}
                         </div>
-
-                        {piece.craftable && piece.recipe.length > 0 && (
-                          <>
-                            <div className="tree-line" />
-                            <div className="tree-children">
-                              {piece.recipe.map((ing, idx) =>
-                                renderIngredientCard(ing, `${piece.id}-${idx}`)
-                              )}
-                            </div>
-                          </>
-                        )}
+                        <div className="mcard-art elite-art">
+                          <img src={assetUrl(piece.icon)} alt={piece.nameZh} />
+                          <span className={`stock-pill ${owned >= 1 ? 'ok' : 'lack'}`}>
+                            {owned}/1
+                          </span>
+                        </div>
+                        <div className="mcard-foot">
+                          <div className="mcard-name">{piece.nameZh}</div>
+                          {canCraftPiece && (
+                            <button
+                              type="button"
+                              className="mini-craft-btn"
+                              style={{ width: '100%' }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onCraftSetItem(piece.id);
+                              }}
+                            >
+                              合成 ({hrs}h)
+                            </button>
+                          )}
+                        </div>
                       </div>
                     );
                   })}
                 </div>
+
+                {/* FULL-WIDTH FOCUSED PIECE BREAKDOWN (ZERO WRAPPING / ZERO MISALIGNMENT!) */}
+                {focusedPiece && (
+                  <div className="focus-tree-panel">
+                    <div className="focus-tree-header">
+                      <div>
+                        <strong style={{ color: '#7eff7e', fontSize: 15 }}>
+                          当前查看：{focusedPiece.nameZh}
+                        </strong>
+                        <span style={{ fontSize: 12, color: '#9e8d74', marginLeft: 8 }}>
+                          （点击上方任意散件切换查看其完整合成路线）
+                        </span>
+                      </div>
+                      {canCraftSetItem(state, focusedPiece.id) && (
+                        <button
+                          type="button"
+                          className="btn-primary"
+                          style={{ padding: '6px 16px', fontSize: 12.5, flex: 'none' }}
+                          onClick={() => onCraftSetItem(focusedPiece.id)}
+                        >
+                          投入炼卡 · {focusedPiece.nameZh} ({Math.round((focusedPiece.craftTimeSeconds ?? 7200) / 3600)}h)
+                        </button>
+                      )}
+                    </div>
+
+                    {!focusedPiece.craftable || focusedPiece.recipe.length === 0 ? (
+                      <div style={{ textAlign: 'center', padding: '18px 0', color: '#9e8d74', fontSize: 13 }}>
+                        此件为基础/独占绿装，无需下级合成（可通过奶牛关 / 地狱熔炉 Bonus / 荣誉商店获取）。
+                      </div>
+                    ) : (
+                      <div className="focus-tree-root">
+                        <div className="focus-branches-row">
+                          {focusedPiece.recipe.map((ing, idx) =>
+                            renderFocusBranch(ing, `focus-${focusedPiece.id}-${idx}`)
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )
           )}
