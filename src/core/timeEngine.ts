@@ -161,9 +161,9 @@ function normalizeSlots(state: GameState): (FurnaceTask | null)[] {
  * - Whenever running count < maxConcurrent, earliest queued slot automatically ignites to `running`!
  */
 export function settleState(prev: GameState, nowMs: number): GameState {
-  if (nowMs < prev.lastSettledAt) {
-    return prev;
-  }
+  // Use monotonic safeNow so clock rollback or +100ms dev-jump never freezes queued slots!
+  const isRollback = nowMs < prev.lastSettledAt;
+  const safeNow = isRollback ? prev.lastSettledAt : nowMs;
 
   const info = getLevelInfo(prev.xp);
   const next: GameState = {
@@ -176,47 +176,48 @@ export function settleState(prev: GameState, nowMs: number): GameState {
     logs: [...prev.logs],
   };
 
-  // 1. Cow leg regen (30min, cap 40)
-  const cowIntervalMs = BALANCE.stamina.cowLegRegenSeconds * 1000;
-  if (next.cowLegs >= BALANCE.stamina.cowLegMax) {
-    next.cowLegLastTickAt = nowMs;
-  } else if (nowMs > next.cowLegLastTickAt) {
-    const gained = Math.floor((nowMs - next.cowLegLastTickAt) / cowIntervalMs);
-    if (gained > 0) {
-      next.cowLegs = Math.min(BALANCE.stamina.cowLegMax, next.cowLegs + gained);
-      next.cowLegLastTickAt =
-        next.cowLegs >= BALANCE.stamina.cowLegMax
-          ? nowMs
-          : next.cowLegLastTickAt + gained * cowIntervalMs;
+  // 1. Cow leg regen (30min, cap 40) - skip regen on rollback
+  if (!isRollback) {
+    const cowIntervalMs = BALANCE.stamina.cowLegRegenSeconds * 1000;
+    if (next.cowLegs >= BALANCE.stamina.cowLegMax) {
+      next.cowLegLastTickAt = safeNow;
+    } else if (safeNow > next.cowLegLastTickAt) {
+      const gained = Math.floor((safeNow - next.cowLegLastTickAt) / cowIntervalMs);
+      if (gained > 0) {
+        next.cowLegs = Math.min(BALANCE.stamina.cowLegMax, next.cowLegs + gained);
+        next.cowLegLastTickAt =
+          next.cowLegs >= BALANCE.stamina.cowLegMax
+            ? safeNow
+            : next.cowLegLastTickAt + gained * cowIntervalMs;
+      }
+    }
+
+    // 2. Tower stamina regen (30min, cap 40)
+    const towerIntervalMs = BALANCE.stamina.towerRegenSeconds * 1000;
+    if (next.towerStamina >= BALANCE.stamina.towerMax) {
+      next.towerLastTickAt = safeNow;
+    } else if (safeNow > next.towerLastTickAt) {
+      const gained = Math.floor((safeNow - next.towerLastTickAt) / towerIntervalMs);
+      if (gained > 0) {
+        next.towerStamina = Math.min(BALANCE.stamina.towerMax, next.towerStamina + gained);
+        next.towerLastTickAt =
+          next.towerStamina >= BALANCE.stamina.towerMax
+            ? safeNow
+            : next.towerLastTickAt + gained * towerIntervalMs;
+      }
     }
   }
 
-  // 2. Tower stamina regen (30min, cap 40)
-  const towerIntervalMs = BALANCE.stamina.towerRegenSeconds * 1000;
-  if (next.towerStamina >= BALANCE.stamina.towerMax) {
-    next.towerLastTickAt = nowMs;
-  } else if (nowMs > next.towerLastTickAt) {
-    const gained = Math.floor((nowMs - next.towerLastTickAt) / towerIntervalMs);
-    if (gained > 0) {
-      next.towerStamina = Math.min(BALANCE.stamina.towerMax, next.towerStamina + gained);
-      next.towerLastTickAt =
-        next.towerStamina >= BALANCE.stamina.towerMax
-          ? nowMs
-          : next.towerLastTickAt + gained * towerIntervalMs;
-    }
-  }
-
-  // 3. Chronologically advance unified furnaceSlots (completed tasks wait for manual claim!)
+  // 3. Chronologically advance unified furnaceSlots (always ignite queued slots if capacity allows!)
   let progressed = true;
   while (progressed) {
     progressed = false;
 
-    // Find earliest finishing running slot <= nowMs
     let earliestIdx = -1;
     let earliestEnd = Infinity;
     for (let i = 0; i < next.furnaceSlots.length; i++) {
       const t = next.furnaceSlots[i];
-      if (t && t.status === 'running' && t.endsAt !== null && t.endsAt <= nowMs && t.endsAt < earliestEnd) {
+      if (t && t.status === 'running' && t.endsAt !== null && t.endsAt <= safeNow && t.endsAt < earliestEnd) {
         earliestEnd = t.endsAt;
         earliestIdx = i;
       }
@@ -227,7 +228,6 @@ export function settleState(prev: GameState, nowMs: number): GameState {
       const finishTime = done.endsAt!;
       done.status = 'completed';
 
-      // Immediately ignite next queued slot starting at finishTime
       const runningCount = next.furnaceSlots.filter((s) => s?.status === 'running').length;
       if (runningCount < info.maxConcurrent) {
         const nextQueuedIdx = next.furnaceSlots.findIndex((s) => s?.status === 'queued');
@@ -240,14 +240,13 @@ export function settleState(prev: GameState, nowMs: number): GameState {
       }
       progressed = true;
     } else {
-      // Ensure up to maxConcurrent queued slots are running
       let runningCount = next.furnaceSlots.filter((s) => s?.status === 'running').length;
       for (let i = 0; i < next.furnaceSlots.length && runningCount < info.maxConcurrent; i++) {
         const t = next.furnaceSlots[i];
         if (t && t.status === 'queued') {
           t.status = 'running';
-          t.startedAt = nowMs;
-          t.endsAt = nowMs + t.durationSeconds * 1000;
+          t.startedAt = safeNow;
+          t.endsAt = safeNow + t.durationSeconds * 1000;
           runningCount++;
           progressed = true;
         }
@@ -256,17 +255,19 @@ export function settleState(prev: GameState, nowMs: number): GameState {
   }
 
   // 4. Merchant cycle rollover
-  const dailyKey = getDailyCycleKey(nowMs);
-  const timedInfo = getTimedCycleInfo(nowMs);
-  if (dailyKey !== next.dailyCycleKey) {
-    next.dailyCycleKey = dailyKey;
-  }
-  if (timedInfo.key !== next.timedCycleKey) {
-    next.timedCycleKey = timedInfo.key;
-    next.completedTimedOrderIds = [];
+  if (!isRollback) {
+    const dailyKey = getDailyCycleKey(safeNow);
+    const timedInfo = getTimedCycleInfo(safeNow);
+    if (dailyKey !== next.dailyCycleKey) {
+      next.dailyCycleKey = dailyKey;
+    }
+    if (timedInfo.key !== next.timedCycleKey) {
+      next.timedCycleKey = timedInfo.key;
+      next.completedTimedOrderIds = [];
+    }
   }
 
-  next.lastSettledAt = nowMs;
+  next.lastSettledAt = safeNow;
   return next;
 }
 

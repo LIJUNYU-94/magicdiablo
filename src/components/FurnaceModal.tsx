@@ -96,6 +96,16 @@ export const FurnaceModal: React.FC<Props> = ({
         rw.nameEn.toLowerCase().includes(q) ||
         rw.runes.some((r) => r.toLowerCase().includes(q))
       );
+    }).sort((a, b) => {
+      const aCan = canCraftRuneword(state, a.id) ? 0 : 1;
+      const bCan = canCraftRuneword(state, b.id) ? 0 : 1;
+      if (aCan !== bCan) return aCan - bCan;
+      const aUnreg = (state.runewordAlbum[a.id]?.count ?? 0) === 0 ? 0 : 1;
+      const bUnreg = (state.runewordAlbum[b.id]?.count ?? 0) === 0 ? 0 : 1;
+      if (aUnreg !== bUnreg) return aUnreg - bUnreg;
+      const aUnowned = state.runewords.some((x) => x.runewordId === a.id) ? 1 : 0;
+      const bUnowned = state.runewords.some((x) => x.runewordId === b.id) ? 1 : 0;
+      return aUnowned - bUnowned;
     });
   }, [rwSearch, onlyCraftableRw, state]);
 

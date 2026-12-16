@@ -428,7 +428,21 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
     }
   }
 
-  return list;
+  // Prioritize: 1) Unregistered in album (albumCount === 0) & not owned/crafting
+  //             2) Unowned items (ownedCount === 0 & inFurnaceCount === 0)
+  //             3) Unregistered in album
+  //             4) Everything else
+  const priorityScore = (e: CraftableEntry): number => {
+    const unreg = e.albumCount === 0;
+    const unowned = e.ownedCount === 0 && e.inFurnaceCount === 0;
+    if (unreg && unowned) return 0;
+    if (unowned) return 1;
+    if (unreg) return 2;
+    if (e.ownedCount === 0) return 3;
+    return 4;
+  };
+
+  return list.sort((a, b) => priorityScore(a) - priorityScore(b));
 }
 
 /**

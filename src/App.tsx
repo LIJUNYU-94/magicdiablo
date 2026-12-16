@@ -75,7 +75,16 @@ export const App: React.FC = () => {
     toLevel: number;
     unlocks: string[];
   } | null>(null);
+  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const [devMode, setDevMode] = useState(false);
+
+  const showToast = (text: string) => {
+    const id = Date.now();
+    setToast({ id, text });
+    window.setTimeout(() => {
+      setToast((cur) => (cur?.id === id ? null : cur));
+    }, 2400);
+  };
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
   const [globalMerchants, setGlobalMerchants] = useState<GlobalMerchantsPayload | null>(null);
@@ -280,6 +289,8 @@ export const App: React.FC = () => {
     if (next) {
       sound.play('cube_craft');
       commitState(next);
+      const used = (next.furnaceSlots ?? []).filter(Boolean).length;
+      showToast(`🔥 已投入炼卡槽（当前槽位 ${used}/${levelInfo.totalSlots}）`);
     }
   };
 
@@ -288,6 +299,8 @@ export const App: React.FC = () => {
     if (next) {
       sound.play('cube_craft');
       commitState(next);
+      const used = (next.furnaceSlots ?? []).filter(Boolean).length;
+      showToast(`★ 已投入整套合成（当前槽位 ${used}/${levelInfo.totalSlots}）`);
     }
   };
 
@@ -296,6 +309,12 @@ export const App: React.FC = () => {
     if (res) {
       sound.play(res.instant ? 'drop_rune' : 'cube_craft');
       commitState(res.nextState);
+      if (res.instant) {
+        showToast('⚡ 符文瞬间升级成功，已存入仓库！');
+      } else {
+        const used = (res.nextState.furnaceSlots ?? []).filter(Boolean).length;
+        showToast(`🔥 符文升级已投入炼卡槽（${used}/${levelInfo.totalSlots}）`);
+      }
     }
   };
 
@@ -304,6 +323,9 @@ export const App: React.FC = () => {
     if (next) {
       sound.play('cube_craft');
       commitState(next);
+      const used = (next.furnaceSlots ?? []).filter(Boolean).length;
+      const rwName = RUNEWORD_BY_ID[runewordId]?.nameZh ?? '符文之语';
+      showToast(`🔥 【${rwName}】已加入炼卡槽（${used}/${levelInfo.totalSlots}）`);
     }
   };
 
@@ -379,7 +401,7 @@ export const App: React.FC = () => {
     const slots = (state.furnaceSlots ?? []).map((t, i) =>
       i === slotIdx && t && t.status === 'running' ? { ...t, endsAt: effectiveNow } : t
     );
-    const settled = settleState({ ...state, furnaceSlots: slots }, effectiveNow + 100);
+    const settled = settleState({ ...state, furnaceSlots: slots }, effectiveNow);
     sound.play('cube_craft');
     commitState(settled);
   };
@@ -397,7 +419,7 @@ export const App: React.FC = () => {
               t && t.status === 'running' ? { ...t, endsAt: effectiveNow } : t
             ),
           },
-          effectiveNow + 100
+          effectiveNow
         );
       }
       sound.play('cube_craft');
@@ -970,6 +992,13 @@ export const App: React.FC = () => {
 
       {/* VISIT OTHER PLAYERS' ALBUMS MODAL */}
       {visitModalOpen && <VisitAlbumModal onClose={() => setVisitModalOpen(false)} />}
+
+      {/* TOP TOAST NOTIFICATION (ABOVE ALL MODALS!) */}
+      {toast && (
+        <div key={toast.id} className="toast-banner">
+          {toast.text}
+        </div>
+      )}
 
       {/* SIMPLIFIED DEV MODE */}
       <DevModeBar
