@@ -95,6 +95,7 @@ export interface RunewordInstance {
 }
 
 export type FurnaceTaskKind = 'set_item' | 'set_complete' | 'runeword' | 'rune_upgrade';
+export type FurnaceTaskStatus = 'queued' | 'running' | 'completed';
 
 export interface FurnaceTask {
   taskId: string;
@@ -103,8 +104,19 @@ export interface FurnaceTask {
   label: string;
   icon: string;
   durationSeconds: number;
-  startedAt: number | null; // ms timestamp when active in furnace
-  endsAt: number | null;    // ms timestamp when finishes
+  status: FurnaceTaskStatus;
+  startedAt: number | null;
+  endsAt: number | null;
+}
+
+export interface ClaimedCraftResult {
+  kind: FurnaceTaskKind;
+  title: string;
+  subtitle: string;
+  icon: string;
+  xpGained: number;
+  isPerfect?: boolean;
+  runewordInstance?: RunewordInstance;
 }
 
 export interface SetAlbumRecord {
@@ -129,7 +141,7 @@ export interface LogEntry {
 
 export interface DropOutcome {
   kind: 'set_item' | 'rune';
-  id: string; // setItemId or runeId string
+  id: string;
   nameZh: string;
   nameEn: string;
   icon: string;
@@ -152,27 +164,27 @@ export interface GameState {
   hellforgeReadyAt: number;
 
   // Inventory
-  setItems: Record<string, number>;       // setItemId -> count
-  completeSets: Record<string, number>;   // setId -> count (crafted full set cards ready to register)
-  runes: Record<number, number>;          // runeId (1..33) -> count
-  runewords: RunewordInstance[];          // individual instances
+  setItems: Record<string, number>;
+  completeSets: Record<string, number>;
+  runes: Record<number, number>;
+  runewords: RunewordInstance[];
 
-  // Furnace & Queue
-  activeFurnaces: (FurnaceTask | null)[]; // length up to 3
-  queue: FurnaceTask[];
+  // Unified Furnace Slots (3..7 identical slots; first N run concurrently, rest wait, completed stay until manually claimed!)
+  furnaceSlots: (FurnaceTask | null)[];
+  // Legacy fields kept optional for seamless migration of existing cloud saves
+  activeFurnaces?: (FurnaceTask | null)[];
+  queue?: FurnaceTask[];
 
   // Albums
   setAlbum: Record<string, SetAlbumRecord>;
   runewordAlbum: Record<string, RunewordAlbumRecord>;
 
-  // Merchant cycle completion tracking
+  // Merchant cycle tracking
   dailyCycleKey: string;
   timedCycleKey: string;
   completedTimedOrderIds: string[];
 
-  // Settings & Logs
   muted: boolean;
   lastSettledAt: number;
   logs: LogEntry[];
 }
-

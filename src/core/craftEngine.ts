@@ -7,45 +7,44 @@ import {
   RUNEWORDS,
   SET_BY_ID,
   SET_ITEM_BY_ID,
+  SET_ITEM_PARENT,
   SETS,
 } from './dataLoader';
 import { getLevelInfo } from './leveling';
-import { appendLog } from './timeEngine';
+import { appendLog, settleState } from './timeEngine';
 import type { FurnaceTask, GameState, RecipeIngredient, RunewordDef } from './types';
 
 function makeTaskId(): string {
   return `task_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-export function hasFurnaceOrQueueCapacity(state: GameState): boolean {
+export function hasFreeFurnaceSlot(state: GameState): boolean {
   const info = getLevelInfo(state.xp);
-  const activeCount = state.activeFurnaces.slice(0, info.furnaceCount).filter(Boolean).length;
-  if (activeCount < info.furnaceCount) return true;
-  return state.queue.length < info.queueCapacity;
-}
-
-function enqueueOrStart(state: GameState, task: FurnaceTask, nowMs: number): GameState {
-  const info = getLevelInfo(state.xp);
-  const active = [...state.activeFurnaces];
-  while (active.length < info.furnaceCount) active.push(null);
-
-  const freeIdx = active.findIndex((s, i) => i < info.furnaceCount && s === null);
-  if (freeIdx !== -1) {
-    active[freeIdx] = {
-      ...task,
-      startedAt: nowMs,
-      endsAt: nowMs + task.durationSeconds * 1000,
-    };
-    return { ...state, activeFurnaces: active };
+  const slots = state.furnaceSlots ?? [];
+  for (let i = 0; i < info.totalSlots; i++) {
+    if (!slots[i]) return true;
   }
-  return {
-    ...state,
-    activeFurnaces: active,
-    queue: [...state.queue, { ...task, startedAt: null, endsAt: null }],
-  };
+  return false;
 }
 
-/** Count unlocked runewords in warehouse matching runewordId */
+function insertIntoSlot(state: GameState, task: Omit<FurnaceTask, 'status'>, nowMs: number): GameState {
+  const info = getLevelInfo(state.xp);
+  const slots = [...(state.furnaceSlots ?? [])];
+  while (slots.length < info.totalSlots) slots.push(null);
+
+  const freeIdx = slots.findIndex((s, i) => i < info.totalSlots && s === null);
+  if (freeIdx === -1) return state;
+
+  slots[freeIdx] = {
+    ...task,
+    status: 'queued',
+    startedAt: null,
+    endsAt: null,
+  };
+
+  return settleState({ ...state, furnaceSlots: slots }, nowMs);
+}
+
 export function countUnlockedRuneword(state: GameState, runewordId: string): number {
   return state.runewords.filter((rw) => rw.runewordId === runewordId && !rw.locked).length;
 }
@@ -66,13 +65,13 @@ export function getRuneCountsNeeded(rw: RunewordDef): Record<number, number> {
 }
 
 // ============================================================================
-// 1. RUNE UPGRADE (1-9 instant, 10-32 furnace)
+// 1. RUNE UPGRADE
 // ============================================================================
 export function canUpgradeRune(state: GameState, runeId: number): boolean {
   const def = RUNE_BY_ID[runeId];
   if (!def || def.upgradeTo === null || def.upgradeCount === null) return false;
   if ((state.runes[runeId] ?? 0) < def.upgradeCount) return false;
-  if (def.requiresFurnace && !hasFurnaceOrQueueCapacity(state)) return false;
+  if (def.requiresFurnace && !hasFreeFurnaceSlot(state)) return false;
   return true;
 }
 
@@ -87,7 +86,6 @@ export function craftRuneUpgrade(
   const runes = { ...state.runes, [runeId]: (state.runes[runeId] ?? 0) - def.upgradeCount! };
 
   if (!def.requiresFurnace) {
-    // 1-9 instant craft, no furnace slot needed!
     runes[targetRune.id] = (runes[targetRune.id] ?? 0) + 1;
     const xpGain = BALANCE.xpRewards.craftComplete.runeUpgrade.none;
     const next: GameState = {
@@ -105,23 +103,25 @@ export function craftRuneUpgrade(
     return { nextState: next, instant: true };
   }
 
-  const task: FurnaceTask = {
-    taskId: makeTaskId(),
-    kind: 'rune_upgrade',
-    targetId: String(targetRune.id),
-    label: `符文升级：${targetRune.nameZh} (#${targetRune.id})`,
-    icon: targetRune.icon,
-    durationSeconds: def.upgradeTimeSeconds ?? 300,
-    startedAt: null,
-    endsAt: null,
-  };
-
   let next: GameState = { ...state, runes };
-  next = enqueueOrStart(next, task, nowMs);
+  next = insertIntoSlot(
+    next,
+    {
+      taskId: makeTaskId(),
+      kind: 'rune_upgrade',
+      targetId: String(targetRune.id),
+      label: `符文升级：${targetRune.nameZh} (#${targetRune.id})`,
+      icon: targetRune.icon,
+      durationSeconds: def.upgradeTimeSeconds ?? 300,
+      startedAt: null,
+      endsAt: null,
+    },
+    nowMs
+  );
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡炉：${def.nameZh} ×${def.upgradeCount} → ${targetRune.nameZh} (${Math.round(task.durationSeconds / 60)}分钟)`,
+    `投入炼卡槽：${def.nameZh} ×${def.upgradeCount} → ${targetRune.nameZh} (${Math.round((def.upgradeTimeSeconds ?? 300) / 60)}分钟)`,
     'orange',
     nowMs
   );
@@ -134,7 +134,7 @@ export function craftRuneUpgrade(
 export function canCraftSetItem(state: GameState, setItemId: string): boolean {
   const def = SET_ITEM_BY_ID[setItemId];
   if (!def || !def.craftable || !def.recipe.length) return false;
-  if (!hasFurnaceOrQueueCapacity(state)) return false;
+  if (!hasFreeFurnaceSlot(state)) return false;
   return def.recipe.every((ing) => getIngredientOwned(state, ing) >= ing.count);
 }
 
@@ -163,23 +163,25 @@ export function craftSetItem(
     }
   }
 
-  const task: FurnaceTask = {
-    taskId: makeTaskId(),
-    kind: 'set_item',
-    targetId: def.id,
-    label: def.nameZh,
-    icon: def.icon,
-    durationSeconds: def.craftTimeSeconds ?? 7200,
-    startedAt: null,
-    endsAt: null,
-  };
-
   let next: GameState = { ...state, setItems, runewords };
-  next = enqueueOrStart(next, task, nowMs);
+  next = insertIntoSlot(
+    next,
+    {
+      taskId: makeTaskId(),
+      kind: 'set_item',
+      targetId: def.id,
+      label: def.nameZh,
+      icon: def.icon,
+      durationSeconds: def.craftTimeSeconds ?? 7200,
+      startedAt: null,
+      endsAt: null,
+    },
+    nowMs
+  );
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡炉：开始炼制绿装【${def.nameZh}】(${Math.round(task.durationSeconds / 3600)}小时)`,
+    `投入炼卡槽：开始炼制绿装【${def.nameZh}】(${Math.round((def.craftTimeSeconds ?? 7200) / 3600)}小时)`,
     'green',
     nowMs
   );
@@ -187,12 +189,12 @@ export function craftSetItem(
 }
 
 // ============================================================================
-// 3. COMPLETE SET CRAFT (All pieces -> Complete Set Card for Album!)
+// 3. COMPLETE SET CRAFT
 // ============================================================================
 export function canCraftCompleteSet(state: GameState, setId: string): boolean {
   const def = SET_BY_ID[setId];
   if (!def) return false;
-  if (!hasFurnaceOrQueueCapacity(state)) return false;
+  if (!hasFreeFurnaceSlot(state)) return false;
   return def.items.every((it) => (state.setItems[it.id] ?? 0) >= 1);
 }
 
@@ -208,23 +210,25 @@ export function craftCompleteSet(
     setItems[it.id] = (setItems[it.id] ?? 0) - 1;
   }
 
-  const task: FurnaceTask = {
-    taskId: makeTaskId(),
-    kind: 'set_complete',
-    targetId: def.id,
-    label: `${def.nameZh}（完整套装）`,
-    icon: def.items[0].icon,
-    durationSeconds: def.completeCraftTimeSeconds,
-    startedAt: null,
-    endsAt: null,
-  };
-
   let next: GameState = { ...state, setItems };
-  next = enqueueOrStart(next, task, nowMs);
+  next = insertIntoSlot(
+    next,
+    {
+      taskId: makeTaskId(),
+      kind: 'set_complete',
+      targetId: def.id,
+      label: `${def.nameZh}（完整套装）`,
+      icon: def.items[0].icon,
+      durationSeconds: def.completeCraftTimeSeconds,
+      startedAt: null,
+      endsAt: null,
+    },
+    nowMs
+  );
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡炉：合成整套入册卡【${def.nameZh}】(${Math.round(task.durationSeconds / 3600)}小时)`,
+    `投入炼卡槽：合成整套入册卡【${def.nameZh}】(${Math.round(def.completeCraftTimeSeconds / 3600)}小时)`,
     'gold',
     nowMs
   );
@@ -237,7 +241,7 @@ export function craftCompleteSet(
 export function canCraftRuneword(state: GameState, runewordId: string): boolean {
   const def = RUNEWORD_BY_ID[runewordId];
   if (!def) return false;
-  if (!hasFurnaceOrQueueCapacity(state)) return false;
+  if (!hasFreeFurnaceSlot(state)) return false;
   const needed = getRuneCountsNeeded(def);
   return Object.entries(needed).every(([rid, cnt]) => (state.runes[Number(rid)] ?? 0) >= cnt);
 }
@@ -256,23 +260,25 @@ export function craftRuneword(
     runes[id] = (runes[id] ?? 0) - cnt;
   }
 
-  const task: FurnaceTask = {
-    taskId: makeTaskId(),
-    kind: 'runeword',
-    targetId: def.id,
-    label: `${def.nameZh}（符文之语）`,
-    icon: def.icon,
-    durationSeconds: def.craftTimeSeconds,
-    startedAt: null,
-    endsAt: null,
-  };
-
   let next: GameState = { ...state, runes };
-  next = enqueueOrStart(next, task, nowMs);
+  next = insertIntoSlot(
+    next,
+    {
+      taskId: makeTaskId(),
+      kind: 'runeword',
+      targetId: def.id,
+      label: `${def.nameZh}（符文之语）`,
+      icon: def.icon,
+      durationSeconds: def.craftTimeSeconds,
+      startedAt: null,
+      endsAt: null,
+    },
+    nowMs
+  );
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡炉：制作符文之语【${def.nameZh}】(${Math.round(task.durationSeconds / 3600)}小时)`,
+    `投入炼卡槽：制作符文之语【${def.nameZh}】(${Math.round(def.craftTimeSeconds / 3600)}小时)`,
     'gold',
     nowMs
   );
@@ -280,71 +286,180 @@ export function craftRuneword(
 }
 
 // ============================================================================
-// 5. WAREHOUSE REVERSE-CRAFT LOOKUP (Only returns CURRENTLY CRAFTABLE targets!)
+// 5. CATALOG OF EVERYTHING CURRENTLY CRAFTABLE (Default view when clicking furnace!)
 // ============================================================================
-export interface QuickCraftOption {
-  kind: 'set_item' | 'set_complete' | 'runeword' | 'rune_upgrade';
+export interface CraftableEntry {
+  kind: 'set_complete' | 'set_item' | 'runeword' | 'rune_upgrade';
   targetId: string;
   label: string;
   subLabel: string;
   icon: string;
   timeText: string;
+  canCraft: boolean;
+  ingredients: { label: string; icon: string; owned: number; needed: number }[];
 }
 
-export function getCraftableOptionsUsingItem(
+export function getAllCraftableNow(state: GameState): CraftableEntry[] {
+  const list: CraftableEntry[] = [];
+
+  // 1) Complete sets ready
+  for (const s of SETS) {
+    if (canCraftCompleteSet(state, s.id)) {
+      list.push({
+        kind: 'set_complete',
+        targetId: s.id,
+        label: `★ ${s.nameZh}（完整套装）`,
+        subLabel: '整套入册卡',
+        icon: s.items[0].icon,
+        timeText: `${Math.round(s.completeCraftTimeSeconds / 3600)}小时`,
+        canCraft: true,
+        ingredients: s.items.map((it) => ({
+          label: it.nameZh,
+          icon: it.icon,
+          owned: state.setItems[it.id] ?? 0,
+          needed: 1,
+        })),
+      });
+    }
+  }
+
+  // 2) Set items ready
+  for (const it of ALL_SET_ITEMS) {
+    if (canCraftSetItem(state, it.id)) {
+      const parent = SET_ITEM_PARENT[it.id];
+      list.push({
+        kind: 'set_item',
+        targetId: it.id,
+        label: it.nameZh,
+        subLabel: `${parent.nameZh} · ${it.slot}`,
+        icon: it.icon,
+        timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
+        canCraft: true,
+        ingredients: it.recipe.map((ing) => ({
+          label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
+          icon: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].icon : RUNEWORD_BY_ID[ing.id].icon,
+          owned: getIngredientOwned(state, ing),
+          needed: ing.count,
+        })),
+      });
+    }
+  }
+
+  // 3) Runewords ready
+  for (const rw of RUNEWORDS) {
+    if (canCraftRuneword(state, rw.id)) {
+      const needed = getRuneCountsNeeded(rw);
+      list.push({
+        kind: 'runeword',
+        targetId: rw.id,
+        label: `${rw.nameZh} (${rw.nameEn})`,
+        subLabel: rw.runes.join(' + '),
+        icon: rw.icon,
+        timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
+        canCraft: true,
+        ingredients: Object.entries(needed).map(([rid, cnt]) => {
+          const r = RUNE_BY_ID[Number(rid)];
+          return { label: r.nameZh, icon: r.icon, owned: state.runes[r.id] ?? 0, needed: cnt };
+        }),
+      });
+    }
+  }
+
+  // 4) Rune upgrades ready
+  for (const r of RUNES) {
+    if (canUpgradeRune(state, r.id)) {
+      const nextR = RUNE_BY_ID[r.upgradeTo!];
+      list.push({
+        kind: 'rune_upgrade',
+        targetId: String(r.id),
+        label: `符文升级 → ${nextR.nameZh} (#${nextR.id})`,
+        subLabel: `${r.nameZh} ×${r.upgradeCount}`,
+        icon: nextR.icon,
+        timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
+        canCraft: true,
+        ingredients: [
+          { label: r.nameZh, icon: r.icon, owned: state.runes[r.id] ?? 0, needed: r.upgradeCount! },
+        ],
+      });
+    }
+  }
+
+  return list;
+}
+
+/**
+ * Warehouse item detail lookup: returns ALL recipes that use this item (both craftable and lacking),
+ * sorted with craftable recipes first, with exact owned/needed breakdown for every material!
+ */
+export function getAllRecipesUsingItem(
   state: GameState,
   sourceKind: 'set_item' | 'rune' | 'runeword',
   sourceId: string
-): QuickCraftOption[] {
-  const results: QuickCraftOption[] = [];
+): CraftableEntry[] {
+  const results: CraftableEntry[] = [];
 
   if (sourceKind === 'set_item') {
-    // 1) Set items using this set_item
+    // Complete set this item belongs to
+    const parent = SET_ITEM_PARENT[sourceId];
+    if (parent) {
+      results.push({
+        kind: 'set_complete',
+        targetId: parent.id,
+        label: `★ ${parent.nameZh}（完整套装）`,
+        subLabel: '整套合成 → 图鉴入册',
+        icon: parent.items[0].icon,
+        timeText: `${Math.round(parent.completeCraftTimeSeconds / 3600)}小时`,
+        canCraft: canCraftCompleteSet(state, parent.id),
+        ingredients: parent.items.map((it) => ({
+          label: it.nameZh,
+          icon: it.icon,
+          owned: state.setItems[it.id] ?? 0,
+          needed: 1,
+        })),
+      });
+    }
+    // Set items using this set_item
     for (const it of ALL_SET_ITEMS) {
       if (it.recipe.some((r) => r.type === 'set_item' && r.id === sourceId)) {
-        if (canCraftSetItem(state, it.id)) {
-          results.push({
-            kind: 'set_item',
-            targetId: it.id,
-            label: it.nameZh,
-            subLabel: '绿装散件合成',
-            icon: it.icon,
-            timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
-          });
-        }
-      }
-    }
-    // 2) Complete set using this set_item
-    for (const s of SETS) {
-      if (s.items.some((it) => it.id === sourceId) && canCraftCompleteSet(state, s.id)) {
+        const p = SET_ITEM_PARENT[it.id];
         results.push({
-          kind: 'set_complete',
-          targetId: s.id,
-          label: `${s.nameZh}（完整套装）`,
-          subLabel: '整套入册卡合成',
-          icon: s.items[0].icon,
-          timeText: `${Math.round(s.completeCraftTimeSeconds / 3600)}小时`,
+          kind: 'set_item',
+          targetId: it.id,
+          label: it.nameZh,
+          subLabel: `${p.nameZh} · ${it.slot}`,
+          icon: it.icon,
+          timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
+          canCraft: canCraftSetItem(state, it.id),
+          ingredients: it.recipe.map((ing) => ({
+            label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
+            icon: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].icon : RUNEWORD_BY_ID[ing.id].icon,
+            owned: getIngredientOwned(state, ing),
+            needed: ing.count,
+          })),
         });
       }
     }
   } else if (sourceKind === 'rune') {
     const rid = Number(sourceId);
-    // 1) Rune upgrade
-    if (canUpgradeRune(state, rid)) {
-      const def = RUNE_BY_ID[rid];
-      const nextRune = RUNE_BY_ID[def.upgradeTo!];
+    const r = RUNE_BY_ID[rid];
+    if (r && r.upgradeTo !== null && r.upgradeCount !== null) {
+      const nextR = RUNE_BY_ID[r.upgradeTo];
       results.push({
         kind: 'rune_upgrade',
         targetId: String(rid),
-        label: `升级为 ${nextRune.nameZh} (#${nextRune.id})`,
-        subLabel: `${def.nameZh} ×${def.upgradeCount}`,
-        icon: nextRune.icon,
-        timeText: def.requiresFurnace ? `${Math.round((def.upgradeTimeSeconds ?? 300) / 60)}分钟` : '瞬间完成',
+        label: `升级为 ${nextR.nameZh} (#${nextR.id})`,
+        subLabel: `${r.nameZh} ×${r.upgradeCount}`,
+        icon: nextR.icon,
+        timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
+        canCraft: canUpgradeRune(state, rid),
+        ingredients: [
+          { label: r.nameZh, icon: r.icon, owned: state.runes[rid] ?? 0, needed: r.upgradeCount },
+        ],
       });
     }
-    // 2) Runewords using this rune
     for (const rw of RUNEWORDS) {
-      if (rw.runeIds.includes(rid) && canCraftRuneword(state, rw.id)) {
+      if (rw.runeIds.includes(rid)) {
+        const needed = getRuneCountsNeeded(rw);
         results.push({
           kind: 'runeword',
           targetId: rw.id,
@@ -352,27 +467,39 @@ export function getCraftableOptionsUsingItem(
           subLabel: rw.runes.join(' + '),
           icon: rw.icon,
           timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
+          canCraft: canCraftRuneword(state, rw.id),
+          ingredients: Object.entries(needed).map(([k, cnt]) => {
+            const rd = RUNE_BY_ID[Number(k)];
+            return { label: rd.nameZh, icon: rd.icon, owned: state.runes[rd.id] ?? 0, needed: cnt };
+          }),
         });
       }
     }
   } else if (sourceKind === 'runeword') {
     for (const it of ALL_SET_ITEMS) {
       if (it.recipe.some((r) => r.type === 'runeword' && r.id === sourceId)) {
-        if (canCraftSetItem(state, it.id)) {
-          results.push({
-            kind: 'set_item',
-            targetId: it.id,
-            label: it.nameZh,
-            subLabel: '消耗未加锁符文之语',
-            icon: it.icon,
-            timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
-          });
-        }
+        const p = SET_ITEM_PARENT[it.id];
+        results.push({
+          kind: 'set_item',
+          targetId: it.id,
+          label: it.nameZh,
+          subLabel: `${p.nameZh} · ${it.slot}`,
+          icon: it.icon,
+          timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
+          canCraft: canCraftSetItem(state, it.id),
+          ingredients: it.recipe.map((ing) => ({
+            label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
+            icon: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].icon : RUNEWORD_BY_ID[ing.id].icon,
+            owned: getIngredientOwned(state, ing),
+            needed: ing.count,
+          })),
+        });
       }
     }
   }
 
-  return results;
+  // Sort craftable first!
+  return results.sort((a, b) => Number(b.canCraft) - Number(a.canCraft));
 }
 
 export function toggleRunewordLock(state: GameState, uid: string): GameState {
@@ -383,4 +510,3 @@ export function toggleRunewordLock(state: GameState, uid: string): GameState {
     ),
   };
 }
-

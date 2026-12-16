@@ -145,3 +145,4 @@ export async function apiListPlayers(): Promise<{ players: PlayerSummary[] }> {
 export async function apiGetPlayerAlbum(username: string): Promise<PublicPlayerAlbum> {
   return apiFetch(`/api/players/${encodeURIComponent(username)}/album`);
 }
+

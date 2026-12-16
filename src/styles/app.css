@@ -1575,3 +1575,131 @@ button {
     justify-content: center;
   }
 }
+
+/* ===== V0.3: AUTH GATE, UNIFIED SLOTS, CRAFTABLE NOW & WAREHOUSE DETAIL ===== */
+.auth-gate-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 26px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(30, 22, 18, 0.97) 0%, rgba(14, 10, 9, 0.99) 100%);
+  border: 2px solid #8a6a3e;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.92), 0 0 36px rgba(216, 181, 108, 0.18);
+}
+
+.auth-gate-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-gate-logo img {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  border: 2px solid #d8b56c;
+  box-shadow: 0 0 18px rgba(216, 181, 108, 0.35);
+  margin-bottom: 10px;
+}
+
+.auth-gate-logo h1 {
+  font-size: 24px;
+  color: var(--gold-bright);
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+
+.pill.locked-pill {
+  opacity: 0.48;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.unified-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.furnace-card.queued {
+  border-color: #3d8cb3;
+  background: linear-gradient(180deg, #162229 0%, #0d1418 100%);
+}
+
+.furnace-card.completed {
+  border: 2.5px solid #ffd700;
+  background: linear-gradient(180deg, #33250e 0%, #19120a 100%);
+  box-shadow: 0 0 26px rgba(255, 215, 0, 0.42), inset 0 0 22px rgba(255, 215, 0, 0.16);
+  animation: completedPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes completedPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.35); }
+  50% { box-shadow: 0 0 34px rgba(255, 215, 0, 0.65); }
+}
+
+.completed-wrap {
+  border-color: #ffd700;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.18), #090707 75%);
+}
+
+.craftable-now-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.craftable-now-card {
+  border-radius: 9px;
+  padding: 12px;
+  border: 1.5px solid #59442c;
+  background: linear-gradient(180deg, #211915, #120d0b);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.set-progress-panel {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(12, 24, 14, 0.55);
+  border: 1px solid rgba(0, 230, 0, 0.35);
+  margin-bottom: 14px;
+}
+
+.recipe-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #4c3b28;
+  background: #17110e;
+}
+
+.recipe-detail-row.ready {
+  border-color: #3db846;
+  background: linear-gradient(180deg, #19261a, #101711);
+}
+
+.recipe-detail-row.disabled {
+  opacity: 0.68;
+}
+
+@media (max-width: 600px) {
+  .unified-slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .recipe-detail-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

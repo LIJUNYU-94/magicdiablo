@@ -8,7 +8,13 @@ import {
   SET_ITEM_PARENT,
 } from './dataLoader';
 import { getLevelInfo } from './leveling';
-import type { FurnaceTask, GameState, LogEntry, RunewordInstance } from './types';
+import type {
+  ClaimedCraftResult,
+  FurnaceTask,
+  GameState,
+  LogEntry,
+  RunewordInstance,
+} from './types';
 
 function makeUid(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -25,7 +31,6 @@ export function appendLog(
   return [entry, ...state.logs].slice(0, 80);
 }
 
-/** Deterministic integer hash for cycle seeds */
 export function hashSeed(str: string): number {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
@@ -43,7 +48,6 @@ export function getDailyCycleKey(nowMs: number): string {
   return `${y}-${m}-${day}`;
 }
 
-/** Timed merchant refreshes at 08:00, 12:00, 16:00, 20:00 */
 export function getTimedCycleInfo(nowMs: number): { key: string; nextRefreshAt: number } {
   const d = new Date(nowMs);
   const h = d.getHours();
@@ -98,7 +102,6 @@ export function getCycleMerchants(saveSeed: number, nowMs: number) {
   };
 }
 
-/** Roll a Runeword instance (step 1: variant if multi-variant, step 2: variable rolls) */
 export function rollRunewordInstance(runewordId: string, nowMs: number): RunewordInstance {
   const def = RUNEWORD_BY_ID[runewordId];
   let variantKey: string | undefined;
@@ -127,98 +130,53 @@ export function rollRunewordInstance(runewordId: string, nowMs: number): Runewor
     variantLabel,
     rolls,
     isPerfect,
-    locked: isPerfect, // auto-lock perfect rolls for safety!
+    locked: isPerfect,
     createdAt: nowMs,
   };
 }
 
-function settleCompletedTask(state: GameState, task: FurnaceTask, finishedAt: number): void {
-  if (task.kind === 'rune_upgrade') {
-    const targetRuneId = Number(task.targetId);
-    state.runes[targetRuneId] = (state.runes[targetRuneId] ?? 0) + 1;
-    const rune = RUNE_BY_ID[targetRuneId];
-    const prevRune = RUNE_BY_ID[targetRuneId - 1];
-    const gemTier = prevRune?.originalGemTier ?? 'chipped';
-    const xpGain =
-      BALANCE.xpRewards.craftComplete.runeUpgrade[
-        gemTier as keyof typeof BALANCE.xpRewards.craftComplete.runeUpgrade
-      ] ?? 20;
-    state.xp += xpGain;
-    state.logs = appendLog(
-      state,
-      'craft',
-      `炼卡完成：符文升级获得 ${rune.nameZh} (${rune.nameEn} #${rune.id}) +${xpGain} EXP`,
-      targetRuneId >= 24 ? 'gold' : 'orange',
-      finishedAt
-    );
-  } else if (task.kind === 'set_item') {
-    state.setItems[task.targetId] = (state.setItems[task.targetId] ?? 0) + 1;
-    const item = SET_ITEM_BY_ID[task.targetId];
-    const parent = SET_ITEM_PARENT[task.targetId];
-    const xpGain = parent.tier === 'elite_class'
-      ? BALANCE.xpRewards.craftComplete.setPart.elite_class
-      : BALANCE.xpRewards.craftComplete.setPart.exceptional;
-    state.xp += xpGain;
-    state.logs = appendLog(
-      state,
-      'craft',
-      `炼卡完成：获得绿装 ${item.nameZh} +${xpGain} EXP`,
-      'green',
-      finishedAt
-    );
-  } else if (task.kind === 'set_complete') {
-    state.completeSets[task.targetId] = (state.completeSets[task.targetId] ?? 0) + 1;
-    const s = SET_BY_ID[task.targetId];
-    const xpGain = BALANCE.xpRewards.craftComplete.setComplete[s.tier];
-    state.xp += xpGain;
-    state.logs = appendLog(
-      state,
-      'craft',
-      `整套炼成：获得【${s.nameZh}（完整套装）】，可前往图鉴入册！+${xpGain} EXP`,
-      'gold',
-      finishedAt
-    );
-  } else if (task.kind === 'runeword') {
-    const inst = rollRunewordInstance(task.targetId, finishedAt);
-    state.runewords = [inst, ...state.runewords];
-    const def = RUNEWORD_BY_ID[task.targetId];
-    const hoursKey = String(Math.round(def.craftTimeSeconds / 3600)) as keyof typeof BALANCE.xpRewards.craftComplete.runewordByHours;
-    const xpGain = BALANCE.xpRewards.craftComplete.runewordByHours[hoursKey] ?? 100;
-    state.xp += xpGain;
-    const varTxt = inst.variantLabel ? `[${inst.variantLabel}]` : '';
-    const perfTxt = inst.isPerfect ? ' ★满变极品！' : '';
-    state.logs = appendLog(
-      state,
-      'craft',
-      `符文之语炼成：${def.nameZh}${varTxt}${perfTxt} +${xpGain} EXP`,
-      inst.isPerfect ? 'bonus' : 'gold',
-      finishedAt
-    );
+/** Migrate legacy activeFurnaces + queue into unified furnaceSlots seamlessly */
+function normalizeSlots(state: GameState): (FurnaceTask | null)[] {
+  const info = getLevelInfo(state.xp);
+  if (Array.isArray(state.furnaceSlots) && state.furnaceSlots.length > 0) {
+    const slots = state.furnaceSlots.map((t) => (t ? { ...t, status: t.status ?? 'running' } : null));
+    while (slots.length < info.totalSlots) slots.push(null);
+    return slots;
   }
+  // Legacy migration
+  const slots: (FurnaceTask | null)[] = [];
+  for (const f of state.activeFurnaces ?? []) {
+    if (f) slots.push({ ...f, status: 'running' });
+  }
+  for (const q of state.queue ?? []) {
+    slots.push({ ...q, status: 'queued' });
+  }
+  while (slots.length < info.totalSlots) slots.push(null);
+  return slots;
 }
 
 /**
- * Pure offline + realtime settlement function.
- * Protects against clock rollback (never deducts resources or duplicates rewards).
+ * Pure offline + realtime settlement:
+ * - Completed running tasks transition to `status: 'completed'` (stay in slot glowing for manual pickup!)
+ * - Whenever running count < maxConcurrent, earliest queued slot automatically ignites to `running`!
  */
 export function settleState(prev: GameState, nowMs: number): GameState {
-  // Clock rollback protection
   if (nowMs < prev.lastSettledAt) {
     return prev;
   }
 
+  const info = getLevelInfo(prev.xp);
   const next: GameState = {
     ...prev,
     setItems: { ...prev.setItems },
     completeSets: { ...prev.completeSets },
     runes: { ...prev.runes },
     runewords: [...prev.runewords],
-    activeFurnaces: prev.activeFurnaces.map((f) => (f ? { ...f } : null)),
-    queue: prev.queue.map((q) => ({ ...q })),
+    furnaceSlots: normalizeSlots(prev),
     logs: [...prev.logs],
   };
 
-  // 1. Stamina regen (Cow legs: 30min, cap 40)
+  // 1. Cow leg regen (30min, cap 40)
   const cowIntervalMs = BALANCE.stamina.cowLegRegenSeconds * 1000;
   if (next.cowLegs >= BALANCE.stamina.cowLegMax) {
     next.cowLegLastTickAt = nowMs;
@@ -248,55 +206,56 @@ export function settleState(prev: GameState, nowMs: number): GameState {
     }
   }
 
-  // 3. Auto-advance active furnaces & queue chronologically
-  const maxFurnaces = getLevelInfo(next.xp).furnaceCount;
-  while (next.activeFurnaces.length < maxFurnaces) {
-    next.activeFurnaces.push(null);
-  }
-
+  // 3. Chronologically advance unified furnaceSlots (completed tasks wait for manual claim!)
   let progressed = true;
   while (progressed) {
     progressed = false;
-    // Find earliest finishing furnace that has completed by nowMs
+
+    // Find earliest finishing running slot <= nowMs
     let earliestIdx = -1;
     let earliestEnd = Infinity;
-    for (let i = 0; i < next.activeFurnaces.length; i++) {
-      const t = next.activeFurnaces[i];
-      if (t && t.endsAt !== null && t.endsAt <= nowMs && t.endsAt < earliestEnd) {
+    for (let i = 0; i < next.furnaceSlots.length; i++) {
+      const t = next.furnaceSlots[i];
+      if (t && t.status === 'running' && t.endsAt !== null && t.endsAt <= nowMs && t.endsAt < earliestEnd) {
         earliestEnd = t.endsAt;
         earliestIdx = i;
       }
     }
 
     if (earliestIdx !== -1) {
-      const done = next.activeFurnaces[earliestIdx]!;
+      const done = next.furnaceSlots[earliestIdx]!;
       const finishTime = done.endsAt!;
-      settleCompletedTask(next, done, finishTime);
-      next.activeFurnaces[earliestIdx] = null;
+      done.status = 'completed';
 
-      // Immediately pull next queued task starting from finishTime
-      if (next.queue.length > 0) {
-        const upcoming = next.queue.shift()!;
-        upcoming.startedAt = finishTime;
-        upcoming.endsAt = finishTime + upcoming.durationSeconds * 1000;
-        next.activeFurnaces[earliestIdx] = upcoming;
+      // Immediately ignite next queued slot starting at finishTime
+      const runningCount = next.furnaceSlots.filter((s) => s?.status === 'running').length;
+      if (runningCount < info.maxConcurrent) {
+        const nextQueuedIdx = next.furnaceSlots.findIndex((s) => s?.status === 'queued');
+        if (nextQueuedIdx !== -1) {
+          const upcoming = next.furnaceSlots[nextQueuedIdx]!;
+          upcoming.status = 'running';
+          upcoming.startedAt = finishTime;
+          upcoming.endsAt = finishTime + upcoming.durationSeconds * 1000;
+        }
       }
       progressed = true;
     } else {
-      // Fill any idle furnace from queue if present
-      for (let i = 0; i < next.activeFurnaces.length; i++) {
-        if (!next.activeFurnaces[i] && next.queue.length > 0) {
-          const upcoming = next.queue.shift()!;
-          upcoming.startedAt = nowMs;
-          upcoming.endsAt = nowMs + upcoming.durationSeconds * 1000;
-          next.activeFurnaces[i] = upcoming;
+      // Ensure up to maxConcurrent queued slots are running
+      let runningCount = next.furnaceSlots.filter((s) => s?.status === 'running').length;
+      for (let i = 0; i < next.furnaceSlots.length && runningCount < info.maxConcurrent; i++) {
+        const t = next.furnaceSlots[i];
+        if (t && t.status === 'queued') {
+          t.status = 'running';
+          t.startedAt = nowMs;
+          t.endsAt = nowMs + t.durationSeconds * 1000;
+          runningCount++;
           progressed = true;
         }
       }
     }
   }
 
-  // 4. Merchant cycle rollover (reset completed timed orders when cycle advances)
+  // 4. Merchant cycle rollover
   const dailyKey = getDailyCycleKey(nowMs);
   const timedInfo = getTimedCycleInfo(nowMs);
   if (dailyKey !== next.dailyCycleKey) {
@@ -311,11 +270,131 @@ export function settleState(prev: GameState, nowMs: number): GameState {
   return next;
 }
 
+/** Manually claim a completed furnace slot -> grants item + XP + reveals runeword roll! */
+export function claimFurnaceSlot(
+  prev: GameState,
+  slotIdx: number,
+  nowMs = Date.now()
+): { nextState: GameState; reward: ClaimedCraftResult } | null {
+  const slots = normalizeSlots(prev);
+  const task = slots[slotIdx];
+  if (!task || task.status !== 'completed') return null;
+
+  const next: GameState = {
+    ...prev,
+    setItems: { ...prev.setItems },
+    completeSets: { ...prev.completeSets },
+    runes: { ...prev.runes },
+    runewords: [...prev.runewords],
+    furnaceSlots: slots.map((s, i) => (i === slotIdx ? null : s)),
+    logs: [...prev.logs],
+  };
+
+  let reward: ClaimedCraftResult;
+
+  if (task.kind === 'rune_upgrade') {
+    const targetRuneId = Number(task.targetId);
+    next.runes[targetRuneId] = (next.runes[targetRuneId] ?? 0) + 1;
+    const rune = RUNE_BY_ID[targetRuneId];
+    const prevRune = RUNE_BY_ID[targetRuneId - 1];
+    const gemTier = prevRune?.originalGemTier ?? 'chipped';
+    const xpGain =
+      BALANCE.xpRewards.craftComplete.runeUpgrade[
+        gemTier as keyof typeof BALANCE.xpRewards.craftComplete.runeUpgrade
+      ] ?? 20;
+    next.xp += xpGain;
+    next.logs = appendLog(
+      next,
+      'craft',
+      `取出成品：符文 ${rune.nameZh} (#${rune.id}) +${xpGain} EXP`,
+      targetRuneId >= 24 ? 'gold' : 'orange',
+      nowMs
+    );
+    reward = {
+      kind: 'rune_upgrade',
+      title: `${rune.nameZh} (#${rune.id})`,
+      subtitle: `${rune.nameEn} · 符文升级完成`,
+      icon: rune.icon,
+      xpGained: xpGain,
+    };
+  } else if (task.kind === 'set_item') {
+    next.setItems[task.targetId] = (next.setItems[task.targetId] ?? 0) + 1;
+    const item = SET_ITEM_BY_ID[task.targetId];
+    const parent = SET_ITEM_PARENT[task.targetId];
+    const xpGain =
+      parent.tier === 'elite_class'
+        ? BALANCE.xpRewards.craftComplete.setPart.elite_class
+        : BALANCE.xpRewards.craftComplete.setPart.exceptional;
+    next.xp += xpGain;
+    next.logs = appendLog(
+      next,
+      'craft',
+      `取出成品：绿装【${item.nameZh}】+${xpGain} EXP`,
+      'green',
+      nowMs
+    );
+    reward = {
+      kind: 'set_item',
+      title: item.nameZh,
+      subtitle: `${parent.nameZh} · ${item.slot}`,
+      icon: item.icon,
+      xpGained: xpGain,
+    };
+  } else if (task.kind === 'set_complete') {
+    next.completeSets[task.targetId] = (next.completeSets[task.targetId] ?? 0) + 1;
+    const s = SET_BY_ID[task.targetId];
+    const xpGain = BALANCE.xpRewards.craftComplete.setComplete[s.tier];
+    next.xp += xpGain;
+    next.logs = appendLog(
+      next,
+      'craft',
+      `取出整套卡：【${s.nameZh}（完整套装）】，可前往图鉴入册！+${xpGain} EXP`,
+      'gold',
+      nowMs
+    );
+    reward = {
+      kind: 'set_complete',
+      title: `★ ${s.nameZh}（完整套装）`,
+      subtitle: '可前往「图鉴」整套入册获取海量经验',
+      icon: s.items[0].icon,
+      xpGained: xpGain,
+    };
+  } else {
+    const inst = rollRunewordInstance(task.targetId, nowMs);
+    next.runewords = [inst, ...next.runewords];
+    const def = RUNEWORD_BY_ID[task.targetId];
+    const hoursKey = String(Math.round(def.craftTimeSeconds / 3600)) as keyof typeof BALANCE.xpRewards.craftComplete.runewordByHours;
+    const xpGain = BALANCE.xpRewards.craftComplete.runewordByHours[hoursKey] ?? 100;
+    next.xp += xpGain;
+    const varTxt = inst.variantLabel ? `·${inst.variantLabel}` : '';
+    const perfTxt = inst.isPerfect ? ' ★满变极品！' : '';
+    next.logs = appendLog(
+      next,
+      'craft',
+      `取出符文之语：【${def.nameZh}${varTxt}】${perfTxt} +${xpGain} EXP`,
+      inst.isPerfect ? 'bonus' : 'gold',
+      nowMs
+    );
+    const varObj = def.variants?.find((v) => v.key === inst.variantKey);
+    reward = {
+      kind: 'runeword',
+      title: `${def.nameZh}${varTxt}`,
+      subtitle: `${def.nameEn}${inst.isPerfect ? ' · ★ 满变极品已自动加锁！' : ''}`,
+      icon: varObj ? varObj.icon : def.icon,
+      xpGained: xpGain,
+      isPerfect: inst.isPerfect,
+      runewordInstance: inst,
+    };
+  }
+
+  return { nextState: settleState(next, nowMs), reward };
+}
+
 export function createInitialState(nowMs = Date.now()): GameState {
   const dailyKey = getDailyCycleKey(nowMs);
   const timedKey = getTimedCycleInfo(nowMs).key;
   return {
-    version: 1,
+    version: 2,
     saveSeed: Math.floor(Math.random() * 1_000_000_000),
     xp: 0,
     honor: 0,
@@ -328,8 +407,7 @@ export function createInitialState(nowMs = Date.now()): GameState {
     completeSets: {},
     runes: {},
     runewords: [],
-    activeFurnaces: [null],
-    queue: [],
+    furnaceSlots: [null, null, null],
     setAlbum: {},
     runewordAlbum: {},
     dailyCycleKey: dailyKey,
@@ -342,7 +420,7 @@ export function createInitialState(nowMs = Date.now()): GameState {
         id: 'init_log',
         timestamp: nowMs,
         category: 'system',
-        text: '欢迎来到《庇护所秘录》！点击右上角牛腿、高塔体力或地狱熔炉即可开始收集。',
+        text: '欢迎来到《庇护所秘录》！前期先挑战「女伯爵」收集低级符文、制作符文之语入册升级，Lv.20 解锁奶牛关，Lv.25 解锁地狱熔炉！',
         highlight: 'gold',
       },
     ],
@@ -356,4 +434,3 @@ export function formatDuration(ms: number): string {
   const s = totalSec % 60;
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
-

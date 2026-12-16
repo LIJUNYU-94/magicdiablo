@@ -8,8 +8,10 @@ export interface LevelInfo {
   currentLevelXp: number;
   nextLevelXp: number | null;
   progressPct: number;
-  furnaceCount: number;
-  queueCapacity: number;
+  totalSlots: number;
+  maxConcurrent: number;
+  cowUnlocked: boolean;
+  hellforgeUnlocked: boolean;
   title: string;
   frame: 'normal' | 'nightmare' | 'hell' | 'legend';
   unlockedDifficulties: Difficulty[];
@@ -36,12 +38,12 @@ export function getLevelInfo(xp: number): LevelInfo {
       ? 100
       : Math.max(0, Math.min(100, ((xp - floorXp) / (ceilXp - floorXp)) * 100));
 
-  let furnaceCount = 1;
-  let queueCapacity = 2;
+  let totalSlots = 3;
+  let maxConcurrent = 1;
   for (const rule of BALANCE.furnaceUnlocks) {
     if (level >= rule.minLevel) {
-      furnaceCount = rule.furnaces;
-      queueCapacity = rule.queueSlots;
+      totalSlots = rule.totalSlots;
+      maxConcurrent = rule.maxConcurrent;
     }
   }
 
@@ -63,11 +65,12 @@ export function getLevelInfo(xp: number): LevelInfo {
     currentLevelXp: xp - floorXp,
     nextLevelXp: ceilXp !== null ? ceilXp - floorXp : null,
     progressPct,
-    furnaceCount,
-    queueCapacity,
+    totalSlots,
+    maxConcurrent,
+    cowUnlocked: level >= BALANCE.featureUnlocks.cow,
+    hellforgeUnlocked: level >= BALANCE.featureUnlocks.hellforge,
     title,
     frame,
     unlockedDifficulties,
   };
 }
-

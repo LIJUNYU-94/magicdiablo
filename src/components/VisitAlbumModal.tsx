@@ -215,3 +215,4 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
     </div>
   );
 };
+

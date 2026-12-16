@@ -16,17 +16,18 @@ import {
   canCraftSetItem,
   canUpgradeRune,
   countUnlockedRuneword,
+  getAllCraftableNow,
   getIngredientOwned,
   getRuneCountsNeeded,
-  hasFurnaceOrQueueCapacity,
+  hasFreeFurnaceSlot,
+  type CraftableEntry,
 } from '../core/craftEngine';
-import type { GameState, RecipeIngredient, SetDef } from '../core/types';
+import type { GameState, RecipeIngredient, SetDef, SetTier } from '../core/types';
 
-type CraftMode = 'sets' | 'runes' | 'runewords';
+type CraftMode = 'craftable' | 'sets' | 'runes' | 'runewords';
 
 interface Props {
   state: GameState;
-  initialMode?: CraftMode;
   onClose: () => void;
   onCraftSetItem: (setItemId: string) => void;
   onCraftCompleteSet: (setId: string) => void;
@@ -36,30 +37,28 @@ interface Props {
 
 export const FurnaceModal: React.FC<Props> = ({
   state,
-  initialMode = 'sets',
   onClose,
   onCraftSetItem,
   onCraftCompleteSet,
   onUpgradeRune,
   onCraftRuneword,
 }) => {
-  const [mode, setMode] = useState<CraftMode>(initialMode);
-  const [selectedSetId, setSelectedSetId] = useState<string>('tal_rashas_wrappings');
+  // Default opens directly on "✨ 当前可合成" so the player immediately sees what can be crafted!
+  const [mode, setMode] = useState<CraftMode>('craftable');
+  const [setTierFilter, setSetTierFilter] = useState<SetTier>('elite_class');
+  const [selectedSetId, setSelectedSetId] = useState<string | null>(null);
   const [rwSearch, setRwSearch] = useState('');
   const [onlyCraftableRw, setOnlyCraftableRw] = useState(false);
 
-  const hasCapacity = hasFurnaceOrQueueCapacity(state);
-  const currentSet: SetDef = SET_BY_ID[selectedSetId] ?? SETS[0];
-  const canMakeComplete = canCraftCompleteSet(state, currentSet.id);
-  const ownedPiecesCount = currentSet.items.filter((it) => (state.setItems[it.id] ?? 0) >= 1).length;
+  const hasCapacity = hasFreeFurnaceSlot(state);
+  const craftableNow = useMemo(() => getAllCraftableNow(state), [state]);
 
-  const groupedSets = useMemo(() => {
-    return {
-      elite_class: SETS.filter((s) => s.tier === 'elite_class'),
-      exceptional: SETS.filter((s) => s.tier === 'exceptional'),
-      normal: SETS.filter((s) => s.tier === 'normal'),
-    };
-  }, []);
+  const currentSet: SetDef | null = selectedSetId ? SET_BY_ID[selectedSetId] ?? null : null;
+
+  const setsInTier = useMemo(
+    () => SETS.filter((s) => s.tier === setTierFilter),
+    [setTierFilter]
+  );
 
   const filteredRunewords = useMemo(() => {
     const q = rwSearch.trim().toLowerCase();
@@ -73,6 +72,13 @@ export const FurnaceModal: React.FC<Props> = ({
       );
     });
   }, [rwSearch, onlyCraftableRw, state]);
+
+  const executeCraftEntry = (entry: CraftableEntry) => {
+    if (entry.kind === 'set_complete') onCraftCompleteSet(entry.targetId);
+    else if (entry.kind === 'set_item') onCraftSetItem(entry.targetId);
+    else if (entry.kind === 'runeword') onCraftRuneword(entry.targetId);
+    else if (entry.kind === 'rune_upgrade') onUpgradeRune(Number(entry.targetId));
+  };
 
   const renderIngredientCard = (ing: RecipeIngredient, keyPrefix: string) => {
     const owned = getIngredientOwned(state, ing);
@@ -104,6 +110,7 @@ export const FurnaceModal: React.FC<Props> = ({
               </div>
               {canCraftThis && (
                 <button
+                  type="button"
                   className="mini-craft-btn"
                   onClick={() => onCraftSetItem(item.id)}
                 >
@@ -113,12 +120,13 @@ export const FurnaceModal: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* Expand 1 more level if this ingredient is itself an exceptional craftable set item */}
           {item.craftable && item.recipe.length > 0 && (
             <>
               <div className="tree-line cyan" />
               <div className="tree-children sub">
-                {item.recipe.map((subIng, idx) => renderIngredientCard(subIng, `${keyPrefix}-sub-${idx}`))}
+                {item.recipe.map((subIng, idx) =>
+                  renderIngredientCard(subIng, `${keyPrefix}-sub-${idx}`)
+                )}
               </div>
             </>
           )}
@@ -157,6 +165,7 @@ export const FurnaceModal: React.FC<Props> = ({
               </div>
               {canCraftRw && (
                 <button
+                  type="button"
                   className="mini-craft-btn gold"
                   onClick={() => onCraftRuneword(rw.id)}
                 >
@@ -173,179 +182,304 @@ export const FurnaceModal: React.FC<Props> = ({
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-box furnace-modal-box" onClick={(e) => e.stopPropagation()}>
-        {/* Header with 3 craft modes */}
         <div className="fmodal-header">
           <div className="fmodal-tabs">
             <button
+              type="button"
+              className={`fmodal-tab ${mode === 'craftable' ? 'active' : ''}`}
+              onClick={() => setMode('craftable')}
+            >
+              ✨ 当前可合成 ({craftableNow.length})
+            </button>
+            <button
+              type="button"
               className={`fmodal-tab ${mode === 'sets' ? 'active' : ''}`}
               onClick={() => setMode('sets')}
             >
-              绿色套装合成树
+              绿色套装树
             </button>
             <button
+              type="button"
               className={`fmodal-tab ${mode === 'runes' ? 'active' : ''}`}
               onClick={() => setMode('runes')}
             >
               符文升级
             </button>
             <button
+              type="button"
               className={`fmodal-tab ${mode === 'runewords' ? 'active' : ''}`}
               onClick={() => setMode('runewords')}
             >
               符文之语 (98)
             </button>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {!hasCapacity && (
               <span style={{ fontSize: 12, color: '#ff8a6b' }}>
-                炉位与等待队列已满（1~9号符文仍可瞬间合成）
+                炼卡槽已满（1~9号符文仍可瞬间升级）
               </span>
             )}
-            <button className="modal-close" style={{ position: 'static' }} onClick={onClose}>
+            <button type="button" className="modal-close" style={{ position: 'static' }} onClick={onClose}>
               ✕
             </button>
           </div>
         </div>
 
-        {/* BODY */}
         <div className="fmodal-body">
-          {/* MODE 1: GREEN SET SYNTHESIS TREE */}
-          {mode === 'sets' && (
-            <div>
-              <div className="set-picker-bar">
-                <label style={{ fontSize: 12.5, color: '#d8b56c', fontWeight: 700 }}>
-                  选择套装：
-                </label>
-                <select
-                  className="dark-select"
-                  value={selectedSetId}
-                  onChange={(e) => setSelectedSetId(e.target.value)}
-                >
-                  <optgroup label="高级 / 职业套装（8套）">
-                    {groupedSets.elite_class.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        ★ {s.nameZh} ({s.items.length}件)
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="扩展套装（9套）">
-                    {groupedSets.exceptional.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        ◆ {s.nameZh} ({s.items.length}件)
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="基础套装（17套）">
-                    {groupedSets.normal.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        ● {s.nameZh} ({s.items.length}件)
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-                <span style={{ fontSize: 12, color: '#9e8d74' }}>
-                  整套已备齐部件：<strong style={{ color: '#ffe69b' }}>{ownedPiecesCount}/{currentSet.items.length}</strong>
-                  {' · '}仅材料齐备的卡片会显示「合成」按钮
-                </span>
-              </div>
-
-              {/* TOP COMPLETE SET MASTER VERTICAL CARD */}
-              <div className="tree-master-row">
-                <div className={`mcard master ${canMakeComplete ? 'ready' : ''}`}>
-                  <div className="mcard-top">
-                    <span>★ 完整套装卡</span>
-                    <span>{Math.round(currentSet.completeCraftTimeSeconds / 3600)}h</span>
-                  </div>
-                  <div
-                    className="master-mosaic-mini"
-                    style={{ gridTemplateColumns: `repeat(${Math.min(currentSet.items.length, 6)}, 1fr)` }}
-                  >
-                    {currentSet.items.map((it) => {
-                      const hasIt = (state.setItems[it.id] ?? 0) >= 1;
-                      return (
-                        <img
-                          key={it.id}
-                          src={assetUrl(it.icon)}
-                          alt={it.nameZh}
-                          style={{ opacity: hasIt ? 1 : 0.28, filter: hasIt ? 'none' : 'grayscale(1)' }}
-                        />
-                      );
-                    })}
-                  </div>
-                  <div className="mcard-foot">
-                    <div className="mcard-name" style={{ fontSize: 13.5, color: '#7eff7e' }}>
-                      {currentSet.nameZh}
-                    </div>
-                    <div style={{ fontSize: 10, color: '#b49b76', marginTop: 2 }}>
-                      仓库整套卡：{state.completeSets[currentSet.id] ?? 0} 套
-                    </div>
-                    {canMakeComplete && (
-                      <button
-                        className="mini-craft-btn master-btn"
-                        onClick={() => onCraftCompleteSet(currentSet.id)}
-                      >
-                        合成整套 ({Math.round(currentSet.completeCraftTimeSeconds / 3600)}h)
-                      </button>
-                    )}
-                  </div>
+          {/* MODE 0 (DEFAULT): EVERYTHING CURRENTLY CRAFTABLE */}
+          {mode === 'craftable' && (
+            craftableNow.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '36px 16px', color: '#9e8d74' }}>
+                <div style={{ fontSize: 15, color: '#e8dcc8', marginBottom: 8 }}>
+                  当前材料还不足以合成任何物品（或炼卡槽已满）
+                </div>
+                <div style={{ fontSize: 12.5 }}>
+                  提示：前期可先挑战右上角「女伯爵」收集 1~8 号符文，凑齐 2~3 颗即可制作开荒符文之语（如钢铁、隐秘、叶子）！
                 </div>
               </div>
-
-              <div className="tree-top-connector" />
-
-              {/* SET PIECES COLUMNS */}
-              <div
-                className="tree-piece-cols"
-                style={{ gridTemplateColumns: `repeat(${currentSet.items.length}, minmax(150px, 1fr))` }}
-              >
-                {currentSet.items.map((piece) => {
-                  const owned = state.setItems[piece.id] ?? 0;
-                  const canCraftPiece = canCraftSetItem(state, piece.id);
-                  const hrs = piece.craftTimeSeconds
-                    ? Math.round(piece.craftTimeSeconds / 3600)
-                    : null;
-
-                  return (
-                    <div key={piece.id} className="tree-col">
-                      <div className={`mcard elite ${owned >= 1 ? 'has-stock' : 'low-stock'}`}>
-                        <div className="mcard-top">
-                          <span>{piece.slot}</span>
-                          {hrs !== null && <span>{hrs}h</span>}
+            ) : (
+              <div className="craftable-now-grid">
+                {craftableNow.map((entry) => (
+                  <div key={`${entry.kind}-${entry.targetId}`} className="craftable-now-card">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                      <img
+                        src={assetUrl(entry.icon)}
+                        alt={entry.label}
+                        style={{
+                          width: 44,
+                          height: 50,
+                          objectFit: 'contain',
+                          background: '#090707',
+                          borderRadius: 6,
+                          padding: 3,
+                          border: '1px solid #6b5234',
+                        }}
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 13.5, fontWeight: 700, color: '#ffe69b' }}>
+                          {entry.label}
                         </div>
-                        <div className="mcard-art elite-art">
-                          <img src={assetUrl(piece.icon)} alt={piece.nameZh} />
-                          <span className={`stock-pill ${owned >= 1 ? 'ok' : 'lack'}`}>
-                            {owned}/1
-                          </span>
-                        </div>
-                        <div className="mcard-foot">
-                          <div className="mcard-name">{piece.nameZh}</div>
-                          {canCraftPiece && (
-                            <button
-                              className="mini-craft-btn"
-                              onClick={() => onCraftSetItem(piece.id)}
-                            >
-                              合成 ({hrs}h)
-                            </button>
-                          )}
+                        <div style={{ fontSize: 11, color: '#b49b76' }}>
+                          {entry.subLabel} · 耗时 {entry.timeText}
                         </div>
                       </div>
+                    </div>
+                    <div className="trade-group" style={{ marginBottom: 10 }}>
+                      {entry.ingredients.map((ing, idx) => (
+                        <span key={idx} className="trade-chip ok">
+                          <img src={assetUrl(ing.icon)} alt="" />
+                          {ing.label} {ing.owned}/{ing.needed}
+                        </span>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      style={{ width: '100%', padding: '7px 12px', fontSize: 12.5 }}
+                      onClick={() => executeCraftEntry(entry)}
+                    >
+                      投入炼卡（{entry.timeText}）
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )
+          )}
 
-                      {piece.craftable && piece.recipe.length > 0 && (
-                        <>
-                          <div className="tree-line" />
-                          <div className="tree-children">
-                            {piece.recipe.map((ing, idx) =>
-                              renderIngredientCard(ing, `${piece.id}-${idx}`)
-                            )}
+          {/* MODE 1: VISUAL SET PICKER (NO NATIVE <select>!) + SYNTHESIS TREE */}
+          {mode === 'sets' && (
+            !currentSet ? (
+              <div>
+                <div className="fmodal-tabs" style={{ marginBottom: 14 }}>
+                  <button
+                    type="button"
+                    className={`fmodal-tab ${setTierFilter === 'elite_class' ? 'active' : ''}`}
+                    onClick={() => setSetTierFilter('elite_class')}
+                  >
+                    ★ 职业套装 (8)
+                  </button>
+                  <button
+                    type="button"
+                    className={`fmodal-tab ${setTierFilter === 'exceptional' ? 'active' : ''}`}
+                    onClick={() => setSetTierFilter('exceptional')}
+                  >
+                    ◆ 扩展套装 (9)
+                  </button>
+                  <button
+                    type="button"
+                    className={`fmodal-tab ${setTierFilter === 'normal' ? 'active' : ''}`}
+                    onClick={() => setSetTierFilter('normal')}
+                  >
+                    ● 基础套装 (17)
+                  </button>
+                </div>
+
+                <div className="album-set-grid">
+                  {setsInTier.map((s) => {
+                    const ownedCount = s.items.filter((it) => (state.setItems[it.id] ?? 0) >= 1).length;
+                    const anyCraftable =
+                      canCraftCompleteSet(state, s.id) ||
+                      s.items.some((it) => canCraftSetItem(state, it.id));
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className={`album-set-card clickable-card ${anyCraftable ? 'can-register' : ''}`}
+                        style={{ textAlign: 'left', color: 'inherit', opacity: 1 }}
+                        onClick={() => setSelectedSetId(s.id)}
+                      >
+                        <div className="album-card-top">
+                          <span style={{ color: anyCraftable ? '#7eff7e' : '#c8b698' }}>
+                            {anyCraftable ? '✨ 有可合成项' : `${s.items.length} 件套`}
+                          </span>
+                          <span>
+                            库存 {ownedCount}/{s.items.length}
+                          </span>
+                        </div>
+                        <div
+                          className="album-mosaic"
+                          style={{ gridTemplateColumns: `repeat(${Math.min(s.items.length, 6)}, 1fr)` }}
+                        >
+                          {s.items.map((it) => {
+                            const has = (state.setItems[it.id] ?? 0) > 0;
+                            return (
+                              <img
+                                key={it.id}
+                                src={assetUrl(it.icon)}
+                                alt={it.nameZh}
+                                style={{ opacity: has ? 1 : 0.32, filter: has ? 'none' : 'grayscale(1)' }}
+                              />
+                            );
+                          })}
+                        </div>
+                        <div className="album-card-foot">
+                          <div style={{ fontSize: 13, fontWeight: 700, color: '#7eff7e' }}>
+                            {s.nameZh}
                           </div>
-                        </>
+                          <div style={{ fontSize: 10, color: '#9e8d74' }}>{s.nameEn}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div className="set-picker-bar">
+                  <button
+                    type="button"
+                    className="fmodal-tab"
+                    onClick={() => setSelectedSetId(null)}
+                  >
+                    ← 返回选择其他套装
+                  </button>
+                  <strong style={{ color: '#7eff7e', fontSize: 15 }}>
+                    ★ {currentSet.nameZh} ({currentSet.nameEn})
+                  </strong>
+                  <span style={{ fontSize: 12, color: '#9e8d74' }}>
+                    仅材料齐备的卡片亮出「合成」按钮
+                  </span>
+                </div>
+
+                {/* TOP COMPLETE SET MASTER VERTICAL CARD */}
+                <div className="tree-master-row">
+                  <div className={`mcard master ${canCraftCompleteSet(state, currentSet.id) ? 'ready' : ''}`}>
+                    <div className="mcard-top">
+                      <span>★ 完整套装卡</span>
+                      <span>{Math.round(currentSet.completeCraftTimeSeconds / 3600)}h</span>
+                    </div>
+                    <div
+                      className="master-mosaic-mini"
+                      style={{ gridTemplateColumns: `repeat(${Math.min(currentSet.items.length, 6)}, 1fr)` }}
+                    >
+                      {currentSet.items.map((it) => {
+                        const hasIt = (state.setItems[it.id] ?? 0) >= 1;
+                        return (
+                          <img
+                            key={it.id}
+                            src={assetUrl(it.icon)}
+                            alt={it.nameZh}
+                            style={{ opacity: hasIt ? 1 : 0.28, filter: hasIt ? 'none' : 'grayscale(1)' }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="mcard-foot">
+                      <div className="mcard-name" style={{ fontSize: 13.5, color: '#7eff7e' }}>
+                        {currentSet.nameZh}
+                      </div>
+                      <div style={{ fontSize: 10, color: '#b49b76', marginTop: 2 }}>
+                        仓库整套卡：{state.completeSets[currentSet.id] ?? 0} 套
+                      </div>
+                      {canCraftCompleteSet(state, currentSet.id) && (
+                        <button
+                          type="button"
+                          className="mini-craft-btn master-btn"
+                          onClick={() => onCraftCompleteSet(currentSet.id)}
+                        >
+                          合成整套 ({Math.round(currentSet.completeCraftTimeSeconds / 3600)}h)
+                        </button>
                       )}
                     </div>
-                  );
-                })}
+                  </div>
+                </div>
+
+                <div className="tree-top-connector" />
+
+                <div
+                  className="tree-piece-cols"
+                  style={{ gridTemplateColumns: `repeat(${currentSet.items.length}, minmax(150px, 1fr))` }}
+                >
+                  {currentSet.items.map((piece) => {
+                    const owned = state.setItems[piece.id] ?? 0;
+                    const canCraftPiece = canCraftSetItem(state, piece.id);
+                    const hrs = piece.craftTimeSeconds
+                      ? Math.round(piece.craftTimeSeconds / 3600)
+                      : null;
+
+                    return (
+                      <div key={piece.id} className="tree-col">
+                        <div className={`mcard elite ${owned >= 1 ? 'has-stock' : 'low-stock'}`}>
+                          <div className="mcard-top">
+                            <span>{piece.slot}</span>
+                            {hrs !== null && <span>{hrs}h</span>}
+                          </div>
+                          <div className="mcard-art elite-art">
+                            <img src={assetUrl(piece.icon)} alt={piece.nameZh} />
+                            <span className={`stock-pill ${owned >= 1 ? 'ok' : 'lack'}`}>
+                              {owned}/1
+                            </span>
+                          </div>
+                          <div className="mcard-foot">
+                            <div className="mcard-name">{piece.nameZh}</div>
+                            {canCraftPiece && (
+                              <button
+                                type="button"
+                                className="mini-craft-btn"
+                                onClick={() => onCraftSetItem(piece.id)}
+                              >
+                                合成 ({hrs}h)
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        {piece.craftable && piece.recipe.length > 0 && (
+                          <>
+                            <div className="tree-line" />
+                            <div className="tree-children">
+                              {piece.recipe.map((ing, idx) =>
+                                renderIngredientCard(ing, `${piece.id}-${idx}`)
+                              )}
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )
           )}
 
           {/* MODE 2: RUNE UPGRADE */}
@@ -383,6 +517,7 @@ export const FurnaceModal: React.FC<Props> = ({
                     </div>
                     {canUp && (
                       <button
+                        type="button"
                         className="mini-craft-btn gold"
                         style={{ width: '100%', marginTop: 6 }}
                         onClick={() => onUpgradeRune(r.id)}
@@ -404,7 +539,7 @@ export const FurnaceModal: React.FC<Props> = ({
                   className="dark-input"
                   value={rwSearch}
                   onChange={(e) => setRwSearch(e.target.value)}
-                  placeholder="搜索符文之语名称或符文（如：精神 / Spirit / Ber）..."
+                  placeholder="搜索符文之语或符文（如：隐秘 / 精神 / Tal）..."
                 />
                 <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: '#e0d2ba', cursor: 'pointer' }}>
                   <input
@@ -414,9 +549,7 @@ export const FurnaceModal: React.FC<Props> = ({
                   />
                   仅显示当前可制作
                 </label>
-                <span style={{ fontSize: 12, color: '#9e8d74' }}>
-                  共 {filteredRunewords.length} 种
-                </span>
+                <span style={{ fontSize: 12, color: '#9e8d74' }}>共 {filteredRunewords.length} 种</span>
               </div>
 
               <div className="rw-craft-grid">
@@ -434,9 +567,7 @@ export const FurnaceModal: React.FC<Props> = ({
                       </div>
                       <div className="mcard-art" style={{ height: 56 }}>
                         <img src={assetUrl(rw.icon)} alt={rw.nameZh} />
-                        {ownedUnlocked > 0 && (
-                          <span className="stock-pill ok">仓:{ownedUnlocked}</span>
-                        )}
+                        {ownedUnlocked > 0 && <span className="stock-pill ok">仓:{ownedUnlocked}</span>}
                       </div>
                       <div className="mcard-runes" style={{ gap: 4, padding: '4px 6px' }}>
                         {rw.runeIds.map((rid, idx) => {
@@ -460,6 +591,7 @@ export const FurnaceModal: React.FC<Props> = ({
                         <div style={{ fontSize: 9.5, color: '#9e8d74' }}>{rw.nameEn}</div>
                         {canMake && (
                           <button
+                            type="button"
                             className="mini-craft-btn gold"
                             style={{ width: '100%', marginTop: 5 }}
                             onClick={() => onCraftRuneword(rw.id)}
@@ -479,4 +611,3 @@ export const FurnaceModal: React.FC<Props> = ({
     </div>
   );
 };
-

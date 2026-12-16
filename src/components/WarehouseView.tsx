@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  RUNE_BY_ID,
   RUNES,
   RUNEWORD_BY_ID,
   SET_BY_ID,
@@ -8,24 +7,27 @@ import {
   SET_ITEM_PARENT,
   assetUrl,
 } from '../core/dataLoader';
-import { getCraftableOptionsUsingItem, type QuickCraftOption } from '../core/craftEngine';
-import type { GameState } from '../core/types';
+import { getAllRecipesUsingItem, type CraftableEntry } from '../core/craftEngine';
+import type { GameState, SetDef } from '../core/types';
 
 type SubTab = 'set_items' | 'complete_sets' | 'runes' | 'runewords';
 
 interface Props {
   state: GameState;
   onToggleLock: (uid: string) => void;
-  onQuickCraft: (opt: QuickCraftOption) => void;
+  onQuickCraft: (entry: CraftableEntry) => void;
 }
 
 export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCraft }) => {
-  const [subTab, setSubTab] = useState<SubTab>('set_items');
+  const [subTab, setSubTab] = useState<SubTab>('runes');
   const [rwFilter, setRwFilter] = useState('');
   const [onlyPerfect, setOnlyPerfect] = useState(false);
-  const [quickModal, setQuickModal] = useState<{
+  const [detailModal, setDetailModal] = useState<{
     title: string;
-    options: QuickCraftOption[];
+    subtitle: string;
+    icon: string;
+    parentSet?: SetDef;
+    recipes: CraftableEntry[];
   } | null>(null);
 
   const ownedSetItems = useMemo(
@@ -61,68 +63,121 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
     });
   }, [state.runewords, rwFilter, onlyPerfect]);
 
-  const openQuickCraft = (
+  const openDetail = (
     sourceKind: 'set_item' | 'rune' | 'runeword',
     sourceId: string,
-    title: string
+    title: string,
+    subtitle: string,
+    icon: string,
+    parentSet?: SetDef
   ) => {
-    const options = getCraftableOptionsUsingItem(state, sourceKind, sourceId);
-    setQuickModal({ title, options });
+    const recipes = getAllRecipesUsingItem(state, sourceKind, sourceId);
+    setDetailModal({ title, subtitle, icon, parentSet, recipes });
   };
 
   return (
     <>
       <div className="room-header">
         <div>
-          <div className="room-title">无限仓库</div>
+          <div className="room-title">仓库</div>
           <div className="room-sub">
-            点击任意绿装、符文或未加锁符文之语，可直接查看当前材料齐备的可合成项目
+            点击任意物品可查看所属套装收集进度与全部合成去向（亮色可直接投入炼卡，灰色显示缺少材料）
           </div>
         </div>
         <div className="fmodal-tabs">
           <button
-            className={`fmodal-tab ${subTab === 'set_items' ? 'active' : ''}`}
-            onClick={() => setSubTab('set_items')}
-          >
-            绿装散件 ({ownedSetItems.reduce((a, b) => a + b.qty, 0)})
-          </button>
-          <button
-            className={`fmodal-tab ${subTab === 'complete_sets' ? 'active' : ''}`}
-            onClick={() => setSubTab('complete_sets')}
-          >
-            完整套装 ({ownedCompleteSets.reduce((a, b) => a + b.qty, 0)})
-          </button>
-          <button
+            type="button"
             className={`fmodal-tab ${subTab === 'runes' ? 'active' : ''}`}
             onClick={() => setSubTab('runes')}
           >
             符文 ({ownedRunes.reduce((a, b) => a + b.qty, 0)})
           </button>
           <button
+            type="button"
             className={`fmodal-tab ${subTab === 'runewords' ? 'active' : ''}`}
             onClick={() => setSubTab('runewords')}
           >
             符文之语 ({state.runewords.length})
           </button>
+          <button
+            type="button"
+            className={`fmodal-tab ${subTab === 'set_items' ? 'active' : ''}`}
+            onClick={() => setSubTab('set_items')}
+          >
+            绿装散件 ({ownedSetItems.reduce((a, b) => a + b.qty, 0)})
+          </button>
+          <button
+            type="button"
+            className={`fmodal-tab ${subTab === 'complete_sets' ? 'active' : ''}`}
+            onClick={() => setSubTab('complete_sets')}
+          >
+            完整套装 ({ownedCompleteSets.reduce((a, b) => a + b.qty, 0)})
+          </button>
         </div>
       </div>
 
+      {subTab === 'runes' && (
+        ownedRunes.length === 0 ? (
+          <div style={{ color: '#8a7a64', fontSize: 13 }}>暂无符文，点击右上角「高塔」挑战女伯爵获取。</div>
+        ) : (
+          <div className="inv-grid">
+            {ownedRunes.map(({ rune, qty }) => {
+              const recipes = getAllRecipesUsingItem(state, 'rune', String(rune.id));
+              const readyCount = recipes.filter((r) => r.canCraft).length;
+              return (
+                <div
+                  key={rune.id}
+                  className={`inv-card orange clickable-card ${readyCount > 0 ? 'can-craft-glow' : ''}`}
+                  onClick={() =>
+                    openDetail(
+                      'rune',
+                      String(rune.id),
+                      `#${rune.id} ${rune.nameZh}`,
+                      `${rune.nameEn} · 当前持有 ${qty} 颗`,
+                      rune.icon
+                    )
+                  }
+                >
+                  <span className="inv-qty">×{qty}</span>
+                  {readyCount > 0 && <span className="craft-dot">可合</span>}
+                  <img src={assetUrl(rune.icon)} alt={rune.nameZh} />
+                  <div style={{ fontSize: 11, color: '#ffb35c', marginTop: 4 }}>
+                    #{rune.id} {rune.nameZh}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )
+      )}
+
       {subTab === 'set_items' && (
         ownedSetItems.length === 0 ? (
-          <div style={{ color: '#8a7a64', fontSize: 13 }}>暂无绿装散件，点击右上角牛腿开始扫荡。</div>
+          <div style={{ color: '#8a7a64', fontSize: 13 }}>
+            暂无绿装散件（达到 Lv.20 解锁奶牛关后即可大量收集）。
+          </div>
         ) : (
           <div className="inv-grid">
             {ownedSetItems.map(({ item, parent, qty }) => {
-              const craftableCount = getCraftableOptionsUsingItem(state, 'set_item', item.id).length;
+              const recipes = getAllRecipesUsingItem(state, 'set_item', item.id);
+              const readyCount = recipes.filter((r) => r.canCraft).length;
               return (
                 <div
                   key={item.id}
-                  className={`inv-card green clickable-card ${craftableCount > 0 ? 'can-craft-glow' : ''}`}
-                  onClick={() => openQuickCraft('set_item', item.id, item.nameZh)}
-                  title={`${item.nameZh} (${parent.nameZh}) · 点击查看当前可合成`}
+                  className={`inv-card green clickable-card ${readyCount > 0 ? 'can-craft-glow' : ''}`}
+                  onClick={() =>
+                    openDetail(
+                      'set_item',
+                      item.id,
+                      item.nameZh,
+                      `${parent.nameZh} · ${item.slot} · 持有 ${qty} 件`,
+                      item.icon,
+                      parent
+                    )
+                  }
                 >
                   <span className="inv-qty">×{qty}</span>
-                  {craftableCount > 0 && <span className="craft-dot">可合</span>}
+                  {readyCount > 0 && <span className="craft-dot">可合</span>}
                   <img src={assetUrl(item.icon)} alt={item.nameZh} />
                   <div style={{ fontSize: 11, color: '#7eff7e', marginTop: 4 }}>{item.nameZh}</div>
                   <div style={{ fontSize: 9.5, color: '#9e8d74' }}>{parent.nameZh.slice(0, 5)}</div>
@@ -136,7 +191,7 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
       {subTab === 'complete_sets' && (
         ownedCompleteSets.length === 0 ? (
           <div style={{ color: '#8a7a64', fontSize: 13 }}>
-            暂无完整套装卡。集齐任意套装的全部部件后，在炼卡炉中合成整套卡即可在此查看并前往图鉴入册。
+            暂无完整套装卡。集齐任意套装的全部部件并在炼卡槽合成整套后，可前往「图鉴」入册。
           </div>
         ) : (
           <div className="inv-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))' }}>
@@ -147,36 +202,9 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: '#7eff7e', marginTop: 6 }}>
                   ★ {set.nameZh}
                 </div>
-                <div style={{ fontSize: 10, color: '#ffe69b', marginTop: 2 }}>完整套装卡 · 待入册</div>
+                <div style={{ fontSize: 10, color: '#ffe69b', marginTop: 2 }}>完整套装卡 · 去图鉴入册</div>
               </div>
             ))}
-          </div>
-        )
-      )}
-
-      {subTab === 'runes' && (
-        ownedRunes.length === 0 ? (
-          <div style={{ color: '#8a7a64', fontSize: 13 }}>暂无符文，点击右上角高塔或熔炉获取。</div>
-        ) : (
-          <div className="inv-grid">
-            {ownedRunes.map(({ rune, qty }) => {
-              const craftableCount = getCraftableOptionsUsingItem(state, 'rune', String(rune.id)).length;
-              return (
-                <div
-                  key={rune.id}
-                  className={`inv-card orange clickable-card ${craftableCount > 0 ? 'can-craft-glow' : ''}`}
-                  onClick={() => openQuickCraft('rune', String(rune.id), `#${rune.id} ${rune.nameZh}`)}
-                  title={`#${rune.id} ${rune.nameZh} (${rune.nameEn}) · 点击查看当前可合成`}
-                >
-                  <span className="inv-qty">×{qty}</span>
-                  {craftableCount > 0 && <span className="craft-dot">可合</span>}
-                  <img src={assetUrl(rune.icon)} alt={rune.nameZh} />
-                  <div style={{ fontSize: 11, color: '#ffb35c', marginTop: 4 }}>
-                    #{rune.id} {rune.nameZh}
-                  </div>
-                </div>
-              );
-            })}
           </div>
         )
       )}
@@ -188,7 +216,7 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
               className="dark-input"
               value={rwFilter}
               onChange={(e) => setRwFilter(e.target.value)}
-              placeholder="筛选仓库里的符文之语..."
+              placeholder="筛选符文之语..."
             />
             <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: '#ffe69b', cursor: 'pointer' }}>
               <input
@@ -200,7 +228,7 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
             </label>
           </div>
           {filteredRunewords.length === 0 ? (
-            <div style={{ color: '#8a7a64', fontSize: 13 }}>暂无符合条件的符文之语。</div>
+            <div style={{ color: '#8a7a64', fontSize: 13 }}>暂无符文之语，可在炼卡槽中用符文制作。</div>
           ) : (
             <div className="rw-craft-grid">
               {filteredRunewords.map((inst) => {
@@ -208,9 +236,9 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                 const variantObj = def.variants?.find((v) => v.key === inst.variantKey);
                 const icon = variantObj ? variantObj.icon : def.icon;
                 const vars = variantObj ? variantObj.variables : def.variables;
-                const craftableCount = inst.locked
-                  ? 0
-                  : getCraftableOptionsUsingItem(state, 'runeword', inst.runewordId).length;
+                const recipes = inst.locked
+                  ? []
+                  : getAllRecipesUsingItem(state, 'runeword', inst.runewordId);
 
                 return (
                   <div
@@ -225,9 +253,10 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                         {inst.variantLabel ? `·${inst.variantLabel}` : ''}
                       </strong>
                       <button
+                        type="button"
                         className="lock-btn"
                         onClick={() => onToggleLock(inst.uid)}
-                        title={inst.locked ? '已加锁保护（不可被合成或误卖），点击解锁' : '点击加锁保护'}
+                        title={inst.locked ? '已加锁保护，点击解锁' : '点击加锁保护'}
                       >
                         {inst.locked ? '🔒' : '🔓'}
                       </button>
@@ -240,7 +269,7 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                       />
                       <div style={{ fontSize: 10.5, color: '#d6c7ae', lineHeight: 1.45, flex: 1 }}>
                         {vars.length === 0 ? (
-                          <span style={{ color: '#8f7d65' }}>固定属性（无随机变量）</span>
+                          <span style={{ color: '#8f7d65' }}>固定属性</span>
                         ) : (
                           vars.map((v) => {
                             const val = inst.rolls[v.key];
@@ -255,13 +284,22 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                         )}
                       </div>
                     </div>
-                    {!inst.locked && craftableCount > 0 && (
+                    {!inst.locked && recipes.length > 0 && (
                       <button
+                        type="button"
                         className="mini-craft-btn"
                         style={{ width: '100%' }}
-                        onClick={() => openQuickCraft('runeword', inst.runewordId, def.nameZh)}
+                        onClick={() =>
+                          openDetail(
+                            'runeword',
+                            inst.runewordId,
+                            def.nameZh,
+                            '可用于合成高级绿装（需未加锁）',
+                            icon
+                          )
+                        }
                       >
-                        用于合成 ({craftableCount}项可用)
+                        查看合成去向 ({recipes.length})
                       </button>
                     )}
                   </div>
@@ -272,76 +310,130 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
         </div>
       )}
 
-      {/* REVERSE QUICK-CRAFT MODAL (ONLY CURRENTLY CRAFTABLE RECIPES!) */}
-      {quickModal && (
-        <div className="modal-overlay" onClick={() => setQuickModal(null)}>
+      {/* ITEM DETAIL & ALL RECIPES (SET COLLECTION + CRAFTABLE HIGHLIGHTED / LACKING GREYED WITH MISSING DETAILS) */}
+      {detailModal && (
+        <div className="modal-overlay" onClick={() => setDetailModal(null)}>
           <div
             className="modal-box"
-            style={{ maxWidth: 480, padding: 20 }}
+            style={{ maxWidth: 640, maxHeight: '86vh', display: 'flex', flexDirection: 'column' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ color: '#ffe69b', fontSize: 15 }}>
-                使用【{quickModal.title}】可立刻合成
-              </h3>
+            <div className="fmodal-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <img
+                  src={assetUrl(detailModal.icon)}
+                  alt=""
+                  style={{ width: 42, height: 48, objectFit: 'contain', background: '#090707', borderRadius: 6, padding: 3 }}
+                />
+                <div>
+                  <h3 style={{ color: '#ffe69b', fontSize: 16 }}>{detailModal.title}</h3>
+                  <div style={{ fontSize: 12, color: '#b49b76' }}>{detailModal.subtitle}</div>
+                </div>
+              </div>
               <button
+                type="button"
                 className="modal-close"
                 style={{ position: 'static' }}
-                onClick={() => setQuickModal(null)}
+                onClick={() => setDetailModal(null)}
               >
                 ✕
               </button>
             </div>
-            {quickModal.options.length === 0 ? (
-              <div style={{ color: '#9e8d74', fontSize: 13, padding: '14px 0' }}>
-                当前没有材料齐备（或炉位已满）的可合成配方。
+
+            <div className="fmodal-body">
+              {/* Parent Set Collection Overview */}
+              {detailModal.parentSet && (
+                <div className="set-progress-panel">
+                  <div style={{ fontSize: 12.5, fontWeight: 700, color: '#7eff7e', marginBottom: 8 }}>
+                    所属套装收集情况：{detailModal.parentSet.nameZh}（
+                    {detailModal.parentSet.items.filter((it) => (state.setItems[it.id] ?? 0) > 0).length}
+                    /{detailModal.parentSet.items.length}）
+                  </div>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {detailModal.parentSet.items.map((it) => {
+                      const cnt = state.setItems[it.id] ?? 0;
+                      return (
+                        <div
+                          key={it.id}
+                          className={`trade-chip ${cnt > 0 ? 'ok' : 'lack'}`}
+                          style={{ padding: '4px 8px' }}
+                        >
+                          <img src={assetUrl(it.icon)} alt="" />
+                          <span>
+                            {it.nameZh} ×{cnt}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* All Recipes Using This Item */}
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#d8b56c', marginBottom: 8 }}>
+                可参与的合成配方（{detailModal.recipes.filter((r) => r.canCraft).length} 项可立即合成 / 共 {detailModal.recipes.length} 项）
               </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 360, overflowY: 'auto' }}>
-                {quickModal.options.map((opt) => (
-                  <div
-                    key={`${opt.kind}-${opt.targetId}`}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      padding: '8px 10px',
-                      borderRadius: 8,
-                      border: '1px solid #5a4630',
-                      background: '#17110e',
-                    }}
-                  >
-                    <img
-                      src={assetUrl(opt.icon)}
-                      alt={opt.label}
-                      style={{ width: 34, height: 40, objectFit: 'contain' }}
-                    />
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#ffe69b' }}>
-                        {opt.label}
+              {detailModal.recipes.length === 0 ? (
+                <div style={{ color: '#8a7a64', fontSize: 12.5 }}>
+                  此物品不作为其他配方的材料（可用于整套入册或商人交易）。
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {detailModal.recipes.map((rec) => (
+                    <div
+                      key={`${rec.kind}-${rec.targetId}`}
+                      className={`recipe-detail-row ${rec.canCraft ? 'ready' : 'disabled'}`}
+                    >
+                      <div style={{ flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                          <img
+                            src={assetUrl(rec.icon)}
+                            alt=""
+                            style={{ width: 26, height: 30, objectFit: 'contain' }}
+                          />
+                          <strong style={{ fontSize: 13, color: rec.canCraft ? '#ffe69b' : '#9c8f7d' }}>
+                            {rec.label}
+                          </strong>
+                          <span style={{ fontSize: 11, color: '#8f7d65' }}>· {rec.timeText}</span>
+                        </div>
+                        <div className="trade-group">
+                          {rec.ingredients.map((ing, i) => {
+                            const ok = ing.owned >= ing.needed;
+                            return (
+                              <span key={i} className={`trade-chip ${ok ? 'ok' : 'lack'}`}>
+                                <img src={assetUrl(ing.icon)} alt="" />
+                                {ing.label} {ing.owned}/{ing.needed}
+                                {!ok && ` (缺${ing.needed - ing.owned})`}
+                              </span>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <div style={{ fontSize: 11, color: '#9e8d74' }}>
-                        {opt.subLabel} · {opt.timeText}
+                      <div style={{ flexShrink: 0 }}>
+                        {rec.canCraft ? (
+                          <button
+                            type="button"
+                            className="mini-craft-btn gold"
+                            style={{ padding: '7px 14px', fontSize: 12 }}
+                            onClick={() => {
+                              onQuickCraft(rec);
+                              setDetailModal(null);
+                            }}
+                          >
+                            投入炼卡
+                          </button>
+                        ) : (
+                          <span style={{ fontSize: 11.5, color: '#7d6b58' }}>材料不足</span>
+                        )}
                       </div>
                     </div>
-                    <button
-                      className="mini-craft-btn gold"
-                      style={{ padding: '6px 12px', fontSize: 12 }}
-                      onClick={() => {
-                        onQuickCraft(opt);
-                        setQuickModal(null);
-                      }}
-                    >
-                      合成
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
     </>
   );
 };
-

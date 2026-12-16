@@ -132,3 +132,4 @@ export const AuthModal: React.FC<Props> = ({
     </div>
   );
 };
+

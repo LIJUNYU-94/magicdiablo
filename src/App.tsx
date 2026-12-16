@@ -3,6 +3,7 @@ import {
   ASSETS,
   BALANCE,
   RUNES,
+  RUNEWORD_BY_ID,
   SETS,
   assetUrl,
 } from './core/dataLoader';
@@ -13,12 +14,20 @@ import {
   swapRunewordWithAlbum,
 } from './core/albumEngine';
 import {
+  apiGetGlobalMerchants,
+  apiLoadState,
+  apiSaveState,
+  getSavedSession,
+  type AuthSession,
+  type GlobalMerchantsPayload,
+} from './core/apiClient';
+import {
   craftCompleteSet,
   craftRuneword,
   craftRuneUpgrade,
   craftSetItem,
   toggleRunewordLock,
-  type QuickCraftOption,
+  type CraftableEntry,
 } from './core/craftEngine';
 import { runCountessChallenge, runCowSweep, runHellforgeClaim } from './core/dropEngine';
 import { getLevelInfo } from './core/leveling';
@@ -33,20 +42,14 @@ import { sound } from './core/sound';
 import { storage } from './core/storage';
 import {
   appendLog,
+  claimFurnaceSlot,
   formatDuration,
   getCycleMerchants,
   settleState,
 } from './core/timeEngine';
-import type { Difficulty, DropOutcome, GameState } from './core/types';
-import {
-  apiGetGlobalMerchants,
-  apiLoadState,
-  apiSaveState,
-  getSavedSession,
-  type AuthSession,
-  type GlobalMerchantsPayload,
-} from './core/apiClient';
+import type { ClaimedCraftResult, Difficulty, DropOutcome, GameState } from './core/types';
 import { AlbumView } from './components/AlbumView';
+import { AuthGate } from './components/AuthGate';
 import { AuthModal } from './components/AuthModal';
 import { ChallengeModal, type ChallengeKind } from './components/ChallengeModal';
 import { DevModeBar } from './components/DevModeBar';
@@ -60,43 +63,48 @@ type MainTab = 'furnace' | 'warehouse' | 'album';
 export const App: React.FC = () => {
   const [timeOffsetMs, setTimeOffsetMs] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [session, setSession] = useState<AuthSession | null>(() => getSavedSession());
   const [state, setState] = useState<GameState>(() => storage.load(Date.now()));
   const [activeTab, setActiveTab] = useState<MainTab>('furnace');
   const [challengeModal, setChallengeModal] = useState<ChallengeKind | null>(null);
   const [furnaceModalOpen, setFurnaceModalOpen] = useState(false);
   const [merchantModalMode, setMerchantModalMode] = useState<'daily' | 'timed' | null>(null);
+  const [claimedPopup, setClaimedPopup] = useState<ClaimedCraftResult | null>(null);
   const [devMode, setDevMode] = useState(false);
-  const [session, setSession] = useState<AuthSession | null>(() => getSavedSession());
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
   const [globalMerchants, setGlobalMerchants] = useState<GlobalMerchantsPayload | null>(null);
 
   const effectiveNow = nowMs + timeOffsetMs;
 
-  // On mount, if logged in, hydrate state from cloud server
+  useEffect(() => {
+    sound.setMuted(state.muted);
+  }, [state.muted]);
+
+  // Hydrate cloud state when logged in
   useEffect(() => {
     if (!session) return;
     apiLoadState()
       .then((res) => {
-        setState(res.state);
-        storage.save(res.state);
+        const settled = settleState(res.state, Date.now() + timeOffsetMs);
+        setState(settled);
+        storage.save(settled);
       })
       .catch(() => {
-        // offline fallback to local storage
+        // Keep cached state if temporarily offline
       });
   }, [session?.token]);
 
-  // Fetch global unified merchants from server (silently falls back to local seed if offline)
+  // Global unified merchants from server
   useEffect(() => {
+    if (!session) return;
     let active = true;
     const loadGlobal = () => {
       apiGetGlobalMerchants(timeOffsetMs)
         .then((res) => {
           if (active) setGlobalMerchants(res);
         })
-        .catch(() => {
-          // offline fallback
-        });
+        .catch(() => {});
     };
     loadGlobal();
     const timer = window.setInterval(loadGlobal, 60_000);
@@ -104,24 +112,11 @@ export const App: React.FC = () => {
       active = false;
       window.clearInterval(timer);
     };
-  }, [timeOffsetMs]);
+  }, [session, timeOffsetMs]);
 
-  // Debounced cloud sync whenever state changes while signed in
+  // 1s ticker + auto-settle
   useEffect(() => {
     if (!session) return;
-    const t = window.setTimeout(() => {
-      apiSaveState(state).catch(() => {
-        // ignore transient network error
-      });
-    }, 800);
-    return () => window.clearTimeout(t);
-  }, [state, session]);
-
-  useEffect(() => {
-    sound.setMuted(state.muted);
-  }, [state.muted]);
-
-  useEffect(() => {
     const id = window.setInterval(() => {
       const current = Date.now();
       setNowMs(current);
@@ -134,14 +129,21 @@ export const App: React.FC = () => {
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [timeOffsetMs]);
+  }, [session, timeOffsetMs]);
 
-  const updateState = (updater: (prev: GameState) => GameState) => {
-    setState((prev) => {
-      const next = settleState(updater(prev), Date.now() + timeOffsetMs);
-      storage.save(next);
-      return next;
-    });
+  // Debounced cloud sync
+  useEffect(() => {
+    if (!session) return;
+    const t = window.setTimeout(() => {
+      apiSaveState(state).catch(() => {});
+    }, 700);
+    return () => window.clearTimeout(t);
+  }, [state, session]);
+
+  const commitState = (next: GameState) => {
+    const settled = settleState(next, Date.now() + timeOffsetMs);
+    storage.save(settled);
+    setState(settled);
   };
 
   const levelInfo = useMemo(() => getLevelInfo(state.xp), [state.xp]);
@@ -165,201 +167,205 @@ export const App: React.FC = () => {
     [globalMerchants, state.saveSeed, localMerchantInfo.timedKey]
   );
 
+  // Enforce login gate BEFORE entering the game!
+  if (!session) {
+    return (
+      <AuthGate
+        onSuccess={(newSession, cloudState) => {
+          const settled = settleState(cloudState, Date.now());
+          setSession(newSession);
+          setState(settled);
+          storage.save(settled);
+        }}
+      />
+    );
+  }
+
   const hellforgeCd = Math.max(0, state.hellforgeReadyAt - effectiveNow);
   const nextTimedCd = Math.max(0, merchantInfo.nextTimedRefreshAt - effectiveNow);
 
+  // SYNCHRONOUS challenge execution (fixes React 19 batching empty-drops bug!)
   const handleChallengeExecute = (
     kind: ChallengeKind,
     difficulty: Difficulty,
     times: number
-  ): DropOutcome[] => {
-    let drops: DropOutcome[] = [];
-    const prevLevel = levelInfo.level;
+  ): { drops: DropOutcome[]; xpGained: number } => {
+    const settled = settleState(state, effectiveNow);
+    const prevLevel = getLevelInfo(settled.xp).level;
+    const res =
+      kind === 'cow'
+        ? runCowSweep(settled, difficulty, times, effectiveNow)
+        : kind === 'countess'
+          ? runCountessChallenge(settled, difficulty, times, effectiveNow)
+          : runHellforgeClaim(settled, difficulty, effectiveNow);
 
-    setState((prev) => {
-      const settled = settleState(prev, effectiveNow);
-      const res =
-        kind === 'cow'
-          ? runCowSweep(settled, difficulty, times, effectiveNow)
-          : kind === 'countess'
-            ? runCountessChallenge(settled, difficulty, times, effectiveNow)
-            : runHellforgeClaim(settled, difficulty, effectiveNow);
-      drops = res.drops;
-      storage.save(res.nextState);
-
+    if (res.drops.length > 0) {
+      commitState(res.nextState);
       const newLevel = getLevelInfo(res.nextState.xp).level;
       if (newLevel > prevLevel) {
         sound.play('level_up');
-      } else if (drops.some((d) => d.isBonus)) {
+      } else if (res.drops.some((d) => d.isBonus)) {
         sound.play('bonus_trigger');
-      } else if (drops.some((d) => d.kind === 'rune' && Number(d.id) >= 20)) {
+      } else if (res.drops.some((d) => d.kind === 'rune' && Number(d.id) >= 20)) {
         sound.play('drop_high_rune');
-      } else if (drops.some((d) => d.kind === 'set_item')) {
+      } else if (res.drops.some((d) => d.kind === 'set_item')) {
         sound.play('drop_set');
-      } else if (drops.length > 0) {
+      } else {
         sound.play('drop_rune');
       }
-      return res.nextState;
-    });
-
-    return drops;
+    }
+    return { drops: res.drops, xpGained: res.xpGained };
   };
 
   // Craft handlers
   const handleCraftSetItem = (setItemId: string) => {
-    updateState((prev) => {
-      const next = craftSetItem(prev, setItemId, effectiveNow);
-      if (next) sound.play('cube_craft');
-      return next ?? prev;
-    });
+    const next = craftSetItem(state, setItemId, effectiveNow);
+    if (next) {
+      sound.play('cube_craft');
+      commitState(next);
+    }
   };
 
   const handleCraftCompleteSet = (setId: string) => {
-    updateState((prev) => {
-      const next = craftCompleteSet(prev, setId, effectiveNow);
-      if (next) sound.play('cube_craft');
-      return next ?? prev;
-    });
+    const next = craftCompleteSet(state, setId, effectiveNow);
+    if (next) {
+      sound.play('cube_craft');
+      commitState(next);
+    }
   };
 
   const handleUpgradeRune = (runeId: number) => {
-    updateState((prev) => {
-      const res = craftRuneUpgrade(prev, runeId, effectiveNow);
-      if (res) {
-        sound.play(res.instant ? 'drop_rune' : 'cube_craft');
-        return res.nextState;
-      }
-      return prev;
-    });
+    const res = craftRuneUpgrade(state, runeId, effectiveNow);
+    if (res) {
+      sound.play(res.instant ? 'drop_rune' : 'cube_craft');
+      commitState(res.nextState);
+    }
   };
 
   const handleCraftRuneword = (runewordId: string) => {
-    updateState((prev) => {
-      const next = craftRuneword(prev, runewordId, effectiveNow);
-      if (next) sound.play('cube_craft');
-      return next ?? prev;
-    });
+    const next = craftRuneword(state, runewordId, effectiveNow);
+    if (next) {
+      sound.play('cube_craft');
+      commitState(next);
+    }
   };
 
-  const handleQuickCraft = (opt: QuickCraftOption) => {
-    if (opt.kind === 'set_item') handleCraftSetItem(opt.targetId);
-    else if (opt.kind === 'set_complete') handleCraftCompleteSet(opt.targetId);
-    else if (opt.kind === 'rune_upgrade') handleUpgradeRune(Number(opt.targetId));
-    else if (opt.kind === 'runeword') handleCraftRuneword(opt.targetId);
+  const handleQuickCraft = (entry: CraftableEntry) => {
+    if (entry.kind === 'set_item') handleCraftSetItem(entry.targetId);
+    else if (entry.kind === 'set_complete') handleCraftCompleteSet(entry.targetId);
+    else if (entry.kind === 'rune_upgrade') handleUpgradeRune(Number(entry.targetId));
+    else if (entry.kind === 'runeword') handleCraftRuneword(entry.targetId);
+  };
+
+  // Manual claim of completed furnace slot!
+  const handleClaimSlot = (slotIdx: number) => {
+    const res = claimFurnaceSlot(state, slotIdx, effectiveNow);
+    if (res) {
+      commitState(res.nextState);
+      sound.play(res.reward.isPerfect ? 'bonus_trigger' : 'level_up');
+      setClaimedPopup(res.reward);
+    }
   };
 
   // Album handlers
   const handleRegisterSet = (setId: string) => {
-    updateState((prev) => {
-      const res = registerCompleteSet(prev, setId, effectiveNow);
-      if (res) {
-        sound.play('level_up');
-        return res.nextState;
-      }
-      return prev;
-    });
+    const res = registerCompleteSet(state, setId, effectiveNow);
+    if (res) {
+      sound.play('level_up');
+      commitState(res.nextState);
+    }
   };
 
   const handleRegisterRuneword = (warehouseUid: string) => {
-    updateState((prev) => {
-      const res = registerRuneword(prev, warehouseUid, effectiveNow);
-      if (res) {
-        sound.play('level_up');
-        return res.nextState;
-      }
-      return prev;
-    });
+    const res = registerRuneword(state, warehouseUid, effectiveNow);
+    if (res) {
+      sound.play('level_up');
+      commitState(res.nextState);
+    }
   };
 
   const handleSetDisplayRuneword = (runewordId: string, albumUid: string) => {
-    updateState((prev) => setDisplayRuneword(prev, runewordId, albumUid));
+    commitState(setDisplayRuneword(state, runewordId, albumUid));
   };
 
   const handleSwapRuneword = (runewordId: string, albumUid: string, warehouseUid: string) => {
-    updateState((prev) => {
-      const next = swapRunewordWithAlbum(prev, runewordId, albumUid, warehouseUid, effectiveNow);
-      if (next) sound.play('drop_set');
-      return next ?? prev;
-    });
+    const next = swapRunewordWithAlbum(state, runewordId, albumUid, warehouseUid, effectiveNow);
+    if (next) {
+      sound.play('drop_set');
+      commitState(next);
+    }
   };
 
-  // Merchant handlers
-  const handleFulfillOrder = (order: MerchantOrder) => {
-    updateState((prev) => {
-      const next = fulfillOrder(prev, order, effectiveNow);
-      if (next) {
-        sound.play(order.tier === 'extreme' ? 'bonus_trigger' : 'drop_high_rune');
-        return next;
-      }
-      return prev;
-    });
+  // Merchant handlers (return boolean so MerchantModal opens trade-success popup)
+  const handleFulfillOrder = (order: MerchantOrder): boolean => {
+    const next = fulfillOrder(state, order, effectiveNow);
+    if (next) {
+      sound.play(order.tier === 'extreme' ? 'bonus_trigger' : 'drop_high_rune');
+      commitState(next);
+      return true;
+    }
+    return false;
   };
 
-  const handleBuyBulKathos = (setItemId: string, priceHonor: number) => {
-    updateState((prev) => {
-      const next = buyBulKathosItem(prev, setItemId, priceHonor, effectiveNow);
-      if (next) {
-        sound.play('bonus_trigger');
-        return next;
-      }
-      return prev;
-    });
+  const handleBuyBulKathos = (setItemId: string, priceHonor: number): boolean => {
+    const next = buyBulKathosItem(state, setItemId, priceHonor, effectiveNow);
+    if (next) {
+      sound.play('bonus_trigger');
+      commitState(next);
+      return true;
+    }
+    return false;
   };
 
-  // Dev Mode: instant finish single furnace, finish all, refresh stamina/forge, refresh merchants
-  const finishSingleFurnace = (slotIdx: number) => {
-    updateState((prev) => {
-      const active = prev.activeFurnaces.map((f, i) =>
-        i === slotIdx && f ? { ...f, endsAt: effectiveNow } : f
-      );
-      const settled = settleState({ ...prev, activeFurnaces: active }, effectiveNow + 100);
-      sound.play('cube_craft');
-      return settled;
-    });
+  // Dev Mode: instant finish single slot / finish all / refresh stamina & forge / refresh merchants
+  const finishSingleSlot = (slotIdx: number) => {
+    const slots = (state.furnaceSlots ?? []).map((t, i) =>
+      i === slotIdx && t && t.status === 'running' ? { ...t, endsAt: effectiveNow } : t
+    );
+    const settled = settleState({ ...state, furnaceSlots: slots }, effectiveNow + 100);
+    sound.play('cube_craft');
+    commitState(settled);
   };
 
   const devActions = {
     finishAllFurnaces: () => {
-      updateState((prev) => {
-        let cur = prev;
-        for (let guard = 0; guard < 12; guard++) {
-          if (!cur.activeFurnaces.some((f) => f !== null)) break;
-          cur = settleState(
-            {
-              ...cur,
-              activeFurnaces: cur.activeFurnaces.map((f) =>
-                f ? { ...f, endsAt: effectiveNow } : null
-              ),
-            },
-            effectiveNow + 100
-          );
-        }
-        sound.play('cube_craft');
-        return cur;
-      });
+      let cur = state;
+      for (let guard = 0; guard < 10; guard++) {
+        const hasRunning = (cur.furnaceSlots ?? []).some((t) => t?.status === 'running');
+        if (!hasRunning) break;
+        cur = settleState(
+          {
+            ...cur,
+            furnaceSlots: (cur.furnaceSlots ?? []).map((t) =>
+              t && t.status === 'running' ? { ...t, endsAt: effectiveNow } : t
+            ),
+          },
+          effectiveNow + 100
+        );
+      }
+      sound.play('cube_craft');
+      commitState(cur);
     },
     refreshStaminaAndForge: () => {
-      updateState((prev) => ({
-        ...prev,
+      commitState({
+        ...state,
         cowLegs: BALANCE.stamina.cowLegMax,
         cowLegLastTickAt: effectiveNow,
         towerStamina: BALANCE.stamina.towerMax,
         towerLastTickAt: effectiveNow,
         hellforgeReadyAt: 0,
-        logs: appendLog(prev, 'system', '[DEV] 已立即刷新牛腿、高塔体力与地狱熔炉', 'gold', effectiveNow),
-      }));
+        logs: appendLog(state, 'system', '[DEV] 已立即刷新牛腿、高塔体力与地狱熔炉', 'gold', effectiveNow),
+      });
     },
     refreshMerchantsNow: () => {
       const delta = 4 * 3600 * 1000;
       const newOffset = timeOffsetMs + delta;
       setTimeOffsetMs(newOffset);
       const targetNow = Date.now() + newOffset;
-      setState((prev) => {
-        const next = settleState(prev, targetNow);
-        next.logs = appendLog(next, 'system', '[DEV] 已立即刷新至下一商人周期', 'gold', targetNow);
-        storage.save(next);
-        return next;
-      });
+      const next = settleState(state, targetNow);
+      next.logs = appendLog(next, 'system', '[DEV] 已立即刷新至下一商人周期', 'gold', targetNow);
+      storage.save(next);
+      setState(next);
     },
   };
 
@@ -368,6 +374,8 @@ export const App: React.FC = () => {
     Object.values(state.completeSets).filter((n) => n > 0).length +
     RUNES.filter((r) => (state.runes[r.id] ?? 0) > 0).length +
     state.runewords.length;
+
+  const unifiedSlots = state.furnaceSlots ?? [null, null, null];
 
   return (
     <div className="app-root">
@@ -384,18 +392,21 @@ export const App: React.FC = () => {
 
           <nav className="main-tabs">
             <button
+              type="button"
               className={`main-tab ${activeTab === 'furnace' ? 'active' : ''}`}
               onClick={() => setActiveTab('furnace')}
             >
               炼卡炉
             </button>
             <button
+              type="button"
               className={`main-tab ${activeTab === 'warehouse' ? 'active' : ''}`}
               onClick={() => setActiveTab('warehouse')}
             >
               仓库 ({totalWarehouseKinds})
             </button>
             <button
+              type="button"
               className={`main-tab ${activeTab === 'album' ? 'active' : ''}`}
               onClick={() => setActiveTab('album')}
             >
@@ -404,7 +415,7 @@ export const App: React.FC = () => {
           </nav>
         </div>
 
-        {/* TOP RIGHT: LEVEL + CLICKABLE COW / TOWER / HELLFORGE + HONOR + AUDIO */}
+        {/* TOP RIGHT: LEVEL + COUNTESS / COW (Lv.20) / HELLFORGE (Lv.25) + HONOR + AUDIO + ACCOUNT */}
         <div className="status-pills">
           <div className="pill lv-pill" title={`${levelInfo.title} · 总经验 ${state.xp.toLocaleString()}`}>
             <div className="lv-pill-top">
@@ -419,30 +430,51 @@ export const App: React.FC = () => {
           </div>
 
           <button
-            className="pill clickable"
-            onClick={() => setChallengeModal('cow')}
-            title="点击进入秘密奶牛关"
-          >
-            <img src={assetUrl(ASSETS.resources.wirts_leg)} alt="牛腿" />
-            牛腿 <strong>{state.cowLegs}/40</strong>
-          </button>
-
-          <button
+            type="button"
             className="pill clickable"
             onClick={() => setChallengeModal('countess')}
-            title="点击进入遗忘之塔挑战女伯爵"
+            title="点击挑战遗忘之塔女伯爵"
           >
             <img src={assetUrl(ASSETS.resources.tower_stamina)} alt="高塔体力" />
             高塔 <strong>{state.towerStamina}/40</strong>
           </button>
 
           <button
-            className={`pill clickable ${hellforgeCd === 0 ? 'ready-glow' : ''}`}
-            onClick={() => setChallengeModal('hellforge')}
-            title="点击前往地狱熔炉"
+            type="button"
+            className={`pill ${levelInfo.cowUnlocked ? 'clickable' : 'locked-pill'}`}
+            disabled={!levelInfo.cowUnlocked}
+            onClick={() => levelInfo.cowUnlocked && setChallengeModal('cow')}
+            title={levelInfo.cowUnlocked ? '点击进入秘密奶牛关' : '达到 Lv.20 解锁奶牛关'}
+          >
+            <img src={assetUrl(ASSETS.resources.wirts_leg)} alt="牛腿" />
+            {levelInfo.cowUnlocked ? (
+              <>
+                牛腿 <strong>{state.cowLegs}/40</strong>
+              </>
+            ) : (
+              <span>🔒 Lv.20</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={`pill ${
+              levelInfo.hellforgeUnlocked
+                ? `clickable ${hellforgeCd === 0 ? 'ready-glow' : ''}`
+                : 'locked-pill'
+            }`}
+            disabled={!levelInfo.hellforgeUnlocked}
+            onClick={() => levelInfo.hellforgeUnlocked && setChallengeModal('hellforge')}
+            title={levelInfo.hellforgeUnlocked ? '点击前往地狱熔炉' : '达到 Lv.25 解锁地狱熔炉'}
           >
             <img src={assetUrl(ASSETS.resources.hellforge_hammer)} alt="地狱熔炉" />
-            熔炉 <strong>{hellforgeCd === 0 ? '可领' : formatDuration(hellforgeCd)}</strong>
+            {levelInfo.hellforgeUnlocked ? (
+              <>
+                熔炉 <strong>{hellforgeCd === 0 ? '可领' : formatDuration(hellforgeCd)}</strong>
+              </>
+            ) : (
+              <span>🔒 Lv.25</span>
+            )}
           </button>
 
           <div className="pill">
@@ -451,24 +483,26 @@ export const App: React.FC = () => {
           </div>
 
           <button
+            type="button"
             className="pill clickable"
-            onClick={() => updateState((p) => ({ ...p, muted: !p.muted }))}
+            onClick={() => commitState({ ...state, muted: !state.muted })}
             title={state.muted ? '开启音效' : '静音'}
           >
             {state.muted ? '🔇' : '🔊'}
           </button>
 
           <button
+            type="button"
             className="pill clickable"
             onClick={() => setAuthModalOpen(true)}
-            title="云端账号登录与同步"
+            title="云端账号"
           >
-            ☁️ <strong>{session ? session.username : '登录'}</strong>
+            ☁️ <strong>{session.username}</strong>
           </button>
         </div>
       </header>
 
-      {/* MAIN WORKSPACE: STAGE + RIGHT 2 MERCHANTS */}
+      {/* MAIN WORKSPACE */}
       <div className="workspace">
         <main className="main-stage">
           {activeTab === 'furnace' && (
@@ -477,142 +511,135 @@ export const App: React.FC = () => {
                 <div>
                   <div className="room-title">赫拉迪克炼卡室</div>
                   <div className="room-sub">
-                    已解锁 {levelInfo.furnaceCount} 炉 · {levelInfo.queueCapacity} 等待槽（点击空闲炉位弹出炼卡合成树）
+                    共 {levelInfo.totalSlots} 个统一炼卡槽（同时炼制 {levelInfo.maxConcurrent} 个，其余自动排队 · 炼完后点击取出）
                   </div>
                 </div>
                 <div className="desktop-hint">
-                  自动存档 · Ctrl+Shift+D 开启 Dev Mode
+                  云端自动存档 · Ctrl+Shift+D 开启 Dev Mode
                 </div>
               </div>
 
-              {/* 3 BIG HORADRIC FURNACES */}
-              <div className="furnace-room-grid">
-                {[0, 1, 2].map((slotIdx) => {
-                  const unlocked = slotIdx < levelInfo.furnaceCount;
-                  const unlockLv = slotIdx === 1 ? 26 : 51;
-                  const task = unlocked ? state.activeFurnaces[slotIdx] ?? null : null;
+              {/* UNIFIED IDENTICAL FURNACE SLOTS (NO SEPARATE QUEUE BOX!) */}
+              <div className="unified-slots-grid">
+                {Array.from({ length: levelInfo.totalSlots }).map((_, slotIdx) => {
+                  const task = unifiedSlots[slotIdx] ?? null;
 
-                  if (!unlocked) {
+                  if (!task) {
                     return (
-                      <div key={slotIdx} className="furnace-card locked">
-                        <div className="furnace-slot-tag">炼卡炉 {slotIdx + 1} · 未解锁</div>
+                      <div
+                        key={slotIdx}
+                        className="furnace-card idle"
+                        onClick={() => setFurnaceModalOpen(true)}
+                        style={{ cursor: 'pointer' }}
+                      >
+                        <div className="furnace-slot-tag">炼卡槽 {slotIdx + 1} · 空闲</div>
                         <div className="furnace-img-wrap">
-                          <img src={assetUrl(ASSETS.entries.furnace)} alt="未解锁炉位" />
+                          <img src={assetUrl(ASSETS.entries.furnace)} alt="空闲槽" />
                         </div>
-                        <div style={{ fontSize: 13, color: '#8f7d65' }}>
-                          🔒 达到 Lv.{unlockLv} 解锁
-                        </div>
+                        <div className="furnace-action-hint">＋ 点击投入炼卡</div>
                       </div>
                     );
                   }
 
-                  if (task && task.startedAt !== null && task.endsAt !== null) {
-                    const remain = Math.max(0, task.endsAt - effectiveNow);
-                    const total = Math.max(1, task.endsAt - task.startedAt);
-                    const pct = Math.min(100, ((total - remain) / total) * 100);
+                  if (task.status === 'completed') {
                     return (
-                      <div key={slotIdx} className="furnace-card active">
-                        <div className="furnace-slot-tag">炼卡炉 {slotIdx + 1} · 炼制中</div>
-                        <div className="furnace-img-wrap">
-                          <img src={assetUrl(ASSETS.entries.furnace)} alt="炼制中" />
+                      <div
+                        key={slotIdx}
+                        className="furnace-card completed"
+                        onClick={() => handleClaimSlot(slotIdx)}
+                        style={{ cursor: 'pointer' }}
+                      >
+                        <div className="furnace-slot-tag" style={{ color: '#ffd700' }}>
+                          炼卡槽 {slotIdx + 1} · ✨ 炼制完成
+                        </div>
+                        <div className="furnace-img-wrap completed-wrap">
+                          <img
+                            src={assetUrl(task.icon)}
+                            alt={task.label}
+                            style={{ objectFit: 'contain', padding: 10 }}
+                          />
                         </div>
                         <div style={{ width: '100%' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                            <img
-                              src={assetUrl(task.icon)}
-                              alt=""
-                              style={{ width: 22, height: 26, objectFit: 'contain' }}
-                            />
-                            <span style={{ fontSize: 13.5, fontWeight: 700, color: '#7eff7e' }}>
-                              {task.label}
-                            </span>
+                          <div style={{ fontSize: 13.5, fontWeight: 700, color: '#ffd700', marginBottom: 8 }}>
+                            {task.label}
                           </div>
-                          <div className="progress-track">
-                            <div className="progress-fill" style={{ width: `${pct}%` }} />
-                          </div>
-                          <div style={{ fontSize: 12, color: '#ffe69b', fontFamily: 'monospace' }}>
-                            剩余 {formatDuration(remain)}
-                          </div>
-                          {devMode && (
-                            <button
-                              className="dev-btn"
-                              style={{ marginTop: 8, width: '100%' }}
-                              onClick={() => finishSingleFurnace(slotIdx)}
-                            >
-                              ⚡ 立即完成此炉
-                            </button>
-                          )}
+                          <button type="button" className="btn-primary" style={{ width: '100%', padding: '7px 10px', fontSize: 13 }}>
+                            ✨ 点击取出成品
+                          </button>
                         </div>
                       </div>
                     );
                   }
 
-                  return (
-                    <div
-                      key={slotIdx}
-                      className="furnace-card idle"
-                      onClick={() => setFurnaceModalOpen(true)}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      <div className="furnace-slot-tag">炼卡炉 {slotIdx + 1} · 空闲</div>
-                      <div className="furnace-img-wrap">
-                        <img src={assetUrl(ASSETS.entries.furnace)} alt="空闲炉位" />
+                  if (task.status === 'queued') {
+                    return (
+                      <div key={slotIdx} className="furnace-card queued">
+                        <div className="furnace-slot-tag" style={{ color: '#58d1ff' }}>
+                          炼卡槽 {slotIdx + 1} · ⏳ 等待炼制
+                        </div>
+                        <div className="furnace-img-wrap">
+                          <img
+                            src={assetUrl(task.icon)}
+                            alt={task.label}
+                            style={{ objectFit: 'contain', padding: 12, filter: 'none' }}
+                          />
+                        </div>
+                        <div style={{ width: '100%' }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: '#bceeff' }}>
+                            {task.label}
+                          </div>
+                          <div style={{ fontSize: 11.5, color: '#9e8d74', marginTop: 4 }}>
+                            预计耗时 {formatDuration(task.durationSeconds * 1000)}
+                          </div>
+                        </div>
                       </div>
-                      <div className="furnace-action-hint">＋ 点击投入炼卡配方</div>
+                    );
+                  }
+
+                  // status === 'running'
+                  const remain = Math.max(0, (task.endsAt ?? effectiveNow) - effectiveNow);
+                  const total = Math.max(1, (task.endsAt ?? effectiveNow) - (task.startedAt ?? effectiveNow));
+                  const pct = Math.min(100, ((total - remain) / total) * 100);
+
+                  return (
+                    <div key={slotIdx} className="furnace-card active">
+                      <div className="furnace-slot-tag" style={{ color: '#ffae42' }}>
+                        炼卡槽 {slotIdx + 1} · 🔥 炼制中
+                      </div>
+                      <div className="furnace-img-wrap">
+                        <img src={assetUrl(ASSETS.entries.furnace)} alt="炼制中" />
+                      </div>
+                      <div style={{ width: '100%' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                          <img
+                            src={assetUrl(task.icon)}
+                            alt=""
+                            style={{ width: 22, height: 26, objectFit: 'contain' }}
+                          />
+                          <span style={{ fontSize: 13.5, fontWeight: 700, color: '#7eff7e' }}>
+                            {task.label}
+                          </span>
+                        </div>
+                        <div className="progress-track">
+                          <div className="progress-fill" style={{ width: `${pct}%` }} />
+                        </div>
+                        <div style={{ fontSize: 12, color: '#ffe69b', fontFamily: 'monospace' }}>
+                          剩余 {formatDuration(remain)}
+                        </div>
+                        {devMode && (
+                          <button
+                            type="button"
+                            className="dev-btn"
+                            style={{ marginTop: 8, width: '100%' }}
+                            onClick={() => finishSingleSlot(slotIdx)}
+                          >
+                            ⚡ 立即完成此槽
+                          </button>
+                        )}
+                      </div>
                     </div>
                   );
                 })}
-              </div>
-
-              {/* WAITING QUEUE SLOTS */}
-              <div className="queue-section">
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, flexWrap: 'wrap', gap: 4 }}>
-                  <strong style={{ color: '#d8b56c' }}>
-                    等待队列（{state.queue.length} / {levelInfo.queueCapacity}）
-                  </strong>
-                  <span style={{ color: '#9e8d74' }}>
-                    离线自动连续推进 · Lv.75/90 各 +1 槽
-                  </span>
-                </div>
-                <div className="queue-row">
-                  {[0, 1, 2, 3].map((qIdx) => {
-                    const unlocked = qIdx < levelInfo.queueCapacity;
-                    const reqLv = qIdx === 2 ? 75 : 90;
-                    const qTask = state.queue[qIdx];
-                    if (!unlocked) {
-                      return (
-                        <div key={qIdx} className="queue-slot locked">
-                          <div>🔒 Lv.{reqLv} 解锁</div>
-                        </div>
-                      );
-                    }
-                    if (qTask) {
-                      return (
-                        <div key={qIdx} className="queue-slot">
-                          <img
-                            src={assetUrl(qTask.icon)}
-                            alt=""
-                            style={{ width: 28, height: 34, objectFit: 'contain', marginBottom: 4 }}
-                          />
-                          <strong style={{ color: '#bceeff', fontSize: 12 }}>{qTask.label}</strong>
-                          <span style={{ color: '#d8b56c', fontSize: 11, marginTop: 2 }}>
-                            等待中 · {formatDuration(qTask.durationSeconds * 1000)}
-                          </span>
-                        </div>
-                      );
-                    }
-                    return (
-                      <div
-                        key={qIdx}
-                        className="queue-slot"
-                        style={{ cursor: 'pointer', color: '#7d6e5b' }}
-                        onClick={() => setFurnaceModalOpen(true)}
-                      >
-                        ＋ 空闲等待槽 {qIdx + 1}
-                      </div>
-                    );
-                  })}
-                </div>
               </div>
 
               {/* LIVE ACTIVITY LOG */}
@@ -635,7 +662,7 @@ export const App: React.FC = () => {
           {activeTab === 'warehouse' && (
             <WarehouseView
               state={state}
-              onToggleLock={(uid) => updateState((p) => toggleRunewordLock(p, uid))}
+              onToggleLock={(uid) => commitState(toggleRunewordLock(state, uid))}
               onQuickCraft={handleQuickCraft}
             />
           )}
@@ -653,12 +680,12 @@ export const App: React.FC = () => {
           )}
         </main>
 
-        {/* RIGHT RAIL: ONLY 2 MERCHANTS (DAILY + TIMED) */}
+        {/* RIGHT RAIL: 2 MERCHANTS */}
         <aside className="merchant-rail">
           <div className="rail-heading">特殊商人</div>
-
           <div className="merchant-rail-list">
             <button
+              type="button"
               className={`merchant-card-btn ${merchantInfo.dailyMerchant.hasHonorShop ? 'honor' : ''}`}
               onClick={() => setMerchantModalMode('daily')}
             >
@@ -675,6 +702,7 @@ export const App: React.FC = () => {
             </button>
 
             <button
+              type="button"
               className={`merchant-card-btn ${merchantInfo.timedMerchant.hasHonorShop ? 'honor' : ''}`}
               onClick={() => setMerchantModalMode('timed')}
             >
@@ -693,7 +721,7 @@ export const App: React.FC = () => {
         </aside>
       </div>
 
-      {/* 16:9 CHALLENGE MODAL */}
+      {/* 16:9 CHALLENGE MODAL + SECOND-LAYER LOOT POPUP */}
       {challengeModal && (
         <ChallengeModal
           kind={challengeModal}
@@ -717,7 +745,63 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* MERCHANT TRADING & HONOR SHOP MODAL */}
+      {/* MANUAL CLAIM REWARD REVEAL POPUP */}
+      {claimedPopup && (
+        <div className="modal-overlay" style={{ zIndex: 150 }} onClick={() => setClaimedPopup(null)}>
+          <div
+            className="modal-box"
+            style={{ maxWidth: 440, padding: 24, textAlign: 'center' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 style={{ color: claimedPopup.isPerfect ? '#ffd700' : '#ffe69b', fontSize: 19, marginBottom: 12 }}>
+              {claimedPopup.isPerfect ? '★ 满变极品炼成！' : '✨ 炼卡成品取出'}
+            </h3>
+            <div style={{ margin: '10px auto', width: 92, height: 102, background: '#090707', borderRadius: 10, border: '2px solid #d8b56c', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8 }}>
+              <img src={assetUrl(claimedPopup.icon)} alt="" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+            </div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: '#7eff7e', marginTop: 8 }}>
+              {claimedPopup.title}
+            </div>
+            <div style={{ fontSize: 12, color: '#b49b76', marginTop: 3 }}>
+              {claimedPopup.subtitle} · 经验 +{claimedPopup.xpGained} EXP
+            </div>
+
+            {claimedPopup.runewordInstance && (() => {
+              const inst = claimedPopup.runewordInstance!;
+              const def = RUNEWORD_BY_ID[inst.runewordId];
+              const vObj = def.variants?.find((v) => v.key === inst.variantKey);
+              const vars = vObj ? vObj.variables : def.variables;
+              if (vars.length === 0) return null;
+              return (
+                <div style={{ marginTop: 12, padding: 10, borderRadius: 8, background: '#140f0c', border: '1px solid #5a4630', textAlign: 'left', fontSize: 12 }}>
+                  {vars.map((v) => {
+                    const val = inst.rolls[v.key];
+                    const isMax = val === v.max;
+                    return (
+                      <div key={v.key} style={{ color: isMax ? '#ffd700' : '#e0d2ba', padding: '2px 0' }}>
+                        {v.label}：<strong>{val}{v.unit}</strong>{' '}
+                        <span style={{ color: '#8a7a64' }}>({v.min} ~ {v.max})</span>
+                        {isMax && ' ★满'}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
+
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ width: '100%', marginTop: 16 }}
+              onClick={() => setClaimedPopup(null)}
+            >
+              收入仓库
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* MERCHANT MODAL */}
       {merchantModalMode && (
         <MerchantModal
           mode={merchantModalMode}
@@ -742,9 +826,10 @@ export const App: React.FC = () => {
           currentState={state}
           onClose={() => setAuthModalOpen(false)}
           onAuthSuccess={(newSession, cloudState) => {
+            const settled = settleState(cloudState, Date.now());
             setSession(newSession);
-            setState(cloudState);
-            storage.save(cloudState);
+            setState(settled);
+            storage.save(settled);
           }}
           onLogout={() => setSession(null)}
         />
