@@ -97,3 +97,4 @@ export const AuthGate: React.FC<Props> = ({ onSuccess }) => {
     </div>
   );
 };
+

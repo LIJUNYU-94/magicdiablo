@@ -296,7 +296,47 @@ export interface CraftableEntry {
   icon: string;
   timeText: string;
   canCraft: boolean;
+  ownedCount: number;
+  albumCount?: number;
+  inFurnaceCount: number;
   ingredients: { label: string; icon: string; owned: number; needed: number }[];
+}
+
+function getTargetStatus(
+  state: GameState,
+  kind: CraftableEntry['kind'],
+  targetId: string
+): { ownedCount: number; albumCount?: number; inFurnaceCount: number } {
+  const slots = state.furnaceSlots ?? [];
+  if (kind === 'set_complete') {
+    return {
+      ownedCount: state.completeSets[targetId] ?? 0,
+      albumCount: state.setAlbum[targetId]?.count ?? 0,
+      inFurnaceCount: slots.filter((s) => s?.kind === 'set_complete' && s.targetId === targetId).length,
+    };
+  }
+  if (kind === 'set_item') {
+    return {
+      ownedCount: state.setItems[targetId] ?? 0,
+      inFurnaceCount: slots.filter((s) => s?.kind === 'set_item' && s.targetId === targetId).length,
+    };
+  }
+  if (kind === 'runeword') {
+    return {
+      ownedCount: state.runewords.filter((rw) => rw.runewordId === targetId).length,
+      albumCount: state.runewordAlbum[targetId]?.count ?? 0,
+      inFurnaceCount: slots.filter((s) => s?.kind === 'runeword' && s.targetId === targetId).length,
+    };
+  }
+  // rune_upgrade: targetId is source runeId, actual output rune is upgradeTo
+  const srcRune = RUNE_BY_ID[Number(targetId)];
+  const outId = srcRune?.upgradeTo;
+  return {
+    ownedCount: outId ? state.runes[outId] ?? 0 : 0,
+    inFurnaceCount: outId
+      ? slots.filter((s) => s?.kind === 'rune_upgrade' && Number(s.targetId) === outId).length
+      : 0,
+  };
 }
 
 export function getAllCraftableNow(state: GameState): CraftableEntry[] {
@@ -313,6 +353,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         icon: s.items[0].icon,
         timeText: `${Math.round(s.completeCraftTimeSeconds / 3600)}小时`,
         canCraft: true,
+        ...getTargetStatus(state, 'set_complete', s.id),
         ingredients: s.items.map((it) => ({
           label: it.nameZh,
           icon: it.icon,
@@ -335,6 +376,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         icon: it.icon,
         timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
         canCraft: true,
+        ...getTargetStatus(state, 'set_item', it.id),
         ingredients: it.recipe.map((ing) => ({
           label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
           icon: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].icon : RUNEWORD_BY_ID[ing.id].icon,
@@ -357,6 +399,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         icon: rw.icon,
         timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
         canCraft: true,
+        ...getTargetStatus(state, 'runeword', rw.id),
         ingredients: Object.entries(needed).map(([rid, cnt]) => {
           const r = RUNE_BY_ID[Number(rid)];
           return { label: r.nameZh, icon: r.icon, owned: state.runes[r.id] ?? 0, needed: cnt };
@@ -377,6 +420,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         icon: nextR.icon,
         timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
         canCraft: true,
+        ...getTargetStatus(state, 'rune_upgrade', String(r.id)),
         ingredients: [
           { label: r.nameZh, icon: r.icon, owned: state.runes[r.id] ?? 0, needed: r.upgradeCount! },
         ],
@@ -399,7 +443,6 @@ export function getAllRecipesUsingItem(
   const results: CraftableEntry[] = [];
 
   if (sourceKind === 'set_item') {
-    // Complete set this item belongs to
     const parent = SET_ITEM_PARENT[sourceId];
     if (parent) {
       results.push({
@@ -410,6 +453,7 @@ export function getAllRecipesUsingItem(
         icon: parent.items[0].icon,
         timeText: `${Math.round(parent.completeCraftTimeSeconds / 3600)}小时`,
         canCraft: canCraftCompleteSet(state, parent.id),
+        ...getTargetStatus(state, 'set_complete', parent.id),
         ingredients: parent.items.map((it) => ({
           label: it.nameZh,
           icon: it.icon,
@@ -418,7 +462,6 @@ export function getAllRecipesUsingItem(
         })),
       });
     }
-    // Set items using this set_item
     for (const it of ALL_SET_ITEMS) {
       if (it.recipe.some((r) => r.type === 'set_item' && r.id === sourceId)) {
         const p = SET_ITEM_PARENT[it.id];
@@ -430,6 +473,7 @@ export function getAllRecipesUsingItem(
           icon: it.icon,
           timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
           canCraft: canCraftSetItem(state, it.id),
+          ...getTargetStatus(state, 'set_item', it.id),
           ingredients: it.recipe.map((ing) => ({
             label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
             icon: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].icon : RUNEWORD_BY_ID[ing.id].icon,
@@ -452,6 +496,7 @@ export function getAllRecipesUsingItem(
         icon: nextR.icon,
         timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
         canCraft: canUpgradeRune(state, rid),
+        ...getTargetStatus(state, 'rune_upgrade', String(rid)),
         ingredients: [
           { label: r.nameZh, icon: r.icon, owned: state.runes[rid] ?? 0, needed: r.upgradeCount },
         ],
@@ -468,6 +513,7 @@ export function getAllRecipesUsingItem(
           icon: rw.icon,
           timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
           canCraft: canCraftRuneword(state, rw.id),
+          ...getTargetStatus(state, 'runeword', rw.id),
           ingredients: Object.entries(needed).map(([k, cnt]) => {
             const rd = RUNE_BY_ID[Number(k)];
             return { label: rd.nameZh, icon: rd.icon, owned: state.runes[rd.id] ?? 0, needed: cnt };
@@ -487,6 +533,7 @@ export function getAllRecipesUsingItem(
           icon: it.icon,
           timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
           canCraft: canCraftSetItem(state, it.id),
+          ...getTargetStatus(state, 'set_item', it.id),
           ingredients: it.recipe.map((ing) => ({
             label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
             icon: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].icon : RUNEWORD_BY_ID[ing.id].icon,
@@ -498,7 +545,6 @@ export function getAllRecipesUsingItem(
     }
   }
 
-  // Sort craftable first!
   return results.sort((a, b) => Number(b.canCraft) - Number(a.canCraft));
 }
 

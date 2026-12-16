@@ -262,6 +262,21 @@ export const FurnaceModal: React.FC<Props> = ({
                         <div style={{ fontSize: 11, color: '#b49b76' }}>
                           {entry.subLabel} · 耗时 {entry.timeText}
                         </div>
+                        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 4 }}>
+                          <span className="status-mini-tag">
+                            {entry.kind === 'rune_upgrade' ? `目标已有 ${entry.ownedCount}` : `仓有 ${entry.ownedCount}`}
+                          </span>
+                          {entry.albumCount !== undefined && (
+                            <span className={`status-mini-tag ${entry.albumCount === 0 ? 'new-tag' : 'album-tag'}`}>
+                              {entry.albumCount === 0 ? '★ 未入册' : `已入册 ${entry.albumCount} 次`}
+                            </span>
+                          )}
+                          {entry.inFurnaceCount > 0 && (
+                            <span className="status-mini-tag furnace-tag">
+                              炼卡槽 ×{entry.inFurnaceCount}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
                     <div className="trade-group" style={{ marginBottom: 10 }}>
@@ -557,17 +572,20 @@ export const FurnaceModal: React.FC<Props> = ({
                   const canMake = canCraftRuneword(state, rw.id);
                   const needed = getRuneCountsNeeded(rw);
                   const hrs = Math.round(rw.craftTimeSeconds / 3600);
-                  const ownedUnlocked = countUnlockedRuneword(state, rw.id);
+                  const ownedTotal = state.runewords.filter((x) => x.runewordId === rw.id).length;
+                  const albumCnt = state.runewordAlbum[rw.id]?.count ?? 0;
 
                   return (
                     <div key={rw.id} className={`mcard rw rw-wide ${canMake ? 'ready' : 'low-stock'}`}>
                       <div className="mcard-top">
-                        <span>{rw.variants ? '多形态随机' : '符文之语'}</span>
+                        <span>{albumCnt === 0 ? '★ 未入册' : `入册 ${albumCnt} 次`}</span>
                         <span>{hrs}h</span>
                       </div>
                       <div className="mcard-art" style={{ height: 56 }}>
                         <img src={assetUrl(rw.icon)} alt={rw.nameZh} />
-                        {ownedUnlocked > 0 && <span className="stock-pill ok">仓:{ownedUnlocked}</span>}
+                        <span className={`stock-pill ${ownedTotal > 0 ? 'ok' : 'lack'}`}>
+                          仓:{ownedTotal}
+                        </span>
                       </div>
                       <div className="mcard-runes" style={{ gap: 4, padding: '4px 6px' }}>
                         {rw.runeIds.map((rid, idx) => {

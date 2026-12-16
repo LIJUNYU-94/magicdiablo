@@ -385,7 +385,7 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                       className={`recipe-detail-row ${rec.canCraft ? 'ready' : 'disabled'}`}
                     >
                       <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
                           <img
                             src={assetUrl(rec.icon)}
                             alt=""
@@ -395,6 +395,19 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                             {rec.label}
                           </strong>
                           <span style={{ fontSize: 11, color: '#8f7d65' }}>· {rec.timeText}</span>
+                          <span className="status-mini-tag">
+                            {rec.kind === 'rune_upgrade' ? `目标已有 ${rec.ownedCount}` : `仓有 ${rec.ownedCount}`}
+                          </span>
+                          {rec.albumCount !== undefined && (
+                            <span className={`status-mini-tag ${rec.albumCount === 0 ? 'new-tag' : 'album-tag'}`}>
+                              {rec.albumCount === 0 ? '★ 未入册' : `入册 ${rec.albumCount} 次`}
+                            </span>
+                          )}
+                          {rec.inFurnaceCount > 0 && (
+                            <span className="status-mini-tag furnace-tag">
+                              炼卡槽 ×{rec.inFurnaceCount}
+                            </span>
+                          )}
                         </div>
                         <div className="trade-group">
                           {rec.ingredients.map((ing, i) => {
