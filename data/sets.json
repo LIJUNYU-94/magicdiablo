@@ -1,0 +1,2608 @@
+{
+  "version": "D2R-RotW",
+  "count": 34,
+  "tierBreakdown": {
+    "normal": 17,
+    "exceptional": 9,
+    "elite_class": 8
+  },
+  "recipeFormatNote": "每个部件预留 craftTimeSeconds 与 recipe 字段供后续填写。recipe 示例：[{\"type\": \"set_item\", \"id\": \"tancreds_weird\", \"count\": 2}, {\"type\": \"runeword\", \"id\": \"spirit\", \"count\": 1}]",
+  "sets": [
+    {
+      "id": "angelic_raiment",
+      "nameEn": "Angelic Raiment",
+      "nameZh": "天使的衣饰",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "angelic_halo",
+          "nameEn": "Angelic Halo",
+          "nameZh": "天使之光",
+          "slot": "Ring",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/angelic_halo.jpg"
+        },
+        {
+          "id": "angelic_mantle",
+          "nameEn": "Angelic Mantle",
+          "nameZh": "天使斗篷",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/angelic_mantle.jpg"
+        },
+        {
+          "id": "angelic_sickle",
+          "nameEn": "Angelic Sickle",
+          "nameZh": "天使镰刀",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/angelic_sickle.jpg"
+        },
+        {
+          "id": "angelic_wings",
+          "nameEn": "Angelic Wings",
+          "nameZh": "天使之翼",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/angelic_wings.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "arcannas_tricks",
+      "nameEn": "Arcanna's Tricks",
+      "nameZh": "阿卡娜的诡计",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "arcannas_deathwand",
+          "nameEn": "Arcanna's Deathwand",
+          "nameZh": "阿卡娜的死亡之杖",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arcannas_deathwand.jpg"
+        },
+        {
+          "id": "arcannas_flesh",
+          "nameEn": "Arcanna's Flesh",
+          "nameZh": "阿卡娜的血肉",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arcannas_flesh.jpg"
+        },
+        {
+          "id": "arcannas_head",
+          "nameEn": "Arcanna's Head",
+          "nameZh": "阿卡娜的头颅",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arcannas_head.jpg"
+        },
+        {
+          "id": "arcannas_sign",
+          "nameEn": "Arcanna's Sign",
+          "nameZh": "阿卡娜的印记",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arcannas_sign.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "arctic_gear",
+      "nameEn": "Arctic Gear",
+      "nameZh": "北极装备",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "arctic_binding",
+          "nameEn": "Arctic Binding",
+          "nameZh": "北极束带",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arctic_binding.jpg"
+        },
+        {
+          "id": "arctic_furs",
+          "nameEn": "Arctic Furs",
+          "nameZh": "北极毛皮",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arctic_furs.jpg"
+        },
+        {
+          "id": "arctic_horn",
+          "nameEn": "Arctic Horn",
+          "nameZh": "北极号角",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arctic_horn.jpg"
+        },
+        {
+          "id": "arctic_mitts",
+          "nameEn": "Arctic Mitts",
+          "nameZh": "北极手套",
+          "slot": "Gloves",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/arctic_mitts.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "banes_garments",
+      "nameEn": "Bane's Garments",
+      "nameZh": "贝恩的装束",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "RotW",
+      "items": [
+        {
+          "id": "banes_oathmaker",
+          "nameEn": "Bane's Oathmaker",
+          "nameZh": "贝恩的立誓者",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/banes_oathmaker.jpg"
+        },
+        {
+          "id": "banes_wraithskin",
+          "nameEn": "Bane's Wraithskin",
+          "nameZh": "贝恩的怨魂之肤",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/banes_wraithskin.jpg"
+        },
+        {
+          "id": "banes_authority",
+          "nameEn": "Bane's Authority",
+          "nameZh": "贝恩的权威",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/banes_authority.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "berserkers_arsenal",
+      "nameEn": "Berserker's Arsenal",
+      "nameZh": "狂战士的武器",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "berserkers_hatchet",
+          "nameEn": "Berserker's Hatchet",
+          "nameZh": "狂战士的手斧",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/berserkers_hatchet.jpg"
+        },
+        {
+          "id": "berserkers_hauberk",
+          "nameEn": "Berserker's Hauberk",
+          "nameZh": "狂战士的锁子甲",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/berserkers_hauberk.jpg"
+        },
+        {
+          "id": "berserkers_headgear",
+          "nameEn": "Berserker's Headgear",
+          "nameZh": "狂战士的头盔",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/berserkers_headgear.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "cathans_traps",
+      "nameEn": "Cathan's Traps",
+      "nameZh": "卡珊的陷阱",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "cathans_mesh",
+          "nameEn": "Cathan's Mesh",
+          "nameZh": "卡珊的网甲",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cathans_mesh.jpg"
+        },
+        {
+          "id": "cathans_rule",
+          "nameEn": "Cathan's Rule",
+          "nameZh": "卡珊的法则",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cathans_rule.jpg"
+        },
+        {
+          "id": "cathans_seal",
+          "nameEn": "Cathan's Seal",
+          "nameZh": "卡珊的印戒",
+          "slot": "Ring",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cathans_seal.jpg"
+        },
+        {
+          "id": "cathans_sigil",
+          "nameEn": "Cathan's Sigil",
+          "nameZh": "卡珊的魔符",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cathans_sigil.jpg"
+        },
+        {
+          "id": "cathans_visage",
+          "nameEn": "Cathan's Visage",
+          "nameZh": "卡珊的面容",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cathans_visage.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "civerbs_vestments",
+      "nameEn": "Civerb's Vestments",
+      "nameZh": "西维伯的法衣",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "civerbs_cudgel",
+          "nameEn": "Civerb's Cudgel",
+          "nameZh": "西维伯的短棒",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/civerbs_cudgel.jpg"
+        },
+        {
+          "id": "civerbs_icon",
+          "nameEn": "Civerb's Icon",
+          "nameZh": "西维伯的圣像",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/civerbs_icon.jpg"
+        },
+        {
+          "id": "civerbs_ward",
+          "nameEn": "Civerb's Ward",
+          "nameZh": "西维伯的结界",
+          "slot": "Shield",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/civerbs_ward.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "cleglaws_brace",
+      "nameEn": "Cleglaw's Brace",
+      "nameZh": "克雷德劳的支柱",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "cleglaws_claw",
+          "nameEn": "Cleglaw's Claw",
+          "nameZh": "克雷德劳之爪",
+          "slot": "Shield",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cleglaws_claw.jpg"
+        },
+        {
+          "id": "cleglaws_pincers",
+          "nameEn": "Cleglaw's Pincers",
+          "nameZh": "克雷德劳之钳",
+          "slot": "Gloves",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cleglaws_pincers.jpg"
+        },
+        {
+          "id": "cleglaws_tooth",
+          "nameEn": "Cleglaw's Tooth",
+          "nameZh": "克雷德劳之牙",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cleglaws_tooth.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "deaths_disguise",
+      "nameEn": "Death's Disguise",
+      "nameZh": "死亡的伪装",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "deaths_guard",
+          "nameEn": "Death's Guard",
+          "nameZh": "死亡守卫",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/deaths_guard.jpg"
+        },
+        {
+          "id": "deaths_hand",
+          "nameEn": "Death's Hand",
+          "nameZh": "死亡之手",
+          "slot": "Gloves",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/deaths_hand.jpg"
+        },
+        {
+          "id": "deaths_touch",
+          "nameEn": "Death's Touch",
+          "nameZh": "死亡之触",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/deaths_touch.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "hsarus_defense",
+      "nameEn": "Hsarus' Defense",
+      "nameZh": "海萨鲁的防御",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "hsarus_iron_fist",
+          "nameEn": "Hsarus' Iron Fist",
+          "nameZh": "海萨鲁的铁拳",
+          "slot": "Shield",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/hsarus_iron_fist.jpg"
+        },
+        {
+          "id": "hsarus_iron_heel",
+          "nameEn": "Hsarus' Iron Heel",
+          "nameZh": "海萨鲁的铁踵",
+          "slot": "Boots",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/hsarus_iron_heel.jpg"
+        },
+        {
+          "id": "hsarus_iron_stay",
+          "nameEn": "Hsarus' Iron Stay",
+          "nameZh": "海萨鲁的铁带",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/hsarus_iron_stay.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "infernal_tools",
+      "nameEn": "Infernal Tools",
+      "nameZh": "地狱工具",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "infernal_cranium",
+          "nameEn": "Infernal Cranium",
+          "nameZh": "地狱颅盔",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/infernal_cranium.jpg"
+        },
+        {
+          "id": "infernal_sign",
+          "nameEn": "Infernal Sign",
+          "nameZh": "地狱印记",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/infernal_sign.jpg"
+        },
+        {
+          "id": "infernal_torch",
+          "nameEn": "Infernal Torch",
+          "nameZh": "地狱火炬",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/infernal_torch.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "irathas_finery",
+      "nameEn": "Iratha's Finery",
+      "nameZh": "依雷撒的华服",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "irathas_coil",
+          "nameEn": "Iratha's Coil",
+          "nameZh": "依雷撒的皇冠",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/irathas_coil.jpg"
+        },
+        {
+          "id": "irathas_collar",
+          "nameEn": "Iratha's Collar",
+          "nameZh": "依雷撒的项圈",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/irathas_collar.jpg"
+        },
+        {
+          "id": "irathas_cord",
+          "nameEn": "Iratha's Cord",
+          "nameZh": "依雷撒的绳索",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/irathas_cord.jpg"
+        },
+        {
+          "id": "irathas_cuff",
+          "nameEn": "Iratha's Cuff",
+          "nameZh": "依雷撒的袖口",
+          "slot": "Gloves",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/irathas_cuff.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "isenharts_armory",
+      "nameEn": "Isenhart's Armory",
+      "nameZh": "依森哈特的军械库",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "isenharts_case",
+          "nameEn": "Isenhart's Case",
+          "nameZh": "依森哈特的箱子",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/isenharts_case.jpg"
+        },
+        {
+          "id": "isenharts_horns",
+          "nameEn": "Isenhart's Horns",
+          "nameZh": "依森哈特的角盔",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/isenharts_horns.jpg"
+        },
+        {
+          "id": "isenharts_lightbrand",
+          "nameEn": "Isenhart's Lightbrand",
+          "nameZh": "依森哈特的光之刃",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/isenharts_lightbrand.jpg"
+        },
+        {
+          "id": "isenharts_parry",
+          "nameEn": "Isenhart's Parry",
+          "nameZh": "依森哈特的格挡",
+          "slot": "Shield",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/isenharts_parry.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "milabregas_regalia",
+      "nameEn": "Milabrega's Regalia",
+      "nameZh": "米拉伯佳的王权",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "milabregas_diadem",
+          "nameEn": "Milabrega's Diadem",
+          "nameZh": "米拉伯佳的王冠",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/milabregas_diadem.jpg"
+        },
+        {
+          "id": "milabregas_orb",
+          "nameEn": "Milabrega's Orb",
+          "nameZh": "米拉伯佳的宝珠",
+          "slot": "Shield",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/milabregas_orb.jpg"
+        },
+        {
+          "id": "milabregas_robe",
+          "nameEn": "Milabrega's Robe",
+          "nameZh": "米拉伯佳的长袍",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/milabregas_robe.jpg"
+        },
+        {
+          "id": "milabregas_rod",
+          "nameEn": "Milabrega's Rod",
+          "nameZh": "米拉伯佳的权杖",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/milabregas_rod.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "sigons_complete_steel",
+      "nameEn": "Sigon's Complete Steel",
+      "nameZh": "西刚的全套钢铁",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "sigons_gage",
+          "nameEn": "Sigon's Gage",
+          "nameZh": "西刚的铁手",
+          "slot": "Gloves",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/sigons_gage.jpg"
+        },
+        {
+          "id": "sigons_guard",
+          "nameEn": "Sigon's Guard",
+          "nameZh": "西刚的守护",
+          "slot": "Shield",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/sigons_guard.jpg"
+        },
+        {
+          "id": "sigons_sabot",
+          "nameEn": "Sigon's Sabot",
+          "nameZh": "西刚的木屐",
+          "slot": "Boots",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/sigons_sabot.jpg"
+        },
+        {
+          "id": "sigons_shelter",
+          "nameEn": "Sigon's Shelter",
+          "nameZh": "西刚的庇护",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/sigons_shelter.jpg"
+        },
+        {
+          "id": "sigons_visor",
+          "nameEn": "Sigon's Visor",
+          "nameZh": "西刚的面甲",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/sigons_visor.jpg"
+        },
+        {
+          "id": "sigons_wrap",
+          "nameEn": "Sigon's Wrap",
+          "nameZh": "西刚的裹腰",
+          "slot": "Belt",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/sigons_wrap.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "tancreds_battlegear",
+      "nameEn": "Tancred's Battlegear",
+      "nameZh": "坦克雷的战斗装备",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "tancreds_crowbill",
+          "nameEn": "Tancred's Crowbill",
+          "nameZh": "坦克雷的鹤嘴锄",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/tancreds_crowbill.jpg"
+        },
+        {
+          "id": "tancreds_hobnails",
+          "nameEn": "Tancred's Hobnails",
+          "nameZh": "坦克雷的平头钉",
+          "slot": "Boots",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/tancreds_hobnails.jpg"
+        },
+        {
+          "id": "tancreds_skull",
+          "nameEn": "Tancred's Skull",
+          "nameZh": "坦克雷的骷髅",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/tancreds_skull.jpg"
+        },
+        {
+          "id": "tancreds_spine",
+          "nameEn": "Tancred's Spine",
+          "nameZh": "坦克雷的脊骨",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/tancreds_spine.jpg"
+        },
+        {
+          "id": "tancreds_weird",
+          "nameEn": "Tancred's Weird",
+          "nameZh": "坦克雷的怪诞",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/tancreds_weird.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "vidalas_rig",
+      "nameEn": "Vidala's Rig",
+      "nameZh": "维达拉的装备",
+      "tier": "normal",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "vidalas_ambush",
+          "nameEn": "Vidala's Ambush",
+          "nameZh": "维达拉的伏击",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/vidalas_ambush.jpg"
+        },
+        {
+          "id": "vidalas_barb",
+          "nameEn": "Vidala's Barb",
+          "nameZh": "维达拉的倒刺",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/vidalas_barb.jpg"
+        },
+        {
+          "id": "vidalas_fetlock",
+          "nameEn": "Vidala's Fetlock",
+          "nameZh": "维达拉的球节",
+          "slot": "Boots",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/vidalas_fetlock.jpg"
+        },
+        {
+          "id": "vidalas_snare",
+          "nameEn": "Vidala's Snare",
+          "nameZh": "维达拉的陷阱",
+          "slot": "Amulet",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/vidalas_snare.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 7200
+    },
+    {
+      "id": "bul_kathos_children",
+      "nameEn": "Bul-Kathos' Children",
+      "nameZh": "布尔凯索之子",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "specialRule": "不可合成，极低概率掉落，可通过野蛮人商人荣誉商店兑换",
+      "items": [
+        {
+          "id": "bul_kathos_sacred_charge",
+          "nameEn": "Bul-Kathos' Sacred Charge",
+          "nameZh": "布尔凯索的神圣代价",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/bul_kathos_sacred_charge.jpg"
+        },
+        {
+          "id": "bul_kathos_tribal_guardian",
+          "nameEn": "Bul-Kathos' Tribal Guardian",
+          "nameZh": "布尔凯索的部族守护",
+          "slot": "Weapon",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/bul_kathos_tribal_guardian.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "cow_kings_leathers",
+      "nameEn": "Cow King's Leathers",
+      "nameZh": "牛魔王的皮甲",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "specialRule": "不可合成，仅奶牛关扫荡掉落",
+      "items": [
+        {
+          "id": "cow_kings_hide",
+          "nameEn": "Cow King's Hide",
+          "nameZh": "牛魔王的毛皮",
+          "slot": "Armor",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cow_kings_hide.jpg"
+        },
+        {
+          "id": "cow_kings_hooves",
+          "nameEn": "Cow King's Hooves",
+          "nameZh": "牛魔王之蹄",
+          "slot": "Boots",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cow_kings_hooves.jpg"
+        },
+        {
+          "id": "cow_kings_horns",
+          "nameEn": "Cow King's Horns",
+          "nameZh": "牛魔王之角",
+          "slot": "Helm",
+          "craftable": false,
+          "craftTimeSeconds": null,
+          "recipe": [],
+          "icon": "assets/icons/sets/cow_kings_horns.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "heavens_brethren",
+      "nameEn": "Heaven's Brethren",
+      "nameZh": "天堂的信徒",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "dangoon_teaching",
+          "nameEn": "Dangoon's Teaching",
+          "nameZh": "檀君的教诲",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "civerbs_cudgel",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "milabregas_rod",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/dangoon_teaching.jpg"
+        },
+        {
+          "id": "haemosus_adamant",
+          "nameEn": "Haemosu's Adamant",
+          "nameZh": "解慕漱的坚定",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "isenharts_case",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "milabregas_robe",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/haemosus_adamant.jpg"
+        },
+        {
+          "id": "ondals_almighty",
+          "nameEn": "Ondal's Almighty",
+          "nameZh": "温达尔的全能",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "milabregas_diadem",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "isenharts_horns",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/ondals_almighty.jpg"
+        },
+        {
+          "id": "taebaeks_glory",
+          "nameEn": "Taebaek's Glory",
+          "nameZh": "太白的荣耀",
+          "slot": "Shield",
+          "craftable": true,
+          "craftTimeSeconds": 14400,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "milabregas_orb",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "isenharts_parry",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "ancients_pledge",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/taebaeks_glory.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "hwanins_majesty",
+      "nameEn": "Hwanin's Majesty",
+      "nameZh": "桓因的威严",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "hwanins_blessing",
+          "nameEn": "Hwanin's Blessing",
+          "nameZh": "桓因的祝福",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "arctic_binding",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "hsarus_iron_stay",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/hwanins_blessing.jpg"
+        },
+        {
+          "id": "hwanins_justice",
+          "nameEn": "Hwanin's Justice",
+          "nameZh": "桓因的正义",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "berserkers_hatchet",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "tancreds_crowbill",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/hwanins_justice.jpg"
+        },
+        {
+          "id": "hwanins_refuge",
+          "nameEn": "Hwanin's Refuge",
+          "nameZh": "桓因的庇护",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "berserkers_hauberk",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "arctic_furs",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/hwanins_refuge.jpg"
+        },
+        {
+          "id": "hwanins_splendor",
+          "nameEn": "Hwanin's Splendor",
+          "nameZh": "桓因的光辉",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "irathas_coil",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "berserkers_headgear",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/hwanins_splendor.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "najs_ancient_vestige",
+      "nameEn": "Naj's Ancient Vestige",
+      "nameZh": "娜吉的古代遗迹",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "najs_circlet",
+          "nameEn": "Naj's Circlet",
+          "nameZh": "娜吉的头环",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "arcannas_head",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_visage",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/najs_circlet.jpg"
+        },
+        {
+          "id": "najs_light_plate",
+          "nameEn": "Naj's Light Plate",
+          "nameZh": "娜吉的轻铠甲",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 14400,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "arcannas_flesh",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_mesh",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "stealth",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/najs_light_plate.jpg"
+        },
+        {
+          "id": "najs_puzzler",
+          "nameEn": "Naj's Puzzler",
+          "nameZh": "娜吉的解密杖",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 14400,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "arcannas_deathwand",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_rule",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "leaf",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/najs_puzzler.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "orphans_call",
+      "nameEn": "Orphan's Call",
+      "nameZh": "孤儿的呼唤",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "guillaumes_face",
+          "nameEn": "Guillaume's Face",
+          "nameZh": "吉永之脸",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 14400,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sigons_visor",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "tancreds_skull",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "lore",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/guillaumes_face.jpg"
+        },
+        {
+          "id": "magnus_skin",
+          "nameEn": "Magnus' Skin",
+          "nameZh": "马格纳斯之皮",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sigons_gage",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "cleglaws_pincers",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/magnus_skin.jpg"
+        },
+        {
+          "id": "whitstans_guard",
+          "nameEn": "Whitstan's Guard",
+          "nameZh": "惠斯坦的防卫",
+          "slot": "Shield",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sigons_guard",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "hsarus_iron_fist",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/whitstans_guard.jpg"
+        },
+        {
+          "id": "wilhelms_pride",
+          "nameEn": "Wilhelm's Pride",
+          "nameZh": "威廉的自尊",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sigons_wrap",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "irathas_cord",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/wilhelms_pride.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "sanders_folly",
+      "nameEn": "Sander's Folly",
+      "nameZh": "山德的愚行",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "sanders_paragon",
+          "nameEn": "Sander's Paragon",
+          "nameZh": "山德的典范",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "infernal_cranium",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_visage",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sanders_paragon.jpg"
+        },
+        {
+          "id": "sanders_riprap",
+          "nameEn": "Sander's Riprap",
+          "nameZh": "山德的碎石",
+          "slot": "Boots",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "vidalas_fetlock",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "hsarus_iron_heel",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sanders_riprap.jpg"
+        },
+        {
+          "id": "sanders_superstition",
+          "nameEn": "Sander's Superstition",
+          "nameZh": "山德的迷信",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "infernal_torch",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "banes_oathmaker",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sanders_superstition.jpg"
+        },
+        {
+          "id": "sanders_taboo",
+          "nameEn": "Sander's Taboo",
+          "nameZh": "山德的禁忌",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "deaths_hand",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "arctic_mitts",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sanders_taboo.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "sazabis_grand_tribute",
+      "nameEn": "Sazabi's Grand Tribute",
+      "nameZh": "沙撒璧的宏伟贡品",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "sazabis_cobalt_redeemer",
+          "nameEn": "Sazabi's Cobalt Redeemer",
+          "nameZh": "沙撒璧的钴蓝救赎者",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 14400,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "deaths_touch",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "angelic_sickle",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "steel",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sazabis_cobalt_redeemer.jpg"
+        },
+        {
+          "id": "sazabis_ghost_liberator",
+          "nameEn": "Sazabi's Ghost Liberator",
+          "nameZh": "沙撒璧的鬼魂释放者",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "angelic_mantle",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "tancreds_spine",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sazabis_ghost_liberator.jpg"
+        },
+        {
+          "id": "sazabis_mental_sheath",
+          "nameEn": "Sazabi's Mental Sheath",
+          "nameZh": "沙撒璧的精神之鞘",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "isenharts_horns",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "sigons_visor",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/sazabis_mental_sheath.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "the_disciple",
+      "nameEn": "The Disciple",
+      "nameZh": "门徒",
+      "tier": "exceptional",
+      "classRestriction": null,
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "credendum",
+          "nameEn": "Credendum",
+          "nameZh": "信条",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "deaths_guard",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "infernal_sign",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/credendum.jpg"
+        },
+        {
+          "id": "dark_adherent",
+          "nameEn": "Dark Adherent",
+          "nameZh": "黑暗信徒",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "vidalas_ambush",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "banes_wraithskin",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/dark_adherent.jpg"
+        },
+        {
+          "id": "laying_of_hands",
+          "nameEn": "Laying of Hands",
+          "nameZh": "安置之手",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 10800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "irathas_cuff",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "deaths_hand",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/laying_of_hands.jpg"
+        },
+        {
+          "id": "rite_of_passage",
+          "nameEn": "Rite of Passage",
+          "nameZh": "成年礼",
+          "slot": "Boots",
+          "craftable": true,
+          "craftTimeSeconds": 7200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "tancreds_hobnails",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "sigons_sabot",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/rite_of_passage.jpg"
+        },
+        {
+          "id": "telling_of_beads",
+          "nameEn": "Telling of Beads",
+          "nameZh": "念珠",
+          "slot": "Amulet",
+          "craftable": true,
+          "craftTimeSeconds": 14400,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "angelic_wings",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "civerbs_icon",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_sigil",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/telling_of_beads.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 14400
+    },
+    {
+      "id": "aldurs_watchtower",
+      "nameEn": "Aldur's Watchtower",
+      "nameZh": "艾尔多的守卫",
+      "tier": "elite_class",
+      "classRestriction": "Druid",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "aldurs_advance",
+          "nameEn": "Aldur's Advance",
+          "nameZh": "艾尔多的成长",
+          "slot": "Boots",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "rite_of_passage",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sanders_riprap",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "vidalas_fetlock",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/aldurs_advance.jpg"
+        },
+        {
+          "id": "aldurs_deception",
+          "nameEn": "Aldur's Deception",
+          "nameZh": "艾尔多的欺瞒",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "hwanins_refuge",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "dark_adherent",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "smoke",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/aldurs_deception.jpg"
+        },
+        {
+          "id": "aldurs_rhythm",
+          "nameEn": "Aldur's Rhythm",
+          "nameZh": "艾尔多的律动",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "dangoon_teaching",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "civerbs_cudgel",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "strength",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/aldurs_rhythm.jpg"
+        },
+        {
+          "id": "aldurs_stony_gaze",
+          "nameEn": "Aldur's Stony Gaze",
+          "nameZh": "艾尔多的冷酷凝视",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "hwanins_splendor",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "berserkers_headgear",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "lore",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/aldurs_stony_gaze.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "griswolds_legacy",
+      "nameEn": "Griswold's Legacy",
+      "nameZh": "格瑞斯华尔德的传奇",
+      "tier": "elite_class",
+      "classRestriction": "Paladin",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "griswolds_heart",
+          "nameEn": "Griswold's Heart",
+          "nameZh": "格瑞斯华尔德之心",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "haemosus_adamant",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sigons_shelter",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "lionheart",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/griswolds_heart.jpg"
+        },
+        {
+          "id": "griswolds_honor",
+          "nameEn": "Griswold's Honor",
+          "nameZh": "格瑞斯华尔德的荣耀",
+          "slot": "Shield",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "taebaeks_glory",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "civerbs_ward",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "rhyme",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/griswolds_honor.jpg"
+        },
+        {
+          "id": "griswolds_redemption",
+          "nameEn": "Griswold's Redemption",
+          "nameZh": "格瑞斯华尔德的救赎",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 43200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sazabis_cobalt_redeemer",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "milabregas_rod",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "honor",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/griswolds_redemption.jpg"
+        },
+        {
+          "id": "griswolds_valor",
+          "nameEn": "Griswold's Valor",
+          "nameZh": "格瑞斯华尔德的勇气",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "ondals_almighty",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "milabregas_diadem",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/griswolds_valor.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "horazons_splendor",
+      "nameEn": "Horazon's Splendor",
+      "nameZh": "霍拉松的辉煌",
+      "tier": "elite_class",
+      "classRestriction": "Warlock",
+      "patch": "RotW",
+      "items": [
+        {
+          "id": "horazons_countenance",
+          "nameEn": "Horazon's Countenance",
+          "nameZh": "霍拉松的面容",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "najs_circlet",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sanders_paragon",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "infernal_cranium",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/horazons_countenance.jpg"
+        },
+        {
+          "id": "horazons_dominion",
+          "nameEn": "Horazon's Dominion",
+          "nameZh": "霍拉松的统治",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 43200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "najs_light_plate",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "banes_wraithskin",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "authority",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/horazons_dominion.jpg"
+        },
+        {
+          "id": "horazons_hold",
+          "nameEn": "Horazon's Hold",
+          "nameZh": "霍拉松之握",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sanders_taboo",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "banes_authority",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/horazons_hold.jpg"
+        },
+        {
+          "id": "horazons_legacy",
+          "nameEn": "Horazon's Legacy",
+          "nameZh": "霍拉松的遗产",
+          "slot": "Boots",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sanders_riprap",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "rite_of_passage",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "banes_oathmaker",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/horazons_legacy.jpg"
+        },
+        {
+          "id": "horazons_secrets",
+          "nameEn": "Horazon's Secrets",
+          "nameZh": "霍拉松的秘典",
+          "slot": "Offhand",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "whitstans_guard",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "najs_puzzler",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "white",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/horazons_secrets.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "immortal_king",
+      "nameEn": "Immortal King",
+      "nameZh": "不朽之王",
+      "tier": "elite_class",
+      "classRestriction": "Barbarian",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "immortal_kings_detail",
+          "nameEn": "Immortal King's Detail",
+          "nameZh": "不朽之王的琐事",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "wilhelms_pride",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "hwanins_blessing",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/immortal_kings_detail.jpg"
+        },
+        {
+          "id": "immortal_kings_forge",
+          "nameEn": "Immortal King's Forge",
+          "nameZh": "不朽之王的熔炉",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "magnus_skin",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sigons_gage",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/immortal_kings_forge.jpg"
+        },
+        {
+          "id": "immortal_kings_pillar",
+          "nameEn": "Immortal King's Pillar",
+          "nameZh": "不朽之王的支柱",
+          "slot": "Boots",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "rite_of_passage",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sigons_sabot",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/immortal_kings_pillar.jpg"
+        },
+        {
+          "id": "immortal_kings_soul_cage",
+          "nameEn": "Immortal King's Soul Cage",
+          "nameZh": "不朽之王的灵魂牢笼",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 43200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "haemosus_adamant",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sigons_shelter",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "myth",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/immortal_kings_soul_cage.jpg"
+        },
+        {
+          "id": "immortal_kings_stone_crusher",
+          "nameEn": "Immortal King's Stone Crusher",
+          "nameZh": "不朽之王的碎魂者",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "hwanins_justice",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "berserkers_hatchet",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "black",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/immortal_kings_stone_crusher.jpg"
+        },
+        {
+          "id": "immortal_kings_will",
+          "nameEn": "Immortal King's Will",
+          "nameZh": "不朽之王的意志",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "guillaumes_face",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "berserkers_headgear",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/immortal_kings_will.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "mavinas_battle_hymn",
+      "nameEn": "M'avina's Battle Hymn",
+      "nameZh": "马维娜的战斗赞歌",
+      "tier": "elite_class",
+      "classRestriction": "Amazon",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "mavinas_caster",
+          "nameEn": "M'avina's Caster",
+          "nameZh": "马维娜的施法者",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "arctic_horn",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "vidalas_barb",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "melody",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/mavinas_caster.jpg"
+        },
+        {
+          "id": "mavinas_embrace",
+          "nameEn": "M'avina's Embrace",
+          "nameZh": "马维娜的拥抱",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "dark_adherent",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "arctic_furs",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "peace",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/mavinas_embrace.jpg"
+        },
+        {
+          "id": "mavinas_icy_clutch",
+          "nameEn": "M'avina's Icy Clutch",
+          "nameZh": "马维娜的冰冷之握",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "laying_of_hands",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "arctic_mitts",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/mavinas_icy_clutch.jpg"
+        },
+        {
+          "id": "mavinas_tenet",
+          "nameEn": "M'avina's Tenet",
+          "nameZh": "马维娜的信条",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "credendum",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "irathas_cord",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/mavinas_tenet.jpg"
+        },
+        {
+          "id": "mavinas_true_sight",
+          "nameEn": "M'avina's True Sight",
+          "nameZh": "马维娜的真实之眼",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "ondals_almighty",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "irathas_coil",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "vidalas_snare",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/mavinas_true_sight.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "natalyas_odium",
+      "nameEn": "Natalya's Odium",
+      "nameZh": "娜塔亚的非难",
+      "tier": "elite_class",
+      "classRestriction": "Assassin",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "natalyas_mark",
+          "nameEn": "Natalya's Mark",
+          "nameZh": "娜塔亚的记号",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sazabis_cobalt_redeemer",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "cleglaws_tooth",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "pattern",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/natalyas_mark.jpg"
+        },
+        {
+          "id": "natalyas_shadow",
+          "nameEn": "Natalya's Shadow",
+          "nameZh": "娜塔亚的影子",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sazabis_ghost_liberator",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "isenharts_case",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "treachery",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/natalyas_shadow.jpg"
+        },
+        {
+          "id": "natalyas_soul",
+          "nameEn": "Natalya's Soul",
+          "nameZh": "娜塔亚的灵魂",
+          "slot": "Boots",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sanders_riprap",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "hsarus_iron_heel",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/natalyas_soul.jpg"
+        },
+        {
+          "id": "natalyas_totem",
+          "nameEn": "Natalya's Totem",
+          "nameZh": "娜塔亚的图腾",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sazabis_mental_sheath",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "cleglaws_claw",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/natalyas_totem.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "tal_rashas_wrappings",
+      "nameEn": "Tal Rasha's Wrappings",
+      "nameZh": "塔·拉夏的外袍",
+      "tier": "elite_class",
+      "classRestriction": "Sorceress",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "tal_rashas_adjudication",
+          "nameEn": "Tal Rasha's Adjudication",
+          "nameZh": "塔·拉夏的判决",
+          "slot": "Amulet",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "telling_of_beads",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "tancreds_weird",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "arcannas_sign",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/tal_rashas_adjudication.jpg"
+        },
+        {
+          "id": "tal_rashas_fine_spun_cloth",
+          "nameEn": "Tal Rasha's Fine-Spun Cloth",
+          "nameZh": "塔·拉夏的精细织物",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "credendum",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_seal",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/tal_rashas_fine_spun_cloth.jpg"
+        },
+        {
+          "id": "tal_rashas_guardianship",
+          "nameEn": "Tal Rasha's Guardianship",
+          "nameZh": "塔·拉夏的守护",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 43200,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "najs_light_plate",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "angelic_halo",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "enlightenment",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/tal_rashas_guardianship.jpg"
+        },
+        {
+          "id": "tal_rashas_horadric_crest",
+          "nameEn": "Tal Rasha's Horadric Crest",
+          "nameZh": "塔·拉夏的赫拉迪克纹章",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "najs_circlet",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "cathans_visage",
+              "count": 2
+            }
+          ],
+          "icon": "assets/icons/sets/tal_rashas_horadric_crest.jpg"
+        },
+        {
+          "id": "tal_rashas_lidless_eye",
+          "nameEn": "Tal Rasha's Lidless Eye",
+          "nameZh": "塔·拉夏的无眼之墙",
+          "slot": "Weapon",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "najs_puzzler",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "arcannas_deathwand",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "spirit",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/tal_rashas_lidless_eye.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    },
+    {
+      "id": "trang_ouls_avatar",
+      "nameEn": "Trang-Oul's Avatar",
+      "nameZh": "塔格奥的化身",
+      "tier": "elite_class",
+      "classRestriction": "Necromancer",
+      "patch": "LoD",
+      "items": [
+        {
+          "id": "trang_ouls_claws",
+          "nameEn": "Trang-Oul's Claws",
+          "nameZh": "塔格奥之爪",
+          "slot": "Gloves",
+          "craftable": true,
+          "craftTimeSeconds": 21600,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sanders_taboo",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "laying_of_hands",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/trang_ouls_claws.jpg"
+        },
+        {
+          "id": "trang_ouls_girth",
+          "nameEn": "Trang-Oul's Girth",
+          "nameZh": "塔格奥之束带",
+          "slot": "Belt",
+          "craftable": true,
+          "craftTimeSeconds": 28800,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "credendum",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "deaths_guard",
+              "count": 2
+            },
+            {
+              "type": "set_item",
+              "id": "irathas_collar",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/trang_ouls_girth.jpg"
+        },
+        {
+          "id": "trang_ouls_guise",
+          "nameEn": "Trang-Oul's Guise",
+          "nameZh": "塔格奥之外装",
+          "slot": "Helm",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "sanders_paragon",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "tancreds_skull",
+              "count": 2
+            },
+            {
+              "type": "runeword",
+              "id": "radiance",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/trang_ouls_guise.jpg"
+        },
+        {
+          "id": "trang_ouls_scales",
+          "nameEn": "Trang-Oul's Scales",
+          "nameZh": "塔格奥之鳞",
+          "slot": "Armor",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "dark_adherent",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "isenharts_lightbrand",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "smoke",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/trang_ouls_scales.jpg"
+        },
+        {
+          "id": "trang_ouls_wing",
+          "nameEn": "Trang-Oul's Wing",
+          "nameZh": "塔格奥之翼",
+          "slot": "Shield",
+          "craftable": true,
+          "craftTimeSeconds": 36000,
+          "recipe": [
+            {
+              "type": "set_item",
+              "id": "whitstans_guard",
+              "count": 1
+            },
+            {
+              "type": "set_item",
+              "id": "sanders_superstition",
+              "count": 1
+            },
+            {
+              "type": "runeword",
+              "id": "splendor",
+              "count": 1
+            }
+          ],
+          "icon": "assets/icons/sets/trang_ouls_wing.jpg"
+        }
+      ],
+      "completeCraftTimeSeconds": 21600
+    }
+  ]
+}

@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>庇护所秘录 · 赫拉迪克卡册｜塔·拉夏的外袍合成树</title>
+  <style>
+    :root {
+      --bg-dark: #0d0a09;
+      --gold: #d8b56c;
+      --gold-bright: #ffe69b;
+      --set-green: #00e600;
+      --exc-cyan: #58d1ff;
+      --rw-gold: #c7b377;
+      --rune-orange: #ff9f33;
+      --text-main: #eee2cc;
+      --text-muted: #9e8d74;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 45% 0%, rgba(135, 34, 16, 0.30), transparent 60%),
+        url("../assets/ui/bg_texture.svg");
+      color: var(--text-main);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 1520px;
+      margin: 0 auto;
+      border: 2px solid #755b38;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(24, 18, 15, 0.97) 0%, rgba(12, 9, 8, 0.99) 100%);
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.92), inset 0 0 28px rgba(216, 181, 108, 0.08);
+      overflow: hidden;
+    }
+
+    /* ===== TOP HEADER: TITLE + 3 TABS + STATUS PILLS ===== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, #2d1e17 0%, #18100d 100%);
+      border-bottom: 2px solid #6f5534;
+      gap: 16px;
+    }
+
+    .left-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 7px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 10px rgba(216, 181, 108, 0.3);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: #b49b76;
+      letter-spacing: 2px;
+      margin-top: 1px;
+    }
+
+    /* ONLY 3 TABS: 炼卡炉 / 仓库 / 图鉴 */
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .main-tab {
+      padding: 8px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1.5px solid #4d3b27;
+      background: linear-gradient(180deg, #241b16 0%, #15100d 100%);
+      color: #a8967c;
+      letter-spacing: 1px;
+    }
+
+    .main-tab.active {
+      background: linear-gradient(180deg, #6b3518 0%, #3a1a0a 100%);
+      border-color: #f0c264;
+      color: #fff4d2;
+      box-shadow: 0 0 14px rgba(240, 194, 100, 0.35), inset 0 1px 0 rgba(255, 236, 179, 0.35);
+    }
+
+    /* TOP RIGHT STATUS */
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(9, 7, 6, 0.88);
+      border: 1px solid #523f2a;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #f0e2c8;
+    }
+
+    .pill img {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      object-fit: cover;
+    }
+
+    .pill strong { color: var(--gold-bright); }
+    .pill.hell { border-color: #b83d20; color: #ffb391; }
+
+    /* ===== MAIN BODY: LEFT WORKSPACE + RIGHT DAILY/MERCHANT ICON RAIL ===== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 122px;
+    }
+
+    .left-stage {
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid #56422c;
+    }
+
+    /* ===== SYNTHESIS TREE STAGE ===== */
+    .tree-stage {
+      padding: 16px 18px 18px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(112, 46, 138, 0.14), transparent 48%),
+        linear-gradient(180deg, rgba(18, 14, 12, 0.7) 0%, rgba(12, 9, 8, 0.92) 100%);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(111, 85, 52, 0.45);
+    }
+
+    .stage-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .set-selector {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: #1d1512;
+      border: 1px solid #755b38;
+      color: #7dff7d;
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    .dot.top { background: #ffd700; }
+    .dot.elite { background: var(--set-green); }
+    .dot.exc { background: var(--exc-cyan); }
+    .dot.rw { background: var(--rw-gold); }
+    .dot.norm { background: #8f8a82; }
+
+    /* ===== VERTICAL MAGIC CARDS ===== */
+    .vcard {
+      display: flex;
+      flex-direction: column;
+      border-radius: 7px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #221b17 0%, #110d0b 100%);
+      border: 1.5px solid #574531;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.75);
+      position: relative;
+      text-align: center;
+    }
+
+    /* TOP MASTER VERTICAL CARD (COMPLETE SET) */
+    .master-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .vcard.master {
+      width: 196px;
+      border: 2.5px solid #f2c962;
+      background: linear-gradient(180deg, #33220d 0%, #1a1019 60%, #140d0a 100%);
+      box-shadow: 0 0 26px rgba(242, 201, 98, 0.38), inset 0 0 16px rgba(176, 86, 255, 0.22);
+    }
+
+    .vcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vcard.master .vcard-top {
+      background: linear-gradient(90deg, #4b320d, #2b182e);
+      color: #ffe89e;
+      font-size: 10.5px;
+      padding: 4px 8px;
+    }
+
+    .master-art {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 10px 8px;
+      background: radial-gradient(circle at 50% 50%, rgba(160, 72, 240, 0.25), #090609 78%);
+    }
+
+    .master-art img {
+      width: 100%;
+      height: 56px;
+      object-fit: contain;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(0, 230, 0, 0.35);
+      border-radius: 3px;
+    }
+
+    .vcard-foot {
+      padding: 5px 5px 6px;
+      background: rgba(12, 9, 8, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vcard.master .vcard-foot {
+      padding: 7px 8px 8px;
+      background: linear-gradient(180deg, #21150c, #130c08);
+    }
+
+    .vcard-name {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ede1cc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .vcard.master .vcard-name {
+      font-size: 14px;
+      color: #7dff7d;
+      text-shadow: 0 0 8px rgba(0, 230, 0, 0.45);
+    }
+
+    .vcard-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .master-side-note {
+      width: 245px;
+      background: rgba(14, 10, 9, 0.85);
+      border: 1px solid #59442c;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #d6c7ae;
+    }
+
+    .master-side-note strong { color: var(--gold-bright); }
+    .master-cta {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: 1px solid #f0c264;
+      background: linear-gradient(180deg, #9b2e16 0%, #5b1507 100%);
+      color: #fff3d2;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* TREE CONNECTORS */
+    .branch-bar {
+      position: relative;
+      height: 24px;
+      width: 81.5%;
+      margin: 0 auto;
+    }
+    .branch-bar::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 2px;
+      height: 12px;
+      background: #d8b56c;
+      transform: translateX(-50%);
+    }
+    .branch-bar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 12px;
+      height: 12px;
+      border-top: 2px solid #d8b56c;
+      border-left: 2px solid #d8b56c;
+      border-right: 2px solid #d8b56c;
+    }
+
+    /* 5 PIECE COLUMNS */
+    .tree-cols {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .tcol {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mid-stem {
+      width: 2px;
+      height: 12px;
+      background: #d8b56c;
+      margin-top: -12px;
+    }
+
+    .tcol:first-child .mid-stem,
+    .tcol:last-child .mid-stem {
+      visibility: hidden;
+    }
+
+    /* TIER COLORS FOR VERTICAL CARDS */
+    .vcard.elite {
+      width: 118px;
+      border: 2px solid var(--set-green);
+      background: linear-gradient(180deg, #172b18 0%, #0b140c 100%);
+      box-shadow: 0 0 14px rgba(0, 230, 0, 0.22);
+    }
+    .vcard.elite .vcard-top { color: #7dff7d; }
+    .vcard.elite .vcard-name { color: #7eff7e; font-size: 12px; }
+
+    .vcard.exc {
+      width: 84px;
+      border: 1.5px solid #44a6cf;
+      background: linear-gradient(180deg, #13252e 0%, #0a1419 100%);
+    }
+    .vcard.exc .vcard-top { color: var(--exc-cyan); }
+    .vcard.exc .vcard-name { color: #bceeff; font-size: 10.5px; }
+
+    .vcard.rw {
+      width: 84px;
+      border: 1.5px solid var(--rw-gold);
+      background: linear-gradient(180deg, #2b2213 0%, #141009 100%);
+    }
+    .vcard.rw .vcard-top { color: var(--rw-gold); }
+    .vcard.rw .vcard-name { color: #f7e1b2; font-size: 10.5px; }
+
+    .vcard.norm {
+      width: 78px;
+      border: 1px solid #595249;
+      background: linear-gradient(180deg, #1e1b18 0%, #100e0d 100%);
+    }
+    .vcard.norm .vcard-top { color: #b5aa99; }
+    .vcard.norm .vcard-name { color: #e2d8c5; font-size: 10px; }
+
+    .vcard-art {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06), #080606 75%);
+      position: relative;
+    }
+
+    .vcard.exc .vcard-art,
+    .vcard.rw .vcard-art {
+      height: 58px;
+      padding: 4px;
+    }
+
+    .vcard.norm .vcard-art {
+      height: 52px;
+      padding: 4px;
+    }
+
+    .vcard-art img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .qty-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 3px;
+      background: rgba(15, 10, 7, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 3px;
+      line-height: 14px;
+    }
+
+    /* RUNE DOTS ROW INSIDE RUNEWORD VERTICAL CARD */
+    .rw-runes {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      padding: 3px 3px 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .rw-runes img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+
+    /* SUB-TREE CONNECTORS UNDER EACH ELITE CARD */
+    .down-line {
+      width: 2px;
+      height: 14px;
+      background: rgba(0, 230, 0, 0.55);
+    }
+
+    .down-line.cyan {
+      height: 12px;
+      background: rgba(88, 209, 255, 0.55);
+    }
+
+    .tier-group {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 2px solid rgba(0, 230, 0, 0.45);
+      width: 100%;
+    }
+
+    .tier-group.sub {
+      border-top-color: rgba(88, 209, 255, 0.48);
+      padding-top: 7px;
+      gap: 5px;
+    }
+
+    .sub-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* ===== LARGE BOTTOM FURNACE DECK (QQ MAGIC CARD SIGNATURE!) ===== */
+    .furnace-deck {
+      padding: 14px 18px 16px;
+      background: linear-gradient(180deg, #1b130f 0%, #0f0a08 100%);
+      border-top: 2.5px solid #755b38;
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .deck-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    .deck-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1.3fr) 0.9fr 0.9fr;
+      gap: 12px;
+    }
+
+    .big-furnace {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #261a13 0%, #130d0b 100%);
+      border: 2px solid #6b5234;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+      min-height: 118px;
+    }
+
+    .big-furnace.active {
+      border-color: #f0a83a;
+      box-shadow: 0 0 18px rgba(240, 168, 58, 0.22), inset 0 0 22px rgba(240, 140, 32, 0.16);
+    }
+
+    .big-furnace.idle {
+      border-style: dashed;
+      border-color: #4f3e2b;
+    }
+
+    .furnace-icon-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid #8c6b3f;
+      background: #090707;
+      position: relative;
+    }
+
+    .furnace-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .furnace-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .f-slot-label {
+      font-size: 11px;
+      color: #b89e78;
+      margin-bottom: 3px;
+    }
+
+    .f-item-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .f-mini-thumb {
+      width: 28px;
+      height: 36px;
+      object-fit: contain;
+      background: #090707;
+      border: 1px solid rgba(0, 230, 0, 0.45);
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .f-mini-thumb.rw { border-color: rgba(199, 179, 119, 0.65); }
+
+    .f-item-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #7eff7e;
+    }
+
+    .f-item-name.rw { color: #f7e1b2; }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 4px;
+      background: #0a0807;
+      border: 1px solid #4d3b27;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c95d18 0%, #ffd059 100%);
+      border-radius: 3px;
+    }
+
+    .f-countdown {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .queue-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(16, 12, 10, 0.85);
+      border: 1.5px dashed #5a4630;
+      text-align: center;
+      min-height: 118px;
+    }
+
+    .queue-box .q-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .queue-box img {
+      width: 34px;
+      height: 42px;
+      object-fit: contain;
+      background: #090707;
+      border: 1px solid #44a6cf;
+      border-radius: 4px;
+      padding: 2px;
+      margin-bottom: 4px;
+    }
+
+    .queue-box .q-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #bceeff;
+    }
+
+    .queue-box .q-time {
+      font-size: 10.5px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ===== RIGHT SIDEBAR: DAILY & MERCHANT ICON RAIL ===== */
+    .right-rail {
+      background: linear-gradient(180deg, #1b1310 0%, #100b09 100%);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rail-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #4d3b27;
+      width: 100%;
+    }
+
+    .rail-btn {
+      width: 98px;
+      background: linear-gradient(180deg, #261b15 0%, #130e0c 100%);
+      border: 1.5px solid #6b5234;
+      border-radius: 10px;
+      padding: 7px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .rail-btn.highlight {
+      border-color: #e66a2c;
+      box-shadow: 0 0 14px rgba(230, 106, 44, 0.3);
+    }
+
+    .rail-btn.merchant {
+      border-color: #f0c264;
+      margin-top: 6px;
+      box-shadow: 0 0 14px rgba(240, 194, 100, 0.25);
+    }
+
+    .rail-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 224, 150, 0.35);
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .rail-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rail-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: #b52414;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 8px;
+      border: 1px solid #ffb38a;
+    }
+
+    .rail-badge.gold {
+      background: #8a5a0c;
+      border-color: #ffe394;
+      color: #fff3c4;
+    }
+
+    .rail-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f5e6cc;
+    }
+
+    .rail-sub {
+      font-size: 10px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR: TITLE + ONLY 3 TABS + RIGHT STATUS -->
+    <header class="topbar">
+      <div class="left-group">
+        <div class="brand">
+          <img src="../assets/ui/app_icon.png" alt="庇护所秘录" />
+          <div>
+            <div class="brand-title">庇护所秘录</div>
+            <div class="brand-sub">HORADRIC ARCHIVE</div>
+          </div>
+        </div>
+
+        <nav class="main-tabs">
+          <div class="main-tab active">炼卡炉</div>
+          <div class="main-tab">仓库</div>
+          <div class="main-tab">图鉴</div>
+        </nav>
+      </div>
+
+      <div class="status-pills">
+        <div class="pill hell">Lv.<strong>68</strong> · 地狱难度</div>
+        <div class="pill"><img src="../assets/icons/resources/wirts_leg.png" alt="牛腿" />牛腿 <strong>32/40</strong></div>
+        <div class="pill"><img src="../assets/icons/resources/tower_stamina.png" alt="高塔体力" />高塔 <strong>28/40</strong></div>
+        <div class="pill"><img src="../assets/icons/resources/hellforge_hammer.png" alt="熔炉" />熔炉 <strong>可领取</strong></div>
+        <div class="pill"><img src="../assets/icons/resources/honor_badge.png" alt="荣誉" />荣誉 <strong>1,420</strong></div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY: LEFT TREE + BIG FURNACES | RIGHT DAILY/MERCHANT ICON RAIL -->
+    <div class="workspace">
+      <div class="left-stage">
+        <!-- SYNTHESIS TREE (VERTICAL MAGIC CARDS!) -->
+        <section class="tree-stage">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span>套卡合成树</span>
+              <span class="set-selector">★ 塔·拉夏的外袍（法师 · 5件套） ▾</span>
+            </div>
+            <div class="legend">
+              <span><i class="dot top"></i>完整套装(入册)</span>
+              <span><i class="dot elite"></i>职业散件</span>
+              <span><i class="dot exc"></i>扩展套装</span>
+              <span><i class="dot rw"></i>符文之语</span>
+              <span><i class="dot norm"></i>基础套装</span>
+            </div>
+          </div>
+
+          <!-- LEVEL 1: TOP MASTER VERTICAL CARD -->
+          <div class="master-wrap">
+            <div class="vcard master">
+              <div class="vcard-top">
+                <span>★ 完整套装</span>
+                <span>6h</span>
+              </div>
+              <div class="master-art">
+                <img src="../assets/icons/sets/tal_rashas_adjudication.jpg" alt="" />
+                <img src="../assets/icons/sets/tal_rashas_fine_spun_cloth.jpg" alt="" />
+                <img src="../assets/icons/sets/tal_rashas_guardianship.jpg" alt="" />
+                <img src="../assets/icons/sets/tal_rashas_horadric_crest.jpg" alt="" />
+                <img src="../assets/icons/sets/tal_rashas_lidless_eye.jpg" alt="" />
+              </div>
+              <div class="vcard-foot">
+                <div class="vcard-name">塔·拉夏的外袍</div>
+                <div class="vcard-sub">Tal Rasha's Wrappings · 入册主卡</div>
+              </div>
+            </div>
+
+            <div class="master-side-note">
+              <div>集齐下方 <strong>5 张散件卡</strong> 投入炼卡炉，耗时 <strong>6 小时</strong> 合成为完整套装主卡，即可入册获得海量经验（可无限重复）。</div>
+              <div style="margin-top:4px;color:#b8a58a;font-size:11px;">最底层总计：基础绿装 25 件 · 符文 11 颗（最高 #21 Pul）</div>
+              <div class="master-cta">投入炼卡炉 · 合成整套（6小时）</div>
+            </div>
+          </div>
+
+          <div class="branch-bar"></div>
+
+          <!-- LEVEL 2 ~ 4: 5 COLUMNS OF VERTICAL MAGIC CARDS -->
+          <div class="tree-cols">
+
+            <!-- COL 1: AMULET -->
+            <div class="tcol">
+              <div class="mid-stem"></div>
+              <div class="vcard elite">
+                <div class="vcard-top"><span>塔·拉夏</span><span>10h</span></div>
+                <div class="vcard-art">
+                  <img src="../assets/icons/sets/tal_rashas_adjudication.jpg" alt="" />
+                  <span class="qty-badge">×1</span>
+                </div>
+                <div class="vcard-foot"><div class="vcard-name">塔·拉夏的判决</div><div class="vcard-sub">项链</div></div>
+              </div>
+              <div class="down-line"></div>
+              <div class="tier-group">
+                <div class="vcard exc">
+                  <div class="vcard-top"><span>门徒</span><span>4h</span></div>
+                  <div class="vcard-art">
+                    <img src="../assets/icons/sets/telling_of_beads.jpg" alt="" />
+                    <span class="qty-badge">×1</span>
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">念珠</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>坦克雷</span></div>
+                  <div class="vcard-art">
+                    <img src="../assets/icons/sets/tancreds_weird.jpg" alt="" />
+                    <span class="qty-badge">×2</span>
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">坦克雷怪诞</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>阿卡娜</span></div>
+                  <div class="vcard-art">
+                    <img src="../assets/icons/sets/arcannas_sign.jpg" alt="" />
+                    <span class="qty-badge">×1</span>
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">阿卡娜印记</div></div>
+                </div>
+              </div>
+              <div class="down-line cyan"></div>
+              <div class="tier-group sub">
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>天使</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/angelic_wings.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">天使之翼</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>西维伯</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/civerbs_icon.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">西维伯圣像</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>卡珊</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/cathans_sigil.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">卡珊的魔符</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COL 2: BELT -->
+            <div class="tcol">
+              <div class="mid-stem"></div>
+              <div class="vcard elite">
+                <div class="vcard-top"><span>塔·拉夏</span><span>6h</span></div>
+                <div class="vcard-art">
+                  <img src="../assets/icons/sets/tal_rashas_fine_spun_cloth.jpg" alt="" />
+                  <span class="qty-badge">×1</span>
+                </div>
+                <div class="vcard-foot"><div class="vcard-name">精细织物</div><div class="vcard-sub">腰带</div></div>
+              </div>
+              <div class="down-line"></div>
+              <div class="tier-group">
+                <div class="vcard exc">
+                  <div class="vcard-top"><span>门徒</span><span>2h</span></div>
+                  <div class="vcard-art">
+                    <img src="../assets/icons/sets/credendum.jpg" alt="" />
+                    <span class="qty-badge">×1</span>
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">信条</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>卡珊</span></div>
+                  <div class="vcard-art">
+                    <img src="../assets/icons/sets/cathans_seal.jpg" alt="" />
+                    <span class="qty-badge">×2</span>
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">卡珊的印戒</div></div>
+                </div>
+              </div>
+              <div class="down-line cyan"></div>
+              <div class="tier-group sub">
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>死亡</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/deaths_guard.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">死亡守卫</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>地狱</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/infernal_sign.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">地狱印记</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COL 3: ARMOR -->
+            <div class="tcol">
+              <div class="mid-stem"></div>
+              <div class="vcard elite">
+                <div class="vcard-top"><span>塔·拉夏</span><span>12h</span></div>
+                <div class="vcard-art">
+                  <img src="../assets/icons/sets/tal_rashas_guardianship.jpg" alt="" />
+                  <span class="qty-badge">×1</span>
+                </div>
+                <div class="vcard-foot"><div class="vcard-name">塔·拉夏的守护</div><div class="vcard-sub">漆甲</div></div>
+              </div>
+              <div class="down-line"></div>
+              <div class="tier-group">
+                <div class="vcard exc">
+                  <div class="vcard-top"><span>娜吉</span><span>4h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/najs_light_plate.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">娜吉轻铠甲</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>天使</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/angelic_halo.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">天使之光</div></div>
+                </div>
+                <div class="vcard rw">
+                  <div class="vcard-top"><span>符文语</span><span>6h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/slots/slot_armor.png" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="rw-runes">
+                    <img src="../assets/icons/runes/rune_21_pul.png" alt="Pul" />
+                    <img src="../assets/icons/runes/rune_08_ral.png" alt="Ral" />
+                    <img src="../assets/icons/runes/rune_12_sol.png" alt="Sol" />
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">启迪</div></div>
+                </div>
+              </div>
+              <div class="down-line cyan"></div>
+              <div class="tier-group sub">
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>阿卡娜</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/arcannas_flesh.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">阿卡娜血肉</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>卡珊</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/cathans_mesh.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">卡珊的网甲</div></div>
+                </div>
+                <div class="vcard rw">
+                  <div class="vcard-top"><span>符文语</span><span>1h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/slots/slot_armor.png" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="rw-runes">
+                    <img src="../assets/icons/runes/rune_07_tal.png" alt="Tal" />
+                    <img src="../assets/icons/runes/rune_05_eth.png" alt="Eth" />
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">隐秘</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COL 4: HELM -->
+            <div class="tcol">
+              <div class="mid-stem"></div>
+              <div class="vcard elite">
+                <div class="vcard-top"><span>塔·拉夏</span><span>8h</span></div>
+                <div class="vcard-art">
+                  <img src="../assets/icons/sets/tal_rashas_horadric_crest.jpg" alt="" />
+                  <span class="qty-badge">×1</span>
+                </div>
+                <div class="vcard-foot"><div class="vcard-name">赫拉迪克纹章</div><div class="vcard-sub">头盔</div></div>
+              </div>
+              <div class="down-line"></div>
+              <div class="tier-group">
+                <div class="vcard exc">
+                  <div class="vcard-top"><span>娜吉</span><span>3h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/najs_circlet.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">娜吉的头环</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>卡珊</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/cathans_visage.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">卡珊的面容</div></div>
+                </div>
+              </div>
+              <div class="down-line cyan"></div>
+              <div class="tier-group sub">
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>阿卡娜</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/arcannas_head.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">阿卡娜头颅</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>卡珊</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/cathans_visage.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">卡珊的面容</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COL 5: WEAPON -->
+            <div class="tcol">
+              <div class="mid-stem"></div>
+              <div class="vcard elite">
+                <div class="vcard-top"><span>塔·拉夏</span><span>10h</span></div>
+                <div class="vcard-art">
+                  <img src="../assets/icons/sets/tal_rashas_lidless_eye.jpg" alt="" />
+                  <span class="qty-badge">×1</span>
+                </div>
+                <div class="vcard-foot"><div class="vcard-name">无眼之墙</div><div class="vcard-sub">法杖</div></div>
+              </div>
+              <div class="down-line"></div>
+              <div class="tier-group">
+                <div class="vcard exc">
+                  <div class="vcard-top"><span>娜吉</span><span>4h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/najs_puzzler.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">娜吉解密杖</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>阿卡娜</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/arcannas_deathwand.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">死亡之杖</div></div>
+                </div>
+                <div class="vcard rw">
+                  <div class="vcard-top"><span>符文语</span><span>3h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/slots/slot_weapon.png" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="rw-runes">
+                    <img src="../assets/icons/runes/rune_07_tal.png" alt="Tal" />
+                    <img src="../assets/icons/runes/rune_10_thul.png" alt="Thul" />
+                    <img src="../assets/icons/runes/rune_09_ort.png" alt="Ort" />
+                    <img src="../assets/icons/runes/rune_11_amn.png" alt="Amn" />
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">精神</div></div>
+                </div>
+              </div>
+              <div class="down-line cyan"></div>
+              <div class="tier-group sub">
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>阿卡娜</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/arcannas_deathwand.jpg" alt="" /><span class="qty-badge">×2</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">死亡之杖</div></div>
+                </div>
+                <div class="vcard norm">
+                  <div class="vcard-top"><span>卡珊</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/sets/cathans_rule.jpg" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="vcard-foot"><div class="vcard-name">卡珊的法则</div></div>
+                </div>
+                <div class="vcard rw">
+                  <div class="vcard-top"><span>符文语</span><span>1h</span></div>
+                  <div class="vcard-art"><img src="../assets/icons/slots/slot_weapon.png" alt="" /><span class="qty-badge">×1</span></div>
+                  <div class="rw-runes">
+                    <img src="../assets/icons/runes/rune_03_tir.png" alt="Tir" />
+                    <img src="../assets/icons/runes/rune_08_ral.png" alt="Ral" />
+                  </div>
+                  <div class="vcard-foot"><div class="vcard-name">叶子</div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- LARGE BOTTOM FURNACE DECK -->
+        <section class="furnace-deck">
+          <div class="deck-header">
+            <div class="deck-title">赫拉迪克炼卡炉（3 炉位 + 2 等待槽）</div>
+            <div class="deck-sub">离线自动完成结算并连续推进队列 · Lv.75 / Lv.90 各解锁 +1 等待槽</div>
+          </div>
+          <div class="deck-grid">
+            <!-- FURNACE 1 -->
+            <div class="big-furnace active">
+              <div class="furnace-icon-box">
+                <img src="../assets/icons/entries/horadric_furnace.png" alt="炉位1" />
+              </div>
+              <div class="furnace-body">
+                <div class="f-slot-label">炼卡炉 1 · 炼制中</div>
+                <div class="f-item-row">
+                  <img class="f-mini-thumb" src="../assets/icons/sets/tal_rashas_guardianship.jpg" alt="" />
+                  <div class="f-item-name">塔·拉夏的守护</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width: 32%;"></div></div>
+                <div class="f-countdown">剩余 08:12:45 / 12:00:00</div>
+              </div>
+            </div>
+
+            <!-- FURNACE 2 -->
+            <div class="big-furnace active">
+              <div class="furnace-icon-box">
+                <img src="../assets/icons/entries/horadric_furnace.png" alt="炉位2" />
+              </div>
+              <div class="furnace-body">
+                <div class="f-slot-label">炼卡炉 2 · 炼制中</div>
+                <div class="f-item-row">
+                  <img class="f-mini-thumb rw" src="../assets/icons/slots/slot_weapon.png" alt="" />
+                  <div class="f-item-name rw">精神（符文之语）</div>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width: 64%;"></div></div>
+                <div class="f-countdown">剩余 01:04:18 / 03:00:00</div>
+              </div>
+            </div>
+
+            <!-- FURNACE 3 -->
+            <div class="big-furnace idle">
+              <div class="furnace-icon-box">
+                <img src="../assets/icons/entries/horadric_furnace.png" alt="炉位3" style="filter: grayscale(0.9) opacity(0.45);" />
+              </div>
+              <div class="furnace-body">
+                <div class="f-slot-label">炼卡炉 3 · 空闲</div>
+                <div class="f-item-name" style="color:#8c7e6b;font-size:13px;margin-bottom:4px;">点击上方卡片投入炼制</div>
+                <div style="font-size:11px;color:#6b5f50;">支持绿装 / 整套 / 符文语 / 符文升级</div>
+              </div>
+            </div>
+
+            <!-- QUEUE 1 -->
+            <div class="queue-box">
+              <div class="q-tag">等待队列 1</div>
+              <img src="../assets/icons/sets/telling_of_beads.jpg" alt="" />
+              <div class="q-name">念珠</div>
+              <div class="q-time">排队中 · 4小时</div>
+            </div>
+
+            <!-- QUEUE 2 -->
+            <div class="queue-box">
+              <div class="q-tag">等待队列 2</div>
+              <div style="font-size:24px;color:#4f3f2d;margin:8px 0;">＋</div>
+              <div style="font-size:11px;color:#736452;">空闲槽位</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR: DAILY & MERCHANT ICON RAIL -->
+      <aside class="right-rail">
+        <div class="rail-title">日常 · 商人</div>
+
+        <div class="rail-btn">
+          <div class="rail-img">
+            <img src="../assets/icons/entries/cow_level_portal.png" alt="奶牛关" />
+            <span class="rail-badge">32</span>
+          </div>
+          <div class="rail-name">奶牛关</div>
+          <div class="rail-sub">绿色装备</div>
+        </div>
+
+        <div class="rail-btn">
+          <div class="rail-img">
+            <img src="../assets/icons/entries/forgotten_tower.png" alt="女伯爵" />
+            <span class="rail-badge">28</span>
+          </div>
+          <div class="rail-name">女伯爵</div>
+          <div class="rail-sub">符文挑战</div>
+        </div>
+
+        <div class="rail-btn highlight">
+          <div class="rail-img">
+            <img src="../assets/icons/entries/hellforge.png" alt="地狱熔炉" />
+            <span class="rail-badge">可领</span>
+          </div>
+          <div class="rail-name">地狱熔炉</div>
+          <div class="rail-sub">8小时冷却</div>
+        </div>
+
+        <div class="rail-btn merchant">
+          <div class="rail-img">
+            <img src="../assets/merchants/merchant_01_barbarian.png" alt="野蛮人商人" />
+            <span class="rail-badge gold">荣誉店</span>
+          </div>
+          <div class="rail-name">野蛮人商人</div>
+          <div class="rail-sub">02:14:08 刷新</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

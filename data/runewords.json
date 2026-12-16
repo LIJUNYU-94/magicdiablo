@@ -1,0 +1,3301 @@
+{
+  "version": "D2R-RotW",
+  "count": 98,
+  "patchBreakdown": {
+    "1.09": 24,
+    "1.10": 47,
+    "1.11": 7,
+    "2.4": 7,
+    "2.6": 8,
+    "RotW": 5
+  },
+  "note": "本游戏无底材系统，仅保留符文配方与随机变量范围；variables为空数组表示无随机变量。含variants字段的符文之语制作时第一步先随机决定形态（如武器版/护甲版/盾牌版/头盔版），第二步再按对应形态的variables掷变量。craftTimeSeconds按配方最高符文号分档：1-10号1h、11-18号3h、19-24号6h、25-29号12h、30-33号24h。",
+  "runewords": [
+    {
+      "id": "ancients_pledge",
+      "nameEn": "Ancient's Pledge",
+      "nameZh": "远古誓言",
+      "patch": "1.09",
+      "runes": [
+        "Ral",
+        "Ort",
+        "Tal"
+      ],
+      "runeIds": [
+        8,
+        9,
+        7
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_shield.png"
+    },
+    {
+      "id": "black",
+      "nameEn": "Black",
+      "nameZh": "黑色",
+      "patch": "1.09",
+      "runes": [
+        "Thul",
+        "Io",
+        "Nef"
+      ],
+      "runeIds": [
+        10,
+        16,
+        4
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "fury",
+      "nameEn": "Fury",
+      "nameZh": "狂怒",
+      "patch": "1.09",
+      "runes": [
+        "Jah",
+        "Gul",
+        "Eth"
+      ],
+      "runeIds": [
+        31,
+        25,
+        5
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "holy_thunder",
+      "nameEn": "Holy Thunder",
+      "nameZh": "圣雷",
+      "patch": "1.09",
+      "runes": [
+        "Eth",
+        "Ral",
+        "Ort",
+        "Tal"
+      ],
+      "runeIds": [
+        5,
+        8,
+        9,
+        7
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "honor",
+      "nameEn": "Honor",
+      "nameZh": "荣耀",
+      "patch": "1.09",
+      "runes": [
+        "Amn",
+        "El",
+        "Ith",
+        "Tir",
+        "Sol"
+      ],
+      "runeIds": [
+        11,
+        1,
+        6,
+        3,
+        12
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "kings_grace",
+      "nameEn": "King's Grace",
+      "nameZh": "王者的恩典",
+      "patch": "1.09",
+      "runes": [
+        "Amn",
+        "Ral",
+        "Thul"
+      ],
+      "runeIds": [
+        11,
+        8,
+        10
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "leaf",
+      "nameEn": "Leaf",
+      "nameZh": "叶子",
+      "patch": "1.09",
+      "runes": [
+        "Tir",
+        "Ral"
+      ],
+      "runeIds": [
+        3,
+        8
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "lionheart",
+      "nameEn": "Lionheart",
+      "nameZh": "狮心",
+      "patch": "1.09",
+      "runes": [
+        "Hel",
+        "Lum",
+        "Fal"
+      ],
+      "runeIds": [
+        15,
+        17,
+        19
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "lore",
+      "nameEn": "Lore",
+      "nameZh": "知识",
+      "patch": "1.09",
+      "runes": [
+        "Ort",
+        "Sol"
+      ],
+      "runeIds": [
+        9,
+        12
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "malice",
+      "nameEn": "Malice",
+      "nameZh": "怨恨",
+      "patch": "1.09",
+      "runes": [
+        "Ith",
+        "El",
+        "Eth"
+      ],
+      "runeIds": [
+        6,
+        1,
+        5
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "melody",
+      "nameEn": "Melody",
+      "nameZh": "旋律",
+      "patch": "1.09",
+      "runes": [
+        "Shael",
+        "Ko",
+        "Nef"
+      ],
+      "runeIds": [
+        13,
+        18,
+        4
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "memory",
+      "nameEn": "Memory",
+      "nameZh": "记忆",
+      "patch": "1.09",
+      "runes": [
+        "Lum",
+        "Io",
+        "Sol",
+        "Eth"
+      ],
+      "runeIds": [
+        17,
+        16,
+        12,
+        5
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "nadir",
+      "nameEn": "Nadir",
+      "nameZh": "天底",
+      "patch": "1.09",
+      "runes": [
+        "Nef",
+        "Tir"
+      ],
+      "runeIds": [
+        4,
+        3
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "radiance",
+      "nameEn": "Radiance",
+      "nameZh": "光辉",
+      "patch": "1.09",
+      "runes": [
+        "Nef",
+        "Sol",
+        "Ith"
+      ],
+      "runeIds": [
+        4,
+        12,
+        6
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "rhyme",
+      "nameEn": "Rhyme",
+      "nameZh": "押韵",
+      "patch": "1.09",
+      "runes": [
+        "Shael",
+        "Eth"
+      ],
+      "runeIds": [
+        13,
+        5
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_shield.png"
+    },
+    {
+      "id": "silence",
+      "nameEn": "Silence",
+      "nameZh": "沉默",
+      "patch": "1.09",
+      "runes": [
+        "Dol",
+        "Eld",
+        "Hel",
+        "Ist",
+        "Tir",
+        "Vex"
+      ],
+      "runeIds": [
+        14,
+        2,
+        15,
+        24,
+        3,
+        26
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "smoke",
+      "nameEn": "Smoke",
+      "nameZh": "烟尘",
+      "patch": "1.09",
+      "runes": [
+        "Nef",
+        "Lum"
+      ],
+      "runeIds": [
+        4,
+        17
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "stealth",
+      "nameEn": "Stealth",
+      "nameZh": "隐秘",
+      "patch": "1.09",
+      "runes": [
+        "Tal",
+        "Eth"
+      ],
+      "runeIds": [
+        7,
+        5
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "steel",
+      "nameEn": "Steel",
+      "nameZh": "钢铁",
+      "patch": "1.09",
+      "runes": [
+        "Tir",
+        "El"
+      ],
+      "runeIds": [
+        3,
+        1
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "strength",
+      "nameEn": "Strength",
+      "nameZh": "力量",
+      "patch": "1.09",
+      "runes": [
+        "Amn",
+        "Tir"
+      ],
+      "runeIds": [
+        11,
+        3
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "venom",
+      "nameEn": "Venom",
+      "nameZh": "毒液",
+      "patch": "1.09",
+      "runes": [
+        "Tal",
+        "Dol",
+        "Mal"
+      ],
+      "runeIds": [
+        7,
+        14,
+        23
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "wealth",
+      "nameEn": "Wealth",
+      "nameZh": "财富",
+      "patch": "1.09",
+      "runes": [
+        "Lem",
+        "Ko",
+        "Tir"
+      ],
+      "runeIds": [
+        20,
+        18,
+        3
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "white",
+      "nameEn": "White",
+      "nameZh": "白色",
+      "patch": "1.09",
+      "runes": [
+        "Dol",
+        "Io"
+      ],
+      "runeIds": [
+        14,
+        16
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "zephyr",
+      "nameEn": "Zephyr",
+      "nameZh": "和风",
+      "patch": "1.09",
+      "runes": [
+        "Ort",
+        "Eth"
+      ],
+      "runeIds": [
+        9,
+        5
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "beast",
+      "nameEn": "Beast",
+      "nameZh": "野兽",
+      "patch": "1.10",
+      "runes": [
+        "Ber",
+        "Tir",
+        "Um",
+        "Mal",
+        "Lum"
+      ],
+      "runeIds": [
+        30,
+        3,
+        22,
+        23,
+        17
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 240,
+          "max": 270,
+          "unit": "%"
+        },
+        {
+          "key": "str",
+          "label": "力量",
+          "min": 25,
+          "max": 40,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "bramble",
+      "nameEn": "Bramble",
+      "nameZh": "荆棘",
+      "patch": "1.10",
+      "runes": [
+        "Ral",
+        "Ohm",
+        "Sur",
+        "Eth"
+      ],
+      "runeIds": [
+        8,
+        27,
+        29,
+        5
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "thorns_aura",
+          "label": "荆棘光环等级",
+          "min": 15,
+          "max": 21,
+          "unit": ""
+        },
+        {
+          "key": "poison_skill_dmg",
+          "label": "毒素技能伤害",
+          "min": 25,
+          "max": 50,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "brand",
+      "nameEn": "Brand",
+      "nameZh": "烙印",
+      "patch": "1.10",
+      "runes": [
+        "Jah",
+        "Lo",
+        "Mal",
+        "Gul"
+      ],
+      "runeIds": [
+        31,
+        28,
+        23,
+        25
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 260,
+          "max": 340,
+          "unit": "%"
+        },
+        {
+          "key": "dmg_to_demons",
+          "label": "对恶魔伤害",
+          "min": 280,
+          "max": 330,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "breath_of_the_dying",
+      "nameEn": "Breath of the Dying",
+      "nameZh": "死亡呼吸",
+      "patch": "1.10",
+      "runes": [
+        "Vex",
+        "Hel",
+        "El",
+        "Eld",
+        "Zod",
+        "Eth"
+      ],
+      "runeIds": [
+        26,
+        15,
+        1,
+        2,
+        33,
+        5
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 350,
+          "max": 400,
+          "unit": "%"
+        },
+        {
+          "key": "life_leech",
+          "label": "生命偷取",
+          "min": 12,
+          "max": 15,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "call_to_arms",
+      "nameEn": "Call to Arms",
+      "nameZh": "战争召唤",
+      "patch": "1.10",
+      "runes": [
+        "Amn",
+        "Ral",
+        "Mal",
+        "Ist",
+        "Ohm"
+      ],
+      "runeIds": [
+        11,
+        8,
+        23,
+        24,
+        27
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 250,
+          "max": 290,
+          "unit": "%"
+        },
+        {
+          "key": "battle_command",
+          "label": "战斗指挥 (BC)",
+          "min": 2,
+          "max": 6,
+          "unit": ""
+        },
+        {
+          "key": "battle_orders",
+          "label": "战斗体制 (BO)",
+          "min": 1,
+          "max": 6,
+          "unit": ""
+        },
+        {
+          "key": "battle_cry",
+          "label": "战嚎",
+          "min": 1,
+          "max": 4,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "chains_of_honor",
+      "nameEn": "Chains of Honor",
+      "nameZh": "荣耀之链",
+      "patch": "1.10",
+      "runes": [
+        "Dol",
+        "Um",
+        "Ber",
+        "Ist"
+      ],
+      "runeIds": [
+        14,
+        22,
+        30,
+        24
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "chaos",
+      "nameEn": "Chaos",
+      "nameZh": "混沌",
+      "patch": "1.10",
+      "runes": [
+        "Fal",
+        "Ohm",
+        "Um"
+      ],
+      "runeIds": [
+        19,
+        27,
+        22
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 290,
+          "max": 340,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "crescent_moon",
+      "nameEn": "Crescent Moon",
+      "nameZh": "新月",
+      "patch": "1.10",
+      "runes": [
+        "Shael",
+        "Um",
+        "Tir"
+      ],
+      "runeIds": [
+        13,
+        22,
+        3
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 180,
+          "max": 220,
+          "unit": "%"
+        },
+        {
+          "key": "magic_absorb",
+          "label": "魔法吸收",
+          "min": 9,
+          "max": 11,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "death",
+      "nameEn": "Death",
+      "nameZh": "死神",
+      "patch": "1.10",
+      "runes": [
+        "Hel",
+        "El",
+        "Vex",
+        "Ort",
+        "Gul"
+      ],
+      "runeIds": [
+        15,
+        1,
+        26,
+        9,
+        25
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 300,
+          "max": 385,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "delirium",
+      "nameEn": "Delirium",
+      "nameZh": "迪勒瑞姆",
+      "patch": "1.10",
+      "runes": [
+        "Lem",
+        "Ist",
+        "Io"
+      ],
+      "runeIds": [
+        20,
+        24,
+        16
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "destruction",
+      "nameEn": "Destruction",
+      "nameZh": "毁灭",
+      "patch": "1.10",
+      "runes": [
+        "Vex",
+        "Lo",
+        "Ber",
+        "Jah",
+        "Ko"
+      ],
+      "runeIds": [
+        26,
+        28,
+        30,
+        31,
+        18
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "doom",
+      "nameEn": "Doom",
+      "nameZh": "末日",
+      "patch": "1.10",
+      "runes": [
+        "Hel",
+        "Ohm",
+        "Um",
+        "Lo",
+        "Cham"
+      ],
+      "runeIds": [
+        15,
+        27,
+        22,
+        28,
+        32
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 330,
+          "max": 370,
+          "unit": "%"
+        },
+        {
+          "key": "enemy_cold_res",
+          "label": "降低敌人冰冷抗性",
+          "min": 40,
+          "max": 60,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "dragon",
+      "nameEn": "Dragon",
+      "nameZh": "飞龙",
+      "patch": "1.10",
+      "runes": [
+        "Sur",
+        "Lo",
+        "Sol"
+      ],
+      "runeIds": [
+        29,
+        28,
+        12
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "all_attr",
+          "label": "所有属性",
+          "min": 3,
+          "max": 5,
+          "unit": ""
+        }
+      ],
+      "variants": [
+        {
+          "key": "armor",
+          "label": "护甲版",
+          "variables": [
+            {
+              "key": "all_attr",
+              "label": "所有属性",
+              "min": 3,
+              "max": 5,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_armor.png"
+        },
+        {
+          "key": "shield",
+          "label": "盾牌版",
+          "variables": [
+            {
+              "key": "all_attr",
+              "label": "所有属性",
+              "min": 3,
+              "max": 5,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_shield.png"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "dream",
+      "nameEn": "Dream",
+      "nameZh": "梦境",
+      "patch": "1.10",
+      "runes": [
+        "Io",
+        "Jah",
+        "Pul"
+      ],
+      "runeIds": [
+        16,
+        31,
+        21
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "fhr",
+          "label": "快速打击恢复 (FHR)",
+          "min": 20,
+          "max": 30,
+          "unit": "%"
+        },
+        {
+          "key": "def",
+          "label": "防御",
+          "min": 150,
+          "max": 220,
+          "unit": ""
+        },
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 5,
+          "max": 20,
+          "unit": ""
+        },
+        {
+          "key": "mf",
+          "label": "魔法装备掉率 (MF)",
+          "min": 12,
+          "max": 25,
+          "unit": "%"
+        }
+      ],
+      "variants": [
+        {
+          "key": "helm",
+          "label": "头盔版",
+          "variables": [
+            {
+              "key": "fhr",
+              "label": "快速打击恢复 (FHR)",
+              "min": 20,
+              "max": 30,
+              "unit": "%"
+            },
+            {
+              "key": "def",
+              "label": "防御",
+              "min": 150,
+              "max": 220,
+              "unit": ""
+            },
+            {
+              "key": "all_res",
+              "label": "所有抗性",
+              "min": 5,
+              "max": 20,
+              "unit": ""
+            },
+            {
+              "key": "mf",
+              "label": "魔法装备掉率 (MF)",
+              "min": 12,
+              "max": 25,
+              "unit": "%"
+            }
+          ],
+          "icon": "assets/icons/slots/slot_helm.png"
+        },
+        {
+          "key": "shield",
+          "label": "盾牌版",
+          "variables": [
+            {
+              "key": "fhr",
+              "label": "快速打击恢复 (FHR)",
+              "min": 20,
+              "max": 30,
+              "unit": "%"
+            },
+            {
+              "key": "def",
+              "label": "防御",
+              "min": 150,
+              "max": 220,
+              "unit": ""
+            },
+            {
+              "key": "all_res",
+              "label": "所有抗性",
+              "min": 5,
+              "max": 20,
+              "unit": ""
+            },
+            {
+              "key": "mf",
+              "label": "魔法装备掉率 (MF)",
+              "min": 12,
+              "max": 25,
+              "unit": "%"
+            }
+          ],
+          "icon": "assets/icons/slots/slot_shield.png"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "duress",
+      "nameEn": "Duress",
+      "nameZh": "强制",
+      "patch": "1.10",
+      "runes": [
+        "Shael",
+        "Um",
+        "Thul"
+      ],
+      "runeIds": [
+        13,
+        22,
+        10
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 10,
+          "max": 20,
+          "unit": "%"
+        },
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 150,
+          "max": 200,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "edge",
+      "nameEn": "Edge",
+      "nameZh": "边缘",
+      "patch": "1.10",
+      "runes": [
+        "Tir",
+        "Tal",
+        "Amn"
+      ],
+      "runeIds": [
+        3,
+        7,
+        11
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "dmg_to_demons",
+          "label": "对恶魔伤害",
+          "min": 320,
+          "max": 380,
+          "unit": "%"
+        },
+        {
+          "key": "all_attr",
+          "label": "所有属性",
+          "min": 5,
+          "max": 10,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "enigma",
+      "nameEn": "Enigma",
+      "nameZh": "谜团",
+      "patch": "1.10",
+      "runes": [
+        "Jah",
+        "Ith",
+        "Ber"
+      ],
+      "runeIds": [
+        31,
+        6,
+        30
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "def",
+          "label": "防御",
+          "min": 750,
+          "max": 775,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "eternity",
+      "nameEn": "Eternity",
+      "nameZh": "永恒",
+      "patch": "1.10",
+      "runes": [
+        "Amn",
+        "Ber",
+        "Ist",
+        "Sol",
+        "Sur"
+      ],
+      "runeIds": [
+        11,
+        30,
+        24,
+        12,
+        29
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 260,
+          "max": 310,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "exile",
+      "nameEn": "Exile",
+      "nameZh": "流亡",
+      "patch": "1.10",
+      "runes": [
+        "Vex",
+        "Ohm",
+        "Ist",
+        "Dol"
+      ],
+      "runeIds": [
+        26,
+        27,
+        24,
+        14
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "defiance_aura",
+          "label": "反抗光环等级",
+          "min": 13,
+          "max": 16,
+          "unit": ""
+        },
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 220,
+          "max": 260,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_shield.png"
+    },
+    {
+      "id": "faith",
+      "nameEn": "Faith",
+      "nameZh": "信心",
+      "patch": "1.10",
+      "runes": [
+        "Ohm",
+        "Jah",
+        "Lem",
+        "Eld"
+      ],
+      "runeIds": [
+        27,
+        31,
+        20,
+        2
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "fanaticism_aura",
+          "label": "狂热光环等级",
+          "min": 12,
+          "max": 15,
+          "unit": ""
+        },
+        {
+          "key": "all_skills",
+          "label": "所有技能",
+          "min": 1,
+          "max": 2,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "famine",
+      "nameEn": "Famine",
+      "nameZh": "饥荒",
+      "patch": "1.10",
+      "runes": [
+        "Fal",
+        "Ohm",
+        "Ort",
+        "Jah"
+      ],
+      "runeIds": [
+        19,
+        27,
+        9,
+        31
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 320,
+          "max": 370,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "fortitude",
+      "nameEn": "Fortitude",
+      "nameZh": "刚毅",
+      "patch": "1.10",
+      "runes": [
+        "El",
+        "Sol",
+        "Dol",
+        "Lo"
+      ],
+      "runeIds": [
+        1,
+        12,
+        14,
+        28
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 25,
+          "max": 30,
+          "unit": ""
+        },
+        {
+          "key": "life_per_lvl",
+          "label": "每级生命系数(×0.125，8~12对应1.0~1.5)",
+          "min": 8,
+          "max": 12,
+          "unit": ""
+        }
+      ],
+      "variants": [
+        {
+          "key": "weapon",
+          "label": "武器版",
+          "variables": [
+            {
+              "key": "all_res",
+              "label": "所有抗性",
+              "min": 25,
+              "max": 30,
+              "unit": ""
+            },
+            {
+              "key": "life_per_lvl",
+              "label": "每级生命系数(×0.125，8~12对应1.0~1.5)",
+              "min": 8,
+              "max": 12,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_weapon.png"
+        },
+        {
+          "key": "armor",
+          "label": "护甲版",
+          "variables": [
+            {
+              "key": "all_res",
+              "label": "所有抗性",
+              "min": 25,
+              "max": 30,
+              "unit": ""
+            },
+            {
+              "key": "life_per_lvl",
+              "label": "每级生命系数(×0.125，8~12对应1.0~1.5)",
+              "min": 8,
+              "max": 12,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_armor.png"
+        }
+      ],
+      "note": "原版每级生命为 1 / 1.125 / 1.25 / 1.375 / 1.5（5档整数8~12便于表示）",
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "gloom",
+      "nameEn": "Gloom",
+      "nameZh": "幽暗",
+      "patch": "1.10",
+      "runes": [
+        "Fal",
+        "Um",
+        "Pul"
+      ],
+      "runeIds": [
+        19,
+        22,
+        21
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 200,
+          "max": 260,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "grief",
+      "nameEn": "Grief",
+      "nameZh": "悔恨",
+      "patch": "1.10",
+      "runes": [
+        "Eth",
+        "Tir",
+        "Lo",
+        "Mal",
+        "Ral"
+      ],
+      "runeIds": [
+        5,
+        3,
+        28,
+        23,
+        8
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ias",
+          "label": "攻击速度 (IAS)",
+          "min": 30,
+          "max": 40,
+          "unit": "%"
+        },
+        {
+          "key": "flat_dmg",
+          "label": "额外伤害 (+Damage)",
+          "min": 340,
+          "max": 400,
+          "unit": ""
+        },
+        {
+          "key": "enemy_poison_res",
+          "label": "降低敌人毒素抗性",
+          "min": 20,
+          "max": 25,
+          "unit": "%"
+        },
+        {
+          "key": "laek",
+          "label": "击杀回复生命",
+          "min": 10,
+          "max": 15,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "hand_of_justice",
+      "nameEn": "Hand of Justice",
+      "nameZh": "正义之手",
+      "patch": "1.10",
+      "runes": [
+        "Sur",
+        "Cham",
+        "Amn",
+        "Lo"
+      ],
+      "runeIds": [
+        29,
+        32,
+        11,
+        28
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 280,
+          "max": 330,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "harmony",
+      "nameEn": "Harmony",
+      "nameZh": "和谐",
+      "patch": "1.10",
+      "runes": [
+        "Tir",
+        "Ith",
+        "Sol",
+        "Ko"
+      ],
+      "runeIds": [
+        3,
+        6,
+        12,
+        18
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 200,
+          "max": 275,
+          "unit": "%"
+        },
+        {
+          "key": "valkyrie",
+          "label": "女武神技能",
+          "min": 2,
+          "max": 6,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "heart_of_the_oak",
+      "nameEn": "Heart of the Oak",
+      "nameZh": "橡树之心",
+      "patch": "1.10",
+      "runes": [
+        "Ko",
+        "Vex",
+        "Pul",
+        "Thul"
+      ],
+      "runeIds": [
+        18,
+        26,
+        21,
+        10
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 30,
+          "max": 40,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "ice",
+      "nameEn": "Ice",
+      "nameZh": "冰冻",
+      "patch": "1.10",
+      "runes": [
+        "Amn",
+        "Shael",
+        "Jah",
+        "Lo"
+      ],
+      "runeIds": [
+        11,
+        13,
+        31,
+        28
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 140,
+          "max": 210,
+          "unit": "%"
+        },
+        {
+          "key": "cold_skill_dmg",
+          "label": "冰冷技能伤害",
+          "min": 25,
+          "max": 30,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "infinity",
+      "nameEn": "Infinity",
+      "nameZh": "无限",
+      "patch": "1.10",
+      "runes": [
+        "Ber",
+        "Mal",
+        "Ber",
+        "Ist"
+      ],
+      "runeIds": [
+        30,
+        23,
+        30,
+        24
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 255,
+          "max": 325,
+          "unit": "%"
+        },
+        {
+          "key": "enemy_light_res",
+          "label": "降低敌人闪电抗性",
+          "min": 45,
+          "max": 55,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "insight",
+      "nameEn": "Insight",
+      "nameZh": "眼光",
+      "patch": "1.10",
+      "runes": [
+        "Ral",
+        "Tir",
+        "Tal",
+        "Sol"
+      ],
+      "runeIds": [
+        8,
+        3,
+        7,
+        12
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "meditation_aura",
+          "label": "冥思光环等级",
+          "min": 12,
+          "max": 17,
+          "unit": ""
+        },
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 200,
+          "max": 260,
+          "unit": "%"
+        },
+        {
+          "key": "ar_bonus",
+          "label": "攻击准确率加成",
+          "min": 180,
+          "max": 250,
+          "unit": "%"
+        },
+        {
+          "key": "critical_strike",
+          "label": "致命攻击",
+          "min": 1,
+          "max": 6,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "kingslayer",
+      "nameEn": "Kingslayer",
+      "nameZh": "弑君者",
+      "patch": "1.10",
+      "runes": [
+        "Mal",
+        "Um",
+        "Gul",
+        "Fal"
+      ],
+      "runeIds": [
+        23,
+        22,
+        25,
+        19
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 230,
+          "max": 270,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "last_wish",
+      "nameEn": "Last Wish",
+      "nameZh": "最后希望",
+      "patch": "1.10",
+      "runes": [
+        "Jah",
+        "Mal",
+        "Jah",
+        "Sur",
+        "Jah",
+        "Ber"
+      ],
+      "runeIds": [
+        31,
+        23,
+        31,
+        29,
+        31,
+        30
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 330,
+          "max": 375,
+          "unit": "%"
+        },
+        {
+          "key": "crushing_blow",
+          "label": "压碎性打击 (CB)",
+          "min": 60,
+          "max": 70,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "lawbringer",
+      "nameEn": "Lawbringer",
+      "nameZh": "执法者",
+      "patch": "1.10",
+      "runes": [
+        "Amn",
+        "Lem",
+        "Ko"
+      ],
+      "runeIds": [
+        11,
+        20,
+        18
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "sanctuary_aura",
+          "label": "庇护所光环等级",
+          "min": 16,
+          "max": 18,
+          "unit": ""
+        },
+        {
+          "key": "def_vs_missile",
+          "label": "对远程防御",
+          "min": 200,
+          "max": 250,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "oath",
+      "nameEn": "Oath",
+      "nameZh": "誓约",
+      "patch": "1.10",
+      "runes": [
+        "Shael",
+        "Pul",
+        "Mal",
+        "Lum"
+      ],
+      "runeIds": [
+        13,
+        21,
+        23,
+        17
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 210,
+          "max": 340,
+          "unit": "%"
+        },
+        {
+          "key": "magic_absorb",
+          "label": "魔法吸收",
+          "min": 10,
+          "max": 15,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "obedience",
+      "nameEn": "Obedience",
+      "nameZh": "遵从",
+      "patch": "1.10",
+      "runes": [
+        "Hel",
+        "Ko",
+        "Thul",
+        "Eth",
+        "Fal"
+      ],
+      "runeIds": [
+        15,
+        18,
+        10,
+        5,
+        19
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "def",
+          "label": "防御",
+          "min": 200,
+          "max": 300,
+          "unit": ""
+        },
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 20,
+          "max": 30,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "passion",
+      "nameEn": "Passion",
+      "nameZh": "热情",
+      "patch": "1.10",
+      "runes": [
+        "Dol",
+        "Ort",
+        "Eld",
+        "Lem"
+      ],
+      "runeIds": [
+        14,
+        9,
+        2,
+        20
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 160,
+          "max": 210,
+          "unit": "%"
+        },
+        {
+          "key": "ar_bonus",
+          "label": "攻击准确率加成",
+          "min": 50,
+          "max": 80,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "phoenix",
+      "nameEn": "Phoenix",
+      "nameZh": "凤凰",
+      "patch": "1.10",
+      "runes": [
+        "Vex",
+        "Vex",
+        "Lo",
+        "Jah"
+      ],
+      "runeIds": [
+        26,
+        26,
+        28,
+        31
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "redemption_aura",
+          "label": "救赎光环等级",
+          "min": 10,
+          "max": 15,
+          "unit": ""
+        },
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 350,
+          "max": 400,
+          "unit": "%"
+        },
+        {
+          "key": "def_vs_missile",
+          "label": "对远程防御",
+          "min": 350,
+          "max": 400,
+          "unit": ""
+        },
+        {
+          "key": "fire_absorb",
+          "label": "火焰吸收",
+          "min": 15,
+          "max": 21,
+          "unit": ""
+        }
+      ],
+      "variants": [
+        {
+          "key": "weapon",
+          "label": "武器版",
+          "variables": [
+            {
+              "key": "redemption_aura",
+              "label": "救赎光环等级",
+              "min": 10,
+              "max": 15,
+              "unit": ""
+            },
+            {
+              "key": "ed",
+              "label": "增强伤害 (ED)",
+              "min": 350,
+              "max": 400,
+              "unit": "%"
+            },
+            {
+              "key": "def_vs_missile",
+              "label": "对远程防御",
+              "min": 350,
+              "max": 400,
+              "unit": ""
+            },
+            {
+              "key": "fire_absorb",
+              "label": "火焰吸收",
+              "min": 15,
+              "max": 21,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_weapon.png"
+        },
+        {
+          "key": "shield",
+          "label": "盾牌版",
+          "variables": [
+            {
+              "key": "redemption_aura",
+              "label": "救赎光环等级",
+              "min": 10,
+              "max": 15,
+              "unit": ""
+            },
+            {
+              "key": "ed",
+              "label": "增强伤害 (ED)",
+              "min": 350,
+              "max": 400,
+              "unit": "%"
+            },
+            {
+              "key": "def_vs_missile",
+              "label": "对远程防御",
+              "min": 350,
+              "max": 400,
+              "unit": ""
+            },
+            {
+              "key": "fire_absorb",
+              "label": "火焰吸收",
+              "min": 15,
+              "max": 21,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_shield.png"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "pride",
+      "nameEn": "Pride",
+      "nameZh": "骄傲",
+      "patch": "1.10",
+      "runes": [
+        "Cham",
+        "Sur",
+        "Io",
+        "Lo"
+      ],
+      "runeIds": [
+        32,
+        29,
+        16,
+        28
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "concentration_aura",
+          "label": "专注光环等级",
+          "min": 16,
+          "max": 20,
+          "unit": ""
+        },
+        {
+          "key": "ar_bonus",
+          "label": "攻击准确率加成",
+          "min": 260,
+          "max": 300,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "prudence",
+      "nameEn": "Prudence",
+      "nameZh": "审慎",
+      "patch": "1.10",
+      "runes": [
+        "Mal",
+        "Tir"
+      ],
+      "runeIds": [
+        23,
+        3
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 140,
+          "max": 170,
+          "unit": "%"
+        },
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 25,
+          "max": 35,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "rift",
+      "nameEn": "Rift",
+      "nameZh": "裂隙",
+      "patch": "1.10",
+      "runes": [
+        "Hel",
+        "Ko",
+        "Lem",
+        "Gul"
+      ],
+      "runeIds": [
+        15,
+        18,
+        20,
+        25
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "all_attr",
+          "label": "所有属性",
+          "min": 5,
+          "max": 10,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "sanctuary",
+      "nameEn": "Sanctuary",
+      "nameZh": "圣堂",
+      "patch": "1.10",
+      "runes": [
+        "Ko",
+        "Ko",
+        "Mal"
+      ],
+      "runeIds": [
+        18,
+        18,
+        23
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 130,
+          "max": 160,
+          "unit": "%"
+        },
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 50,
+          "max": 70,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_shield.png"
+    },
+    {
+      "id": "spirit",
+      "nameEn": "Spirit",
+      "nameZh": "精神",
+      "patch": "1.10",
+      "runes": [
+        "Tal",
+        "Thul",
+        "Ort",
+        "Amn"
+      ],
+      "runeIds": [
+        7,
+        10,
+        9,
+        11
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "fcr",
+          "label": "施法速度 (FCR)",
+          "min": 25,
+          "max": 35,
+          "unit": "%"
+        },
+        {
+          "key": "mana",
+          "label": "法力",
+          "min": 89,
+          "max": 112,
+          "unit": ""
+        },
+        {
+          "key": "magic_absorb",
+          "label": "魔法吸收",
+          "min": 3,
+          "max": 8,
+          "unit": ""
+        }
+      ],
+      "variants": [
+        {
+          "key": "weapon",
+          "label": "武器版",
+          "variables": [
+            {
+              "key": "fcr",
+              "label": "施法速度 (FCR)",
+              "min": 25,
+              "max": 35,
+              "unit": "%"
+            },
+            {
+              "key": "mana",
+              "label": "法力",
+              "min": 89,
+              "max": 112,
+              "unit": ""
+            },
+            {
+              "key": "magic_absorb",
+              "label": "魔法吸收",
+              "min": 3,
+              "max": 8,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_weapon.png"
+        },
+        {
+          "key": "shield",
+          "label": "盾牌版",
+          "variables": [
+            {
+              "key": "fcr",
+              "label": "施法速度 (FCR)",
+              "min": 25,
+              "max": 35,
+              "unit": "%"
+            },
+            {
+              "key": "mana",
+              "label": "法力",
+              "min": 89,
+              "max": 112,
+              "unit": ""
+            },
+            {
+              "key": "magic_absorb",
+              "label": "魔法吸收",
+              "min": 3,
+              "max": 8,
+              "unit": ""
+            }
+          ],
+          "icon": "assets/icons/slots/slot_shield.png"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "splendor",
+      "nameEn": "Splendor",
+      "nameZh": "光彩",
+      "patch": "1.10",
+      "runes": [
+        "Eth",
+        "Lum"
+      ],
+      "runeIds": [
+        5,
+        17
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 60,
+          "max": 100,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_shield.png"
+    },
+    {
+      "id": "stone",
+      "nameEn": "Stone",
+      "nameZh": "石块",
+      "patch": "1.10",
+      "runes": [
+        "Shael",
+        "Um",
+        "Pul",
+        "Lum"
+      ],
+      "runeIds": [
+        13,
+        22,
+        21,
+        17
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 250,
+          "max": 290,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "voice_of_reason",
+      "nameEn": "Voice of Reason",
+      "nameZh": "理性之声",
+      "patch": "1.10",
+      "runes": [
+        "Lem",
+        "Ko",
+        "El",
+        "Eld"
+      ],
+      "runeIds": [
+        20,
+        18,
+        1,
+        2
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "dmg_to_demons",
+          "label": "对恶魔伤害",
+          "min": 220,
+          "max": 350,
+          "unit": "%"
+        },
+        {
+          "key": "dmg_to_undead",
+          "label": "对不死伤害",
+          "min": 355,
+          "max": 375,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "wind",
+      "nameEn": "Wind",
+      "nameZh": "轻风",
+      "patch": "1.10",
+      "runes": [
+        "Sur",
+        "El"
+      ],
+      "runeIds": [
+        29,
+        1
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 120,
+          "max": 160,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "wrath",
+      "nameEn": "Wrath",
+      "nameZh": "愤怒",
+      "patch": "1.10",
+      "runes": [
+        "Pul",
+        "Lum",
+        "Ber",
+        "Mal"
+      ],
+      "runeIds": [
+        21,
+        17,
+        30,
+        23
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "dmg_to_undead",
+          "label": "对不死伤害",
+          "min": 250,
+          "max": 300,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "bone",
+      "nameEn": "Bone",
+      "nameZh": "白骨",
+      "patch": "1.11",
+      "runes": [
+        "Sol",
+        "Um",
+        "Um"
+      ],
+      "runeIds": [
+        12,
+        22,
+        22
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "mana",
+          "label": "法力",
+          "min": 100,
+          "max": 150,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "enlightenment",
+      "nameEn": "Enlightenment",
+      "nameZh": "启迪",
+      "patch": "1.11",
+      "runes": [
+        "Pul",
+        "Ral",
+        "Sol"
+      ],
+      "runeIds": [
+        21,
+        8,
+        12
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "myth",
+      "nameEn": "Myth",
+      "nameZh": "神话",
+      "patch": "1.11",
+      "runes": [
+        "Hel",
+        "Amn",
+        "Nef"
+      ],
+      "runeIds": [
+        15,
+        11,
+        4
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "peace",
+      "nameEn": "Peace",
+      "nameZh": "和平",
+      "patch": "1.11",
+      "runes": [
+        "Shael",
+        "Thul",
+        "Amn"
+      ],
+      "runeIds": [
+        13,
+        10,
+        11
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "principle",
+      "nameEn": "Principle",
+      "nameZh": "原则",
+      "patch": "1.11",
+      "runes": [
+        "Ral",
+        "Gul",
+        "Eld"
+      ],
+      "runeIds": [
+        8,
+        25,
+        2
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "life",
+          "label": "生命",
+          "min": 100,
+          "max": 150,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "rain",
+      "nameEn": "Rain",
+      "nameZh": "暴雨",
+      "patch": "1.11",
+      "runes": [
+        "Ort",
+        "Mal",
+        "Ith"
+      ],
+      "runeIds": [
+        9,
+        23,
+        6
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "mana",
+          "label": "法力",
+          "min": 100,
+          "max": 150,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "treachery",
+      "nameEn": "Treachery",
+      "nameZh": "背信",
+      "patch": "1.11",
+      "runes": [
+        "Shael",
+        "Thul",
+        "Lem"
+      ],
+      "runeIds": [
+        13,
+        10,
+        20
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "flickering_flame",
+      "nameEn": "Flickering Flame",
+      "nameZh": "摇曳焰火",
+      "patch": "2.4",
+      "runes": [
+        "Nef",
+        "Pul",
+        "Vex"
+      ],
+      "runeIds": [
+        4,
+        21,
+        26
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "resist_fire_aura",
+          "label": "抗火光环等级",
+          "min": 4,
+          "max": 8,
+          "unit": ""
+        },
+        {
+          "key": "enemy_fire_res",
+          "label": "降低敌人火焰抗性",
+          "min": 10,
+          "max": 15,
+          "unit": "%"
+        },
+        {
+          "key": "mana",
+          "label": "法力",
+          "min": 50,
+          "max": 75,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "mist",
+      "nameEn": "Mist",
+      "nameZh": "迷雾",
+      "patch": "2.4",
+      "runes": [
+        "Cham",
+        "Shael",
+        "Gul",
+        "Thul",
+        "Ith"
+      ],
+      "runeIds": [
+        32,
+        13,
+        25,
+        10,
+        6
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "concentration_aura",
+          "label": "专注光环等级",
+          "min": 8,
+          "max": 12,
+          "unit": ""
+        },
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 325,
+          "max": 375,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "obsession",
+      "nameEn": "Obsession",
+      "nameZh": "执念",
+      "patch": "2.4",
+      "runes": [
+        "Zod",
+        "Ist",
+        "Lem",
+        "Lum",
+        "Io",
+        "Nef"
+      ],
+      "runeIds": [
+        33,
+        24,
+        20,
+        17,
+        16,
+        4
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "max_life_pct",
+          "label": "提升生命上限",
+          "min": 15,
+          "max": 25,
+          "unit": "%"
+        },
+        {
+          "key": "regen_mana",
+          "label": "法力恢复",
+          "min": 15,
+          "max": 30,
+          "unit": "%"
+        },
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 60,
+          "max": 70,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "pattern",
+      "nameEn": "Pattern",
+      "nameZh": "典范",
+      "patch": "2.4",
+      "runes": [
+        "Tal",
+        "Ort",
+        "Thul"
+      ],
+      "runeIds": [
+        7,
+        9,
+        10
+      ],
+      "craftTimeSeconds": 3600,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 40,
+          "max": 80,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "plague",
+      "nameEn": "Plague",
+      "nameZh": "瘟疫",
+      "patch": "2.4",
+      "runes": [
+        "Cham",
+        "Shael",
+        "Um"
+      ],
+      "runeIds": [
+        32,
+        13,
+        22
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "cleansing_aura",
+          "label": "净化光环等级",
+          "min": 13,
+          "max": 17,
+          "unit": ""
+        },
+        {
+          "key": "all_skills",
+          "label": "所有技能",
+          "min": 1,
+          "max": 2,
+          "unit": ""
+        },
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 220,
+          "max": 320,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "unbending_will",
+      "nameEn": "Unbending Will",
+      "nameZh": "不屈意志",
+      "patch": "2.4",
+      "runes": [
+        "Fal",
+        "Io",
+        "Ith",
+        "Eld",
+        "El",
+        "Hel"
+      ],
+      "runeIds": [
+        19,
+        16,
+        6,
+        2,
+        1,
+        15
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "ias",
+          "label": "攻击速度 (IAS)",
+          "min": 20,
+          "max": 30,
+          "unit": "%"
+        },
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 300,
+          "max": 350,
+          "unit": "%"
+        },
+        {
+          "key": "life_leech",
+          "label": "生命偷取",
+          "min": 8,
+          "max": 10,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "wisdom",
+      "nameEn": "Wisdom",
+      "nameZh": "智慧",
+      "patch": "2.4",
+      "runes": [
+        "Pul",
+        "Ith",
+        "Eld"
+      ],
+      "runeIds": [
+        21,
+        6,
+        2
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "ar_bonus",
+          "label": "攻击准确率加成",
+          "min": 15,
+          "max": 25,
+          "unit": "%"
+        },
+        {
+          "key": "mana_leech",
+          "label": "法力偷取",
+          "min": 4,
+          "max": 8,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "bulwark",
+      "nameEn": "Bulwark",
+      "nameZh": "壁垒",
+      "patch": "2.6",
+      "runes": [
+        "Shael",
+        "Io",
+        "Sol"
+      ],
+      "runeIds": [
+        13,
+        16,
+        12
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "life_leech",
+          "label": "生命偷取",
+          "min": 4,
+          "max": 6,
+          "unit": "%"
+        },
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 75,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "dr_pct",
+          "label": "物理伤害减免",
+          "min": 10,
+          "max": 15,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "cure",
+      "nameEn": "Cure",
+      "nameZh": "治愈",
+      "patch": "2.6",
+      "runes": [
+        "Shael",
+        "Io",
+        "Tal"
+      ],
+      "runeIds": [
+        13,
+        16,
+        7
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 75,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "poison_res",
+          "label": "毒素抗性",
+          "min": 40,
+          "max": 60,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "ground",
+      "nameEn": "Ground",
+      "nameZh": "接地",
+      "patch": "2.6",
+      "runes": [
+        "Shael",
+        "Io",
+        "Ort"
+      ],
+      "runeIds": [
+        13,
+        16,
+        9
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 75,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "light_res",
+          "label": "闪电抗性",
+          "min": 40,
+          "max": 60,
+          "unit": "%"
+        },
+        {
+          "key": "light_absorb",
+          "label": "闪电吸收",
+          "min": 10,
+          "max": 15,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "hearth",
+      "nameEn": "Hearth",
+      "nameZh": "炉火",
+      "patch": "2.6",
+      "runes": [
+        "Shael",
+        "Io",
+        "Thul"
+      ],
+      "runeIds": [
+        13,
+        16,
+        10
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 75,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "cold_res",
+          "label": "冰冷抗性",
+          "min": 40,
+          "max": 60,
+          "unit": "%"
+        },
+        {
+          "key": "cold_absorb",
+          "label": "冰冷吸收",
+          "min": 10,
+          "max": 15,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "hustle",
+      "nameEn": "Hustle",
+      "nameZh": "喧嚣",
+      "patch": "2.6",
+      "runes": [
+        "Shael",
+        "Ko",
+        "Eld"
+      ],
+      "runeIds": [
+        13,
+        18,
+        2
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [],
+      "variants": [
+        {
+          "key": "weapon",
+          "label": "武器版",
+          "variables": [
+            {
+              "key": "ed",
+              "label": "增强伤害 (ED)",
+              "min": 180,
+              "max": 200,
+              "unit": "%"
+            }
+          ],
+          "icon": "assets/icons/slots/slot_weapon.png"
+        },
+        {
+          "key": "armor",
+          "label": "护甲版",
+          "variables": [],
+          "icon": "assets/icons/slots/slot_armor.png"
+        }
+      ],
+      "note": "第一步随机决定武器版或护甲版，第二步按对应形态掷变量（武器版含ED 180~200%，护甲版无随机变量）",
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "metamorphosis",
+      "nameEn": "Metamorphosis",
+      "nameZh": "变形",
+      "patch": "2.6",
+      "runes": [
+        "Io",
+        "Cham",
+        "Fal"
+      ],
+      "runeIds": [
+        16,
+        32,
+        19
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 50,
+          "max": 80,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "mosaic",
+      "nameEn": "Mosaic",
+      "nameZh": "马赛克",
+      "patch": "2.6",
+      "runes": [
+        "Mal",
+        "Gul",
+        "Amn"
+      ],
+      "runeIds": [
+        23,
+        25,
+        11
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 200,
+          "max": 250,
+          "unit": "%"
+        },
+        {
+          "key": "cold_skill_dmg",
+          "label": "冰冷技能伤害",
+          "min": 8,
+          "max": 15,
+          "unit": "%"
+        },
+        {
+          "key": "light_skill_dmg",
+          "label": "闪电技能伤害",
+          "min": 8,
+          "max": 15,
+          "unit": "%"
+        },
+        {
+          "key": "fire_skill_dmg",
+          "label": "火焰技能伤害",
+          "min": 8,
+          "max": 15,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "temper",
+      "nameEn": "Temper",
+      "nameZh": "回火",
+      "patch": "2.6",
+      "runes": [
+        "Shael",
+        "Io",
+        "Ral"
+      ],
+      "runeIds": [
+        13,
+        16,
+        8
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 75,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "fire_res",
+          "label": "火焰抗性",
+          "min": 40,
+          "max": 60,
+          "unit": "%"
+        },
+        {
+          "key": "fire_absorb",
+          "label": "火焰吸收",
+          "min": 10,
+          "max": 15,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "authority",
+      "nameEn": "Authority",
+      "nameZh": "权威",
+      "patch": "RotW",
+      "runes": [
+        "Hel",
+        "Shael",
+        "Ral"
+      ],
+      "runeIds": [
+        15,
+        13,
+        8
+      ],
+      "craftTimeSeconds": 10800,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 40,
+          "max": 60,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_armor.png"
+    },
+    {
+      "id": "coven",
+      "nameEn": "Coven",
+      "nameZh": "女巫团",
+      "patch": "RotW",
+      "runes": [
+        "Ist",
+        "Ral",
+        "Io"
+      ],
+      "runeIds": [
+        24,
+        8,
+        16
+      ],
+      "craftTimeSeconds": 21600,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 30,
+          "max": 50,
+          "unit": "%"
+        },
+        {
+          "key": "laek",
+          "label": "击杀回复生命",
+          "min": 1,
+          "max": 5,
+          "unit": ""
+        },
+        {
+          "key": "mf",
+          "label": "魔法装备掉率 (MF)",
+          "min": 26,
+          "max": 40,
+          "unit": "%"
+        }
+      ],
+      "icon": "assets/icons/slots/slot_helm.png"
+    },
+    {
+      "id": "ritual",
+      "nameEn": "Ritual",
+      "nameZh": "仪式",
+      "patch": "RotW",
+      "runes": [
+        "Amn",
+        "Shael",
+        "Ohm"
+      ],
+      "runeIds": [
+        11,
+        13,
+        27
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "ed",
+          "label": "增强伤害 (ED)",
+          "min": 250,
+          "max": 320,
+          "unit": "%"
+        },
+        {
+          "key": "ar_bonus",
+          "label": "攻击准确率加成",
+          "min": 200,
+          "max": 260,
+          "unit": "%"
+        },
+        {
+          "key": "dmg_to_demons",
+          "label": "对恶魔伤害",
+          "min": 150,
+          "max": 250,
+          "unit": "%"
+        },
+        {
+          "key": "laek",
+          "label": "击杀回复生命",
+          "min": 3,
+          "max": 5,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    },
+    {
+      "id": "vigilance",
+      "nameEn": "Vigilance",
+      "nameZh": "警戒",
+      "patch": "RotW",
+      "runes": [
+        "Dol",
+        "Gul"
+      ],
+      "runeIds": [
+        14,
+        25
+      ],
+      "craftTimeSeconds": 43200,
+      "variables": [
+        {
+          "key": "edef",
+          "label": "增强防御 (EDef)",
+          "min": 75,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "key": "life",
+          "label": "生命",
+          "min": 20,
+          "max": 40,
+          "unit": ""
+        },
+        {
+          "key": "mana",
+          "label": "法力",
+          "min": 20,
+          "max": 40,
+          "unit": ""
+        },
+        {
+          "key": "all_res",
+          "label": "所有抗性",
+          "min": 25,
+          "max": 35,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_shield.png"
+    },
+    {
+      "id": "void",
+      "nameEn": "Void",
+      "nameZh": "虚空",
+      "patch": "RotW",
+      "runes": [
+        "Thul",
+        "Zod",
+        "Ist"
+      ],
+      "runeIds": [
+        10,
+        33,
+        24
+      ],
+      "craftTimeSeconds": 86400,
+      "variables": [
+        {
+          "key": "magic_skill_dmg",
+          "label": "魔法技能伤害",
+          "min": 10,
+          "max": 15,
+          "unit": "%"
+        },
+        {
+          "key": "abyss",
+          "label": "深渊技能 (Abyss)",
+          "min": 1,
+          "max": 3,
+          "unit": ""
+        },
+        {
+          "key": "all_attr",
+          "label": "所有属性",
+          "min": 8,
+          "max": 12,
+          "unit": ""
+        }
+      ],
+      "icon": "assets/icons/slots/slot_weapon.png"
+    }
+  ]
+}

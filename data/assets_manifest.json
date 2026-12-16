@@ -1,0 +1,33 @@
+{
+  "version": "D2R-RotW",
+  "entries": {
+    "cow_level": "assets/icons/entries/cow_level_portal.png",
+    "countess": "assets/icons/entries/forgotten_tower.png",
+    "hellforge": "assets/icons/entries/hellforge.png",
+    "furnace": "assets/icons/entries/horadric_furnace.png"
+  },
+  "resources": {
+    "wirts_leg": "assets/icons/resources/wirts_leg.png",
+    "tower_stamina": "assets/icons/resources/tower_stamina.png",
+    "hellforge_hammer": "assets/icons/resources/hellforge_hammer.png",
+    "honor_badge": "assets/icons/resources/honor_badge.png"
+  },
+  "ui": {
+    "app_icon": "assets/ui/app_icon.png",
+    "bg_texture": "assets/ui/bg_texture.svg",
+    "frames": {
+      "normal": "assets/ui/frame_normal.svg",
+      "nightmare": "assets/ui/frame_nightmare.svg",
+      "hell": "assets/ui/frame_hell.svg",
+      "legend": "assets/ui/frame_legend.svg"
+    }
+  },
+  "audio": {
+    "drop_set": "assets/audio/drop_set.wav",
+    "drop_rune": "assets/audio/drop_rune.wav",
+    "drop_high_rune": "assets/audio/drop_high_rune.wav",
+    "bonus_trigger": "assets/audio/bonus_trigger.wav",
+    "cube_craft": "assets/audio/cube_craft.wav",
+    "level_up": "assets/audio/level_up.wav"
+  }
+}

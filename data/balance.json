@@ -1,0 +1,342 @@
+{
+  "version": "D2R-RotW",
+  "maxLevel": 99,
+  "stamina": {
+    "cowLegMax": 40,
+    "cowLegRegenSeconds": 1800,
+    "towerMax": 40,
+    "towerRegenSeconds": 1800,
+    "hellforgeCooldownSeconds": 28800
+  },
+  "difficultyUnlocks": {
+    "normal": 1,
+    "nightmare": 26,
+    "hell": 51
+  },
+  "furnaceUnlocks": [
+    {
+      "minLevel": 1,
+      "furnaces": 1,
+      "queueSlots": 2
+    },
+    {
+      "minLevel": 26,
+      "furnaces": 2,
+      "queueSlots": 2
+    },
+    {
+      "minLevel": 51,
+      "furnaces": 3,
+      "queueSlots": 2
+    },
+    {
+      "minLevel": 75,
+      "furnaces": 3,
+      "queueSlots": 3
+    },
+    {
+      "minLevel": 90,
+      "furnaces": 3,
+      "queueSlots": 4
+    }
+  ],
+  "titlesAndFrames": [
+    {
+      "minLevel": 1,
+      "title": "庇护所见习者",
+      "frame": "normal"
+    },
+    {
+      "minLevel": 26,
+      "title": "噩梦行者",
+      "frame": "nightmare"
+    },
+    {
+      "minLevel": 51,
+      "title": "地狱征服者",
+      "frame": "hell"
+    },
+    {
+      "minLevel": 75,
+      "title": "赫拉迪克导师",
+      "frame": "hell"
+    },
+    {
+      "minLevel": 90,
+      "title": "不朽秘录大师",
+      "frame": "legend"
+    },
+    {
+      "minLevel": 99,
+      "title": "庇护所传奇",
+      "frame": "legend"
+    }
+  ],
+  "levelCumulativeXp": [
+    0,
+    10,
+    60,
+    140,
+    270,
+    460,
+    710,
+    1030,
+    1430,
+    1920,
+    2490,
+    3150,
+    3910,
+    4780,
+    5760,
+    6850,
+    8060,
+    9390,
+    10850,
+    12440,
+    14170,
+    16040,
+    18050,
+    20220,
+    22530,
+    25000,
+    25100,
+    25420,
+    26010,
+    26960,
+    28320,
+    30130,
+    32450,
+    35320,
+    38790,
+    42900,
+    47680,
+    53170,
+    59420,
+    66450,
+    74310,
+    83020,
+    92610,
+    103130,
+    114590,
+    127040,
+    140490,
+    154990,
+    170550,
+    187210,
+    205000,
+    205410,
+    206670,
+    209060,
+    212860,
+    218290,
+    225550,
+    234850,
+    246360,
+    260260,
+    276710,
+    295870,
+    317890,
+    342920,
+    371110,
+    402580,
+    437480,
+    475930,
+    518060,
+    564000,
+    613870,
+    667790,
+    725870,
+    788240,
+    855000,
+    857510,
+    865120,
+    879670,
+    902740,
+    935700,
+    979820,
+    1036280,
+    1106200,
+    1190610,
+    1290520,
+    1406900,
+    1540650,
+    1692680,
+    1863850,
+    2055000,
+    2073700,
+    2130370,
+    2238790,
+    2410590,
+    2656110,
+    2984780,
+    3405400,
+    3926200,
+    4555000
+  ],
+  "xpRewards": {
+    "daily": {
+      "cow": {
+        "normal": 15,
+        "nightmare": 30,
+        "hell": 50
+      },
+      "countess": {
+        "normal": 15,
+        "nightmare": 30,
+        "hell": 50
+      },
+      "hellforge": {
+        "normal": 80,
+        "nightmare": 150,
+        "hell": 250
+      }
+    },
+    "craftComplete": {
+      "runeUpgrade": {
+        "none": 10,
+        "chipped": 20,
+        "flawed": 40,
+        "normal": 80,
+        "flawless": 120
+      },
+      "setPart": {
+        "exceptional": 150,
+        "elite_class": 400
+      },
+      "setComplete": {
+        "normal": 100,
+        "exceptional": 250,
+        "elite_class": 500
+      },
+      "runewordByHours": {
+        "1": 50,
+        "3": 120,
+        "6": 220,
+        "12": 360,
+        "24": 500
+      }
+    },
+    "albumRegister": {
+      "normalSetByPieces": {
+        "3": 800,
+        "4": 1000,
+        "5": 1200,
+        "6": 1500
+      },
+      "exceptionalSetByPieces": {
+        "3": 4000,
+        "4": 5000,
+        "5": 6000
+      },
+      "specialSet": {
+        "cow_kings_leathers": 8000,
+        "bul_kathos_children": 8000
+      },
+      "eliteClassSetByPieces": {
+        "4": 15000,
+        "5": 18000,
+        "6": 22000
+      },
+      "runewordByHours": {
+        "1": 600,
+        "3": 1800,
+        "6": 5000,
+        "12": 14000,
+        "24": 35000
+      }
+    }
+  },
+  "honor": {
+    "dailyOrderRange": [
+      10,
+      25
+    ],
+    "timedOrderTiers": {
+      "common": [
+        30,
+        60
+      ],
+      "medium": [
+        120,
+        250
+      ],
+      "hard": [
+        400,
+        800
+      ],
+      "extreme": [
+        1500,
+        1500
+      ]
+    },
+    "bulKathosPrice": 5000
+  },
+  "dropRates": {
+    "bonusBaseChance": 0.08,
+    "bonusPerLevel": 0.0012,
+    "levelRaritySlope": 0.008,
+    "cowLevel": {
+      "cowKingChance": {
+        "normal": 0.015,
+        "nightmare": 0.03,
+        "hell": 0.05
+      },
+      "tierWeights": {
+        "normal": {
+          "normal": 98.5,
+          "exceptional": 0.0,
+          "elite_partial": 0.0
+        },
+        "nightmare": {
+          "normal": 84.0,
+          "exceptional": 13.0,
+          "elite_partial": 0.0
+        },
+        "hell": {
+          "normal": 64.0,
+          "exceptional": 28.0,
+          "elite_partial": 3.0
+        }
+      },
+      "excludedEliteInCow": [
+        "mavinas_true_sight",
+        "griswolds_honor",
+        "griswolds_redemption",
+        "immortal_kings_soul_cage",
+        "tal_rashas_guardianship",
+        "natalyas_mark",
+        "horazons_dominion",
+        "horazons_secrets"
+      ]
+    },
+    "countess": {
+      "maxRuneId": {
+        "normal": 8,
+        "nightmare": 16,
+        "hell": 24
+      },
+      "decayBase": {
+        "normal": 0.78,
+        "nightmare": 0.84,
+        "hell": 0.87
+      }
+    },
+    "hellforge": {
+      "runeRange": {
+        "normal": [
+          1,
+          11
+        ],
+        "nightmare": [
+          12,
+          22
+        ],
+        "hell": [
+          15,
+          25
+        ]
+      },
+      "bonusSetChance": 0.45
+    }
+  }
+}

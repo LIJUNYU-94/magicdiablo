@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b958b"/>
+      <stop offset="50%" stop-color="#6e6a63"/>
+      <stop offset="100%" stop-color="#3a3733"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer border -->
+  <rect x="8" y="8" width="384" height="384" rx="14" fill="none" stroke="url(#grad)" stroke-width="8"/>
+  <!-- Inner gothic hairline -->
+  <rect x="20" y="20" width="360" height="360" rx="8" fill="none" stroke="#6e6a63" stroke-width="2" stroke-opacity="0.75"/>
+  <!-- Four corner ornaments -->
+  <g fill="url(#grad)" stroke="#3a3733" stroke-width="1.5">
+    <path d="M6,38 L6,6 L38,6 L30,18 L18,18 L18,30 Z"/>
+    <path d="M394,38 L394,6 L362,6 L370,18 L382,18 L382,30 Z"/>
+    <path d="M6,362 L6,394 L38,394 L30,382 L18,382 L18,370 Z"/>
+    <path d="M394,362 L394,394 L362,394 L370,382 L382,382 L382,370 Z"/>
+  </g>
+  <!-- Corner rivets / gems -->
+  <g fill="#9b958b" stroke="#3a3733" stroke-width="1.5">
+    <circle cx="20" cy="20" r="5"/>
+    <circle cx="380" cy="20" r="5"/>
+    <circle cx="20" cy="380" r="5"/>
+    <circle cx="380" cy="380" r="5"/>
+  </g>
+  <!-- Top & bottom center gothic crests -->
+  <polygon points="200,2 214,14 200,26 186,14" fill="url(#grad)" stroke="#3a3733" stroke-width="1.5"/>
+  <polygon points="200,374 214,386 200,398 186,386" fill="url(#grad)" stroke="#3a3733" stroke-width="1.5"/>
+</svg>

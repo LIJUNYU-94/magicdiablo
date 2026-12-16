@@ -1,0 +1,89 @@
+{
+  "version": "D2R-RotW",
+  "count": 8,
+  "honorShopNote": "仅野蛮人商人（id: barbarian）拥有专属荣誉商店，可分别以荣誉点兑换布尔凯索双剑单件。priceHonor 预留供后续数值设计。",
+  "merchants": [
+    {
+      "id": "barbarian",
+      "nameEn": "Barbarian Trader",
+      "nameZh": "野蛮人商人",
+      "title": "亚瑞特荣誉收藏家",
+      "hasHonorShop": true,
+      "icon": "assets/merchants/merchant_01_barbarian.png",
+      "honorShopItems": [
+        {
+          "setItemId": "bul_kathos_sacred_charge",
+          "priceHonor": 5000
+        },
+        {
+          "setItemId": "bul_kathos_tribal_guardian",
+          "priceHonor": 5000
+        }
+      ],
+      "iconStatus": "final_png"
+    },
+    {
+      "id": "charsi",
+      "nameEn": "Charsi",
+      "nameZh": "恰西",
+      "title": "罗格营地铁匠",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_02_charsi.png",
+      "iconStatus": "final_png"
+    },
+    {
+      "id": "akara",
+      "nameEn": "Akara",
+      "nameZh": "阿卡拉",
+      "title": "盲眼修女会高阶祭司",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_03_akara.png",
+      "iconStatus": "final_png"
+    },
+    {
+      "id": "fara",
+      "nameEn": "Fara",
+      "nameZh": "法拉",
+      "title": "鲁·高因护甲匠",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_04_fara.png",
+      "iconStatus": "final_png"
+    },
+    {
+      "id": "elzix",
+      "nameEn": "Elzix",
+      "nameZh": "艾尔席克",
+      "title": "沙漠酒馆鉴宝商",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_05_elzix.svg",
+      "iconStatus": "placeholder_svg"
+    },
+    {
+      "id": "ormus",
+      "nameEn": "Ormus",
+      "nameZh": "奥玛斯",
+      "title": "库拉斯特秘术师",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_06_ormus.svg",
+      "iconStatus": "placeholder_svg"
+    },
+    {
+      "id": "halbu",
+      "nameEn": "Halbu",
+      "nameZh": "海拉布",
+      "title": "群魔堡垒军械师",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_07_halbu.svg",
+      "iconStatus": "placeholder_svg"
+    },
+    {
+      "id": "anya",
+      "nameEn": "Anya",
+      "nameZh": "安亚",
+      "title": "哈洛加斯珍宝商",
+      "hasHonorShop": false,
+      "icon": "assets/merchants/merchant_08_anya.svg",
+      "iconStatus": "placeholder_svg"
+    }
+  ]
+}
