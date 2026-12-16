@@ -25,6 +25,7 @@ import {
 import type { GameState, RecipeIngredient, SetDef, SetTier } from '../core/types';
 
 type CraftMode = 'craftable' | 'sets' | 'runes' | 'runewords';
+type CraftableFilter = 'all' | 'unregistered' | 'set_complete' | 'set_item';
 
 interface Props {
   state: GameState;
@@ -58,6 +59,7 @@ export const FurnaceModal: React.FC<Props> = ({
 }) => {
   // Default opens directly on "✨ 当前可合成" so the player immediately sees what can be crafted!
   const [mode, setMode] = useState<CraftMode>('craftable');
+  const [craftableFilter, setCraftableFilter] = useState<CraftableFilter>('all');
   const [setTierFilter, setSetTierFilter] = useState<SetTier>('elite_class');
   const [selectedSetId, setSelectedSetId] = useState<string | null>(null);
   const [focusedPieceId, setFocusedPieceId] = useState<string | null>(null);
@@ -66,6 +68,18 @@ export const FurnaceModal: React.FC<Props> = ({
 
   const hasCapacity = hasFreeFurnaceSlot(state);
   const craftableNow = useMemo(() => getAllCraftableNow(state), [state]);
+  const filteredCraftableNow = useMemo(() => {
+    if (craftableFilter === 'unregistered') {
+      return craftableNow.filter((e) => e.albumCount === 0);
+    }
+    if (craftableFilter === 'set_complete') {
+      return craftableNow.filter((e) => e.kind === 'set_complete');
+    }
+    if (craftableFilter === 'set_item') {
+      return craftableNow.filter((e) => e.kind === 'set_item');
+    }
+    return craftableNow;
+  }, [craftableNow, craftableFilter]);
 
   const currentSet: SetDef | null = selectedSetId ? SET_BY_ID[selectedSetId] ?? null : null;
   const focusedPiece = useMemo(() => {
@@ -271,79 +285,113 @@ export const FurnaceModal: React.FC<Props> = ({
         </div>
 
         <div className="fmodal-body">
-          {/* MODE 0 (DEFAULT): EVERYTHING CURRENTLY CRAFTABLE */}
+          {/* MODE 0 (DEFAULT): EVERYTHING CURRENTLY CRAFTABLE WITH 4 FILTERS */}
           {mode === 'craftable' && (
-            craftableNow.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '36px 16px', color: '#9e8d74' }}>
-                <div style={{ fontSize: 15, color: '#e8dcc8', marginBottom: 8 }}>
-                  当前材料还不足以合成任何物品（或炼卡槽已满）
-                </div>
-                <div style={{ fontSize: 12.5 }}>
-                  提示：前期可先挑战右上角「女伯爵」收集 1~8 号符文，凑齐 2~3 颗即可制作开荒符文之语（如钢铁、隐秘、叶子）！
-                </div>
+            <div>
+              <div className="fmodal-tabs" style={{ marginBottom: 14 }}>
+                <button
+                  type="button"
+                  className={`fmodal-tab ${craftableFilter === 'all' ? 'active' : ''}`}
+                  onClick={() => setCraftableFilter('all')}
+                >
+                  全部 ({craftableNow.length})
+                </button>
+                <button
+                  type="button"
+                  className={`fmodal-tab ${craftableFilter === 'unregistered' ? 'active' : ''}`}
+                  onClick={() => setCraftableFilter('unregistered')}
+                >
+                  ★ 未入册 ({craftableNow.filter((e) => e.albumCount === 0).length})
+                </button>
+                <button
+                  type="button"
+                  className={`fmodal-tab ${craftableFilter === 'set_complete' ? 'active' : ''}`}
+                  onClick={() => setCraftableFilter('set_complete')}
+                >
+                  全套 ({craftableNow.filter((e) => e.kind === 'set_complete').length})
+                </button>
+                <button
+                  type="button"
+                  className={`fmodal-tab ${craftableFilter === 'set_item' ? 'active' : ''}`}
+                  onClick={() => setCraftableFilter('set_item')}
+                >
+                  单件 ({craftableNow.filter((e) => e.kind === 'set_item').length})
+                </button>
               </div>
-            ) : (
-              <div className="craftable-now-grid">
-                {craftableNow.map((entry) => (
-                  <div key={`${entry.kind}-${entry.targetId}`} className="craftable-now-card">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                      <img
-                        src={assetUrl(entry.icon)}
-                        alt={entry.label}
-                        style={{
-                          width: 44,
-                          height: 50,
-                          objectFit: 'contain',
-                          background: '#090707',
-                          borderRadius: 6,
-                          padding: 3,
-                          border: '1px solid #6b5234',
-                        }}
-                      />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: 13.5, fontWeight: 700, color: '#ffe69b' }}>
-                          {entry.label}
-                        </div>
-                        <div style={{ fontSize: 11, color: '#b49b76' }}>
-                          {entry.subLabel} · 耗时 {entry.timeText}
-                        </div>
-                        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 4 }}>
-                          <span className="status-mini-tag">
-                            {entry.kind === 'rune_upgrade' ? `目标已有 ${entry.ownedCount}` : `仓有 ${entry.ownedCount}`}
-                          </span>
-                          {entry.albumCount !== undefined && (
-                            <span className={`status-mini-tag ${entry.albumCount === 0 ? 'new-tag' : 'album-tag'}`}>
-                              {entry.albumCount === 0 ? '★ 未入册' : `已入册 ${entry.albumCount} 次`}
+
+              {filteredCraftableNow.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '36px 16px', color: '#9e8d74' }}>
+                  <div style={{ fontSize: 15, color: '#e8dcc8', marginBottom: 8 }}>
+                    当前筛选下暂无材料齐备的可合成项目
+                  </div>
+                  <div style={{ fontSize: 12.5 }}>
+                    提示：前期可先挑战右上角「高塔」收集 1~8 号符文，Lv.20 解锁奶牛关收集绿装！
+                  </div>
+                </div>
+              ) : (
+                <div className="craftable-now-grid">
+                  {filteredCraftableNow.map((entry) => (
+                    <div key={`${entry.kind}-${entry.targetId}`} className="craftable-now-card">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                        <img
+                          src={assetUrl(entry.icon)}
+                          alt={entry.label}
+                          style={{
+                            width: 44,
+                            height: 50,
+                            objectFit: 'contain',
+                            background: '#090707',
+                            borderRadius: 6,
+                            padding: 3,
+                            border: '1px solid #6b5234',
+                          }}
+                        />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: 13.5, fontWeight: 700, color: '#ffe69b' }}>
+                            {entry.label}
+                          </div>
+                          <div style={{ fontSize: 11, color: '#b49b76' }}>
+                            {entry.subLabel} · 耗时 {entry.timeText}
+                          </div>
+                          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 4 }}>
+                            <span className="status-mini-tag">
+                              {entry.kind === 'rune_upgrade' ? `目标已有 ${entry.ownedCount}` : `仓有 ${entry.ownedCount}`}
                             </span>
-                          )}
-                          {entry.inFurnaceCount > 0 && (
-                            <span className="status-mini-tag furnace-tag">
-                              炼卡槽 ×{entry.inFurnaceCount}
-                            </span>
-                          )}
+                            {entry.albumCount !== undefined && (
+                              <span className={`status-mini-tag ${entry.albumCount === 0 ? 'new-tag' : 'album-tag'}`}>
+                                {entry.albumCount === 0 ? '★ 未入册' : `已入册 ${entry.albumCount} 次`}
+                              </span>
+                            )}
+                            {entry.inFurnaceCount > 0 && (
+                              <span className="status-mini-tag furnace-tag">
+                                炼卡槽 ×{entry.inFurnaceCount}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
+                      <div className="trade-group" style={{ marginBottom: 10 }}>
+                        {entry.ingredients.map((ing, idx) => (
+                          <span key={idx} className="trade-chip ok">
+                            <img src={assetUrl(ing.icon)} alt="" />
+                            {ing.label} {ing.owned}/{ing.needed}
+                          </span>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        disabled={!entry.canCraft}
+                        style={{ width: '100%', padding: '7px 12px', fontSize: 12.5 }}
+                        onClick={() => executeCraftEntry(entry)}
+                      >
+                        {entry.canCraft ? `投入炼卡（${entry.timeText}）` : '炼卡槽已满（请先取出或等待）'}
+                      </button>
                     </div>
-                    <div className="trade-group" style={{ marginBottom: 10 }}>
-                      {entry.ingredients.map((ing, idx) => (
-                        <span key={idx} className="trade-chip ok">
-                          <img src={assetUrl(ing.icon)} alt="" />
-                          {ing.label} {ing.owned}/{ing.needed}
-                        </span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      style={{ width: '100%', padding: '7px 12px', fontSize: 12.5 }}
-                      onClick={() => executeCraftEntry(entry)}
-                    >
-                      投入炼卡（{entry.timeText}）
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )
+                  ))}
+                </div>
+              )}
+            </div>
           )}
 
           {/* MODE 1: VISUAL SET PICKER (NO NATIVE <select>!) + SYNTHESIS TREE */}

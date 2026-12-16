@@ -67,10 +67,15 @@ export function getRuneCountsNeeded(rw: RunewordDef): Record<number, number> {
 // ============================================================================
 // 1. RUNE UPGRADE
 // ============================================================================
-export function canUpgradeRune(state: GameState, runeId: number): boolean {
+export function hasMaterialsForRuneUpgrade(state: GameState, runeId: number): boolean {
   const def = RUNE_BY_ID[runeId];
   if (!def || def.upgradeTo === null || def.upgradeCount === null) return false;
-  if ((state.runes[runeId] ?? 0) < def.upgradeCount) return false;
+  return (state.runes[runeId] ?? 0) >= def.upgradeCount;
+}
+
+export function canUpgradeRune(state: GameState, runeId: number): boolean {
+  if (!hasMaterialsForRuneUpgrade(state, runeId)) return false;
+  const def = RUNE_BY_ID[runeId];
   if (def.requiresFurnace && !hasFreeFurnaceSlot(state)) return false;
   return true;
 }
@@ -131,11 +136,14 @@ export function craftRuneUpgrade(
 // ============================================================================
 // 2. SET ITEM CRAFT
 // ============================================================================
-export function canCraftSetItem(state: GameState, setItemId: string): boolean {
+export function hasMaterialsForSetItem(state: GameState, setItemId: string): boolean {
   const def = SET_ITEM_BY_ID[setItemId];
   if (!def || !def.craftable || !def.recipe.length) return false;
-  if (!hasFreeFurnaceSlot(state)) return false;
   return def.recipe.every((ing) => getIngredientOwned(state, ing) >= ing.count);
+}
+
+export function canCraftSetItem(state: GameState, setItemId: string): boolean {
+  return hasMaterialsForSetItem(state, setItemId) && hasFreeFurnaceSlot(state);
 }
 
 export function craftSetItem(
@@ -191,11 +199,14 @@ export function craftSetItem(
 // ============================================================================
 // 3. COMPLETE SET CRAFT
 // ============================================================================
-export function canCraftCompleteSet(state: GameState, setId: string): boolean {
+export function hasMaterialsForCompleteSet(state: GameState, setId: string): boolean {
   const def = SET_BY_ID[setId];
   if (!def) return false;
-  if (!hasFreeFurnaceSlot(state)) return false;
   return def.items.every((it) => (state.setItems[it.id] ?? 0) >= 1);
+}
+
+export function canCraftCompleteSet(state: GameState, setId: string): boolean {
+  return hasMaterialsForCompleteSet(state, setId) && hasFreeFurnaceSlot(state);
 }
 
 export function craftCompleteSet(
@@ -238,12 +249,15 @@ export function craftCompleteSet(
 // ============================================================================
 // 4. RUNEWORD CRAFT
 // ============================================================================
-export function canCraftRuneword(state: GameState, runewordId: string): boolean {
+export function hasMaterialsForRuneword(state: GameState, runewordId: string): boolean {
   const def = RUNEWORD_BY_ID[runewordId];
   if (!def) return false;
-  if (!hasFreeFurnaceSlot(state)) return false;
   const needed = getRuneCountsNeeded(def);
   return Object.entries(needed).every(([rid, cnt]) => (state.runes[Number(rid)] ?? 0) >= cnt);
+}
+
+export function canCraftRuneword(state: GameState, runewordId: string): boolean {
+  return hasMaterialsForRuneword(state, runewordId) && hasFreeFurnaceSlot(state);
 }
 
 export function craftRuneword(
@@ -341,10 +355,11 @@ function getTargetStatus(
 
 export function getAllCraftableNow(state: GameState): CraftableEntry[] {
   const list: CraftableEntry[] = [];
+  const hasSlot = hasFreeFurnaceSlot(state);
 
-  // 1) Complete sets ready
+  // 1) Complete sets whose materials are ready
   for (const s of SETS) {
-    if (canCraftCompleteSet(state, s.id)) {
+    if (hasMaterialsForCompleteSet(state, s.id)) {
       list.push({
         kind: 'set_complete',
         targetId: s.id,
@@ -352,7 +367,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         subLabel: '整套入册卡',
         icon: s.items[0].icon,
         timeText: `${Math.round(s.completeCraftTimeSeconds / 3600)}小时`,
-        canCraft: true,
+        canCraft: hasSlot,
         ...getTargetStatus(state, 'set_complete', s.id),
         ingredients: s.items.map((it) => ({
           label: it.nameZh,
@@ -364,9 +379,9 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
     }
   }
 
-  // 2) Set items ready
+  // 2) Set items whose materials are ready
   for (const it of ALL_SET_ITEMS) {
-    if (canCraftSetItem(state, it.id)) {
+    if (hasMaterialsForSetItem(state, it.id)) {
       const parent = SET_ITEM_PARENT[it.id];
       list.push({
         kind: 'set_item',
@@ -375,7 +390,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         subLabel: `${parent.nameZh} · ${it.slot}`,
         icon: it.icon,
         timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
-        canCraft: true,
+        canCraft: hasSlot,
         ...getTargetStatus(state, 'set_item', it.id),
         ingredients: it.recipe.map((ing) => ({
           label: ing.type === 'set_item' ? SET_ITEM_BY_ID[ing.id].nameZh : RUNEWORD_BY_ID[ing.id].nameZh,
@@ -387,9 +402,9 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
     }
   }
 
-  // 3) Runewords ready
+  // 3) Runewords whose materials are ready
   for (const rw of RUNEWORDS) {
-    if (canCraftRuneword(state, rw.id)) {
+    if (hasMaterialsForRuneword(state, rw.id)) {
       const needed = getRuneCountsNeeded(rw);
       list.push({
         kind: 'runeword',
@@ -398,7 +413,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         subLabel: rw.runes.join(' + '),
         icon: rw.icon,
         timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
-        canCraft: true,
+        canCraft: hasSlot,
         ...getTargetStatus(state, 'runeword', rw.id),
         ingredients: Object.entries(needed).map(([rid, cnt]) => {
           const r = RUNE_BY_ID[Number(rid)];
@@ -408,9 +423,9 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
     }
   }
 
-  // 4) Rune upgrades ready
+  // 4) Rune upgrades whose materials are ready
   for (const r of RUNES) {
-    if (canUpgradeRune(state, r.id)) {
+    if (hasMaterialsForRuneUpgrade(state, r.id)) {
       const nextR = RUNE_BY_ID[r.upgradeTo!];
       list.push({
         kind: 'rune_upgrade',
@@ -419,7 +434,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         subLabel: `${r.nameZh} ×${r.upgradeCount}`,
         icon: nextR.icon,
         timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
-        canCraft: true,
+        canCraft: !r.requiresFurnace || hasSlot,
         ...getTargetStatus(state, 'rune_upgrade', String(r.id)),
         ingredients: [
           { label: r.nameZh, icon: r.icon, owned: state.runes[r.id] ?? 0, needed: r.upgradeCount! },
