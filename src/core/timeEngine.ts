@@ -363,8 +363,9 @@ export function claimFurnaceSlot(
     );
     reward = {
       kind: 'set_complete',
+      targetId: task.targetId,
       title: `★ ${s.nameZh}（完整套装）`,
-      subtitle: '可前往「图鉴」整套入册获取海量经验',
+      subtitle: '整套卡可直接入册获取海量经验',
       icon: s.items[0].icon,
       xpGained: xpGain,
     };
@@ -387,6 +388,7 @@ export function claimFurnaceSlot(
     const varObj = def.variants?.find((v) => v.key === inst.variantKey);
     reward = {
       kind: 'runeword',
+      targetId: task.targetId,
       title: `${def.nameZh}${varTxt}`,
       subtitle: `${def.nameEn}${inst.isPerfect ? ' · ★ 满变极品已自动加锁！' : ''}`,
       icon: varObj ? varObj.icon : def.icon,

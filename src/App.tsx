@@ -8,6 +8,8 @@ import {
   assetUrl,
 } from './core/dataLoader';
 import {
+  getRunewordAlbumXp,
+  getSetAlbumXp,
   registerCompleteSet,
   registerRuneword,
   setDisplayRuneword,
@@ -1002,14 +1004,85 @@ export const App: React.FC = () => {
               );
             })()}
 
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ width: '100%', marginTop: 16 }}
-              onClick={() => setClaimedPopup(null)}
-            >
-              收入仓库
-            </button>
+            {(() => {
+              if (claimedPopup.kind === 'set_complete' && claimedPopup.targetId) {
+                const setId = claimedPopup.targetId;
+                const xpReward = getSetAlbumXp(setId);
+                return (
+                  <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      style={{ flex: 1 }}
+                      onClick={() => {
+                        handleRegisterSet(setId);
+                        setClaimedPopup(null);
+                        showToast(`★ 已整套入册！+${xpReward.toLocaleString()} EXP`);
+                      }}
+                    >
+                      ★ 立即入册 (+{xpReward.toLocaleString()} EXP)
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ padding: '8px 14px' }}
+                      onClick={() => setClaimedPopup(null)}
+                    >
+                      先放仓库
+                    </button>
+                  </div>
+                );
+              }
+
+              if (claimedPopup.kind === 'runeword' && claimedPopup.runewordInstance) {
+                const inst = claimedPopup.runewordInstance;
+                const rec = state.runewordAlbum[inst.runewordId];
+                const isUnregistered = !rec;
+                const isNewPerfect = Boolean(
+                  inst.isPerfect && rec && !rec.collection.some((c) => c.isPerfect)
+                );
+                if (isUnregistered || isNewPerfect) {
+                  const xpReward = getRunewordAlbumXp(inst.runewordId);
+                  return (
+                    <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        style={{ flex: 1 }}
+                        onClick={() => {
+                          handleRegisterRuneword(inst.uid);
+                          setClaimedPopup(null);
+                          showToast(
+                            `${isNewPerfect ? '★ 满变极品已入册！' : '★ 符文之语已入册！'}+${xpReward.toLocaleString()} EXP`
+                          );
+                        }}
+                      >
+                        {isNewPerfect ? '★ 极品立即入册' : '★ 立即入册'} (+{xpReward.toLocaleString()} EXP)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{ padding: '8px 14px' }}
+                        onClick={() => setClaimedPopup(null)}
+                      >
+                        收入仓库
+                      </button>
+                    </div>
+                  );
+                }
+              }
+
+              return (
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ width: '100%', marginTop: 16 }}
+                  onClick={() => setClaimedPopup(null)}
+                >
+                  收入仓库
+                </button>
+              );
+            })()}
           </div>
         </div>
       )}

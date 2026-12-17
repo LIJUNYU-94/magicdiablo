@@ -113,6 +113,7 @@ export interface FurnaceTask {
 
 export interface ClaimedCraftResult {
   kind: FurnaceTaskKind;
+  targetId?: string;
   title: string;
   subtitle: string;
   icon: string;
