@@ -203,7 +203,7 @@
       "fixedRunes": [
         {
           "runeId": 12,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -233,7 +233,7 @@
       "fixedRunes": [
         {
           "runeId": 13,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -275,7 +275,7 @@
       "fixedRunes": [
         {
           "runeId": 14,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -290,7 +290,7 @@
       "fixedRunes": [
         {
           "runeId": 12,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -305,7 +305,7 @@
       "fixedRunes": [
         {
           "runeId": 15,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -320,7 +320,7 @@
       "fixedRunes": [
         {
           "runeId": 14,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -330,18 +330,18 @@
     "20": {
       "level": 20,
       "towerStamina": 20,
-      "cowLegs": 20,
+      "cowLegs": 0,
       "honor": 200,
       "fixedRunes": [
         {
           "runeId": 16,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
       "randomSets": {
         "tier": "normal",
-        "count": 3
+        "count": 1
       },
       "note": "解锁【秘密奶牛关】"
     },
@@ -436,7 +436,7 @@
     "26": {
       "level": 26,
       "towerStamina": 20,
-      "cowLegs": 20,
+      "cowLegs": 1,
       "honor": 300,
       "fixedRunes": [
         {
@@ -454,7 +454,7 @@
     "27": {
       "level": 27,
       "towerStamina": 8,
-      "cowLegs": 8,
+      "cowLegs": 3,
       "honor": 60,
       "fixedRunes": [],
       "randomRunes": {
@@ -471,7 +471,7 @@
     "28": {
       "level": 28,
       "towerStamina": 8,
-      "cowLegs": 8,
+      "cowLegs": 3,
       "honor": 60,
       "fixedRunes": [],
       "randomRunes": {
@@ -488,7 +488,7 @@
     "29": {
       "level": 29,
       "towerStamina": 8,
-      "cowLegs": 8,
+      "cowLegs": 3,
       "honor": 60,
       "fixedRunes": [],
       "randomRunes": {
@@ -504,8 +504,8 @@
     },
     "30": {
       "level": 30,
-      "towerStamina": 20,
-      "cowLegs": 20,
+      "towerStamina": 10,
+      "cowLegs": 15,
       "honor": 350,
       "fixedRunes": [
         {
