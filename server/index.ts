@@ -215,6 +215,32 @@ app.get('/api/merchants/global', (req, res) => {
   });
 });
 
+// Admin-only: reset a specified player's game state back to fresh Lv.1 initial state
+app.post('/api/admin/reset-user', (req, res) => {
+  const callerKey = getAuthUsername(req);
+  if (!callerKey) {
+    res.status(401).json({ error: '未登录' });
+    return;
+  }
+  const db = loadDb();
+  const caller = db.users[callerKey];
+  if (!caller || getUserRole(caller) !== 'admin') {
+    res.status(403).json({ error: '仅管理员可执行此操作' });
+    return;
+  }
+  const targetKey = String(req.body?.username ?? '').trim().toLowerCase();
+  const target = db.users[targetKey];
+  if (!target) {
+    res.status(404).json({ error: '目标账号不存在' });
+    return;
+  }
+  const now = Date.now();
+  target.state = createInitialState(now);
+  target.updatedAt = now;
+  saveDb(db);
+  res.json({ ok: true, username: target.username, serverTime: now });
+});
+
 // Public player directory for visiting other players' albums
 app.get('/api/players', (_req, res) => {
   const db = loadDb();
