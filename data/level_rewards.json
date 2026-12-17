@@ -3,7 +3,7 @@
   "rewards": {
     "2": {
       "level": 2,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -22,7 +22,7 @@
     },
     "3": {
       "level": 3,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -41,7 +41,7 @@
     },
     "4": {
       "level": 4,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -60,7 +60,7 @@
     },
     "5": {
       "level": 5,
-      "towerStamina": 15,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 100,
       "fixedRunes": [
@@ -79,7 +79,7 @@
     },
     "6": {
       "level": 6,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -98,7 +98,7 @@
     },
     "7": {
       "level": 7,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
