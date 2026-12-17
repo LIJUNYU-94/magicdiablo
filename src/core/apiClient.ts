@@ -3,10 +3,14 @@ import type { GameState, MerchantDef, RunewordAlbumRecord, SetAlbumRecord } from
 
 const TOKEN_KEY = 'horadric_auth_token';
 const USER_KEY = 'horadric_auth_username';
+const ROLE_KEY = 'horadric_auth_role';
+
+export type UserRole = 'admin' | 'player';
 
 export interface AuthSession {
   token: string;
   username: string;
+  role: UserRole;
 }
 
 export interface GlobalMerchantsPayload {
@@ -46,7 +50,10 @@ export function getSavedSession(): AuthSession | null {
   try {
     const token = localStorage.getItem(TOKEN_KEY);
     const username = localStorage.getItem(USER_KEY);
-    if (token && username) return { token, username };
+    const savedRole = localStorage.getItem(ROLE_KEY);
+    const role: UserRole =
+      savedRole === 'admin' || username?.toLowerCase() === 'admin' ? 'admin' : 'player';
+    if (token && username) return { token, username, role };
   } catch {
     // ignore
   }
@@ -58,9 +65,11 @@ export function saveSession(session: AuthSession | null): void {
     if (!session) {
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(USER_KEY);
+      localStorage.removeItem(ROLE_KEY);
     } else {
       localStorage.setItem(TOKEN_KEY, session.token);
       localStorage.setItem(USER_KEY, session.username);
+      localStorage.setItem(ROLE_KEY, session.role);
     }
   } catch {
     // ignore
@@ -88,43 +97,55 @@ export async function apiRegister(
   username: string,
   password: string,
   initialState?: GameState
-): Promise<{ token: string; username: string; state: GameState; serverTime: number }> {
+): Promise<{ token: string; username: string; role: UserRole; state: GameState; serverTime: number }> {
   const res = await apiFetch<{
     token: string;
     username: string;
+    role?: UserRole;
     state: GameState;
     serverTime: number;
   }>('/api/auth/register', {
     method: 'POST',
     body: JSON.stringify({ username, password, initialState }),
   });
-  saveSession({ token: res.token, username: res.username });
-  return res;
+  const role: UserRole = res.role === 'admin' ? 'admin' : 'player';
+  saveSession({ token: res.token, username: res.username, role });
+  return { ...res, role };
 }
 
 export async function apiLogin(
   username: string,
   password: string
-): Promise<{ token: string; username: string; state: GameState; serverTime: number }> {
+): Promise<{ token: string; username: string; role: UserRole; state: GameState; serverTime: number }> {
   const res = await apiFetch<{
     token: string;
     username: string;
+    role?: UserRole;
     state: GameState;
     serverTime: number;
   }>('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ username, password }),
   });
-  saveSession({ token: res.token, username: res.username });
-  return res;
+  const role: UserRole = res.role === 'admin' ? 'admin' : 'player';
+  saveSession({ token: res.token, username: res.username, role });
+  return { ...res, role };
 }
 
 export async function apiLoadState(): Promise<{
   username: string;
+  role: UserRole;
   state: GameState;
   serverTime: number;
 }> {
-  return apiFetch('/api/state');
+  const res = await apiFetch<{
+    username: string;
+    role?: UserRole;
+    state: GameState;
+    serverTime: number;
+  }>('/api/state');
+  const role: UserRole = res.role === 'admin' ? 'admin' : 'player';
+  return { ...res, role };
 }
 
 export async function apiSaveState(state: GameState): Promise<void> {

@@ -36,7 +36,21 @@ export const AlbumView: React.FC<Props> = ({
   onSwapRuneword,
   onOpenVisitModal,
 }) => {
-  const [tab, setTab] = useState<AlbumTab>('sets');
+  const newSetCount = useMemo(
+    () => SETS.filter((s) => !state.setAlbum[s.id] && (state.completeSets[s.id] ?? 0) > 0).length,
+    [state.setAlbum, state.completeSets]
+  );
+  const newRwCount = useMemo(() => {
+    const uniq = new Set<string>();
+    for (const w of state.runewords) {
+      if (!state.runewordAlbum[w.runewordId]) uniq.add(w.runewordId);
+    }
+    return uniq.size;
+  }, [state.runewords, state.runewordAlbum]);
+
+  const [tab, setTab] = useState<AlbumTab>(() =>
+    newSetCount === 0 && newRwCount > 0 ? 'runewords' : 'sets'
+  );
   const [rwQuery, setRwQuery] = useState('');
   const [rwFilterMode, setRwFilterMode] = useState<'all' | 'owned' | 'registerable'>('all');
   const [activeRwId, setActiveRwId] = useState<string | null>(null);
@@ -116,16 +130,22 @@ export const AlbumView: React.FC<Props> = ({
         </div>
         <div className="fmodal-tabs">
           <button
-            className={`fmodal-tab ${tab === 'sets' ? 'active' : ''}`}
+            className={`fmodal-tab ${tab === 'sets' ? 'active' : ''} ${
+              newSetCount > 0 ? 'tab-new-pulse' : ''
+            }`}
             onClick={() => setTab('sets')}
           >
             绿装图鉴 ({completedSetCount}/34)
+            {newSetCount > 0 && <span className="tab-new-dot">新 {newSetCount}</span>}
           </button>
           <button
-            className={`fmodal-tab ${tab === 'runewords' ? 'active' : ''}`}
+            className={`fmodal-tab ${tab === 'runewords' ? 'active' : ''} ${
+              newRwCount > 0 ? 'tab-new-pulse' : ''
+            }`}
             onClick={() => setTab('runewords')}
           >
             符文之语图鉴 ({completedRwCount}/98)
+            {newRwCount > 0 && <span className="tab-new-dot">新 {newRwCount}</span>}
           </button>
           <button
             className="fmodal-tab"

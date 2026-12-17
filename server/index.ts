@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import bcrypt from 'bcryptjs';
-import { loadDb, saveDb } from './db.ts';
+import { getUserRole, loadDb, saveDb } from './db.ts';
 import {
   createInitialState,
   getCycleMerchants,
@@ -91,9 +91,11 @@ app.post('/api/auth/register', async (req, res) => {
     ? settleState(providedState, now)
     : initialState;
 
+  const role = key === 'admin' ? 'admin' : 'player';
   db.users[key] = {
     username: rawUser,
     passwordHash,
+    role,
     createdAt: now,
     updatedAt: now,
     state,
@@ -103,6 +105,8 @@ app.post('/api/auth/register', async (req, res) => {
   res.json({
     token: signToken(key),
     username: rawUser,
+    role,
+    isAdmin: role === 'admin',
     state,
     serverTime: now,
   });
@@ -126,6 +130,8 @@ app.post('/api/auth/login', async (req, res) => {
   }
 
   const now = Date.now();
+  const role = getUserRole(user);
+  user.role = role;
   user.state = settleState(user.state, now);
   user.updatedAt = now;
   saveDb(db);
@@ -133,6 +139,8 @@ app.post('/api/auth/login', async (req, res) => {
   res.json({
     token: signToken(key),
     username: user.username,
+    role,
+    isAdmin: role === 'admin',
     state: user.state,
     serverTime: now,
   });
@@ -151,10 +159,18 @@ app.get('/api/state', (req, res) => {
     return;
   }
   const now = Date.now();
+  const role = getUserRole(user);
+  user.role = role;
   user.state = settleState(user.state, now);
   user.updatedAt = now;
   saveDb(db);
-  res.json({ username: user.username, state: user.state, serverTime: now });
+  res.json({
+    username: user.username,
+    role,
+    isAdmin: role === 'admin',
+    state: user.state,
+    serverTime: now,
+  });
 });
 
 app.put('/api/state', (req, res) => {
@@ -255,3 +271,4 @@ if (fs.existsSync(distDir)) {
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`[Horadric Archive Server] listening on http://0.0.0.0:${PORT}`);
 });
+

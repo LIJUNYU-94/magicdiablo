@@ -2,12 +2,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { GameState } from '../src/core/types.ts';
 
+export type UserRole = 'admin' | 'player';
+
 export interface UserRecord {
   username: string;
   passwordHash: string;
+  role?: UserRole;
   createdAt: number;
   updatedAt: number;
   state: GameState;
+}
+
+export function getUserRole(user: Pick<UserRecord, 'username' | 'role'>): UserRole {
+  if (user.role === 'admin' || user.username.toLowerCase() === 'admin') {
+    return 'admin';
+  }
+  return 'player';
 }
 
 interface DbSchema {
@@ -56,3 +66,4 @@ export function saveDb(db: DbSchema): void {
   fs.writeFileSync(tmp, JSON.stringify(db), 'utf-8');
   fs.renameSync(tmp, DB_FILE);
 }
+

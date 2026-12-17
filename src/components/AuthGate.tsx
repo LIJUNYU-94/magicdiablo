@@ -23,7 +23,7 @@ export const AuthGate: React.FC<Props> = ({ onSuccess }) => {
         mode === 'login'
           ? await apiLogin(username, password)
           : await apiRegister(username, password);
-      onSuccess({ token: res.token, username: res.username }, res.state);
+      onSuccess({ token: res.token, username: res.username, role: res.role }, res.state);
     } catch (e2) {
       setErr(e2 instanceof Error ? e2.message : '无法连接服务器，请稍后重试');
     } finally {

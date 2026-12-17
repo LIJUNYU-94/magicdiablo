@@ -32,7 +32,7 @@ export const AuthModal: React.FC<Props> = ({
         mode === 'login'
           ? await apiLogin(username, password)
           : await apiRegister(username, password, currentState);
-      onAuthSuccess({ token: res.token, username: res.username }, res.state);
+      onAuthSuccess({ token: res.token, username: res.username, role: res.role }, res.state);
       onClose();
     } catch (e2) {
       setErr(e2 instanceof Error ? e2.message : '连接服务器失败');
@@ -61,6 +61,21 @@ export const AuthModal: React.FC<Props> = ({
           <div>
             <p style={{ fontSize: 13.5, color: '#e8dcc8', marginBottom: 8 }}>
               当前已登录：<strong style={{ color: '#7eff7e' }}>{session.username}</strong>
+              {session.role === 'admin' && (
+                <span
+                  style={{
+                    marginLeft: 8,
+                    fontSize: 11,
+                    padding: '1px 6px',
+                    borderRadius: 4,
+                    background: 'rgba(255,215,0,0.16)',
+                    border: '1px solid #d8b56c',
+                    color: '#ffd700',
+                  }}
+                >
+                  管理员 · Dev 权限
+                </span>
+              )}
             </p>
             <p style={{ fontSize: 12, color: '#9e8d74', marginBottom: 18, lineHeight: 1.6 }}>
               您的进度会自动同步到云端服务器，手机和电脑登录同一账号即可无缝衔接，并可在图鉴页面参观其他玩家的收藏。

@@ -18,6 +18,7 @@ import {
   apiLoadState,
   apiSaveState,
   getSavedSession,
+  saveSession,
   type AuthSession,
   type GlobalMerchantsPayload,
 } from './core/apiClient';
@@ -76,7 +77,6 @@ export const App: React.FC = () => {
     unlocks: string[];
   } | null>(null);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
-  const [devMode, setDevMode] = useState(false);
 
   const showToast = (text: string) => {
     const id = Date.now();
@@ -95,7 +95,7 @@ export const App: React.FC = () => {
     sound.setMuted(state.muted);
   }, [state.muted]);
 
-  // Hydrate cloud state when logged in
+  // Hydrate cloud state & authoritative role when logged in
   useEffect(() => {
     if (!session) return;
     apiLoadState()
@@ -103,6 +103,11 @@ export const App: React.FC = () => {
         const settled = settleState(res.state, Date.now() + timeOffsetMs);
         setState(settled);
         storage.save(settled);
+        if (res.role !== session.role) {
+          const updated: AuthSession = { ...session, role: res.role };
+          setSession(updated);
+          saveSession(updated);
+        }
       })
       .catch(() => {
         // Keep cached state if temporarily offline
@@ -631,7 +636,7 @@ export const App: React.FC = () => {
                   </div>
                 </div>
                 <div className="desktop-hint">
-                  云端自动存档 · Ctrl+Shift+D 开启 Dev Mode
+                  云端自动存档
                 </div>
               </div>
 
@@ -742,7 +747,7 @@ export const App: React.FC = () => {
                         <div style={{ fontSize: 12, color: '#ffe69b', fontFamily: 'monospace' }}>
                           剩余 {formatDuration(remain)}
                         </div>
-                        {devMode && (
+                        {session.role === 'admin' && (
                           <button
                             type="button"
                             className="dev-btn"
@@ -1011,11 +1016,9 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* SIMPLIFIED DEV MODE */}
+      {/* ADMIN-ONLY DEV MODE */}
       <DevModeBar
-        enabled={devMode}
-        onUnlock={() => setDevMode(true)}
-        onExit={() => setDevMode(false)}
+        isAdmin={session.role === 'admin'}
         actions={devActions}
       />
     </div>
