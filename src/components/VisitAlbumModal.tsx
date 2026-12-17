@@ -12,21 +12,16 @@ import {
   type PlayerSummary,
   type PublicPlayerAlbum,
 } from '../core/apiClient';
+import { evaluateMedals, MEDAL_TIER_META } from '../core/medalEngine';
 
 interface Props {
   onClose: () => void;
 }
 
-const VARIABLE_RUNEWORDS = RUNEWORDS.filter(
-  (rw) =>
-    (rw.variables && rw.variables.length > 0) ||
-    Boolean(rw.variants && rw.variants.some((v) => v.variables && v.variables.length > 0))
-);
-
 export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
   const [players, setPlayers] = useState<PlayerSummary[]>([]);
   const [selected, setSelected] = useState<PublicPlayerAlbum | null>(null);
-  const [tab, setTab] = useState<'sets' | 'runewords' | 'perfect'>('sets');
+  const [tab, setTab] = useState<'sets' | 'runewords' | 'medals'>('sets');
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
 
@@ -145,16 +140,18 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
                     符文之语展示 ({Object.keys(selected.runewordAlbum).length}/98)
                   </button>
                   <button
-                    className={`fmodal-tab ${tab === 'perfect' ? 'active' : ''}`}
-                    onClick={() => setTab('perfect')}
+                    className={`fmodal-tab ${tab === 'medals' ? 'active' : ''}`}
+                    onClick={() => setTab('medals')}
                   >
-                    ★ 极品图鉴 (
+                    🏅 荣誉勋章 (
                     {
-                      VARIABLE_RUNEWORDS.filter((rw) =>
-                        selected.runewordAlbum[rw.id]?.collection.some((c) => c.isPerfect)
-                      ).length
+                      evaluateMedals({
+                        level: selected.level,
+                        setAlbum: selected.setAlbum,
+                        runewordAlbum: selected.runewordAlbum,
+                      }).filter((m) => m.unlocked).length
                     }
-                    /{VARIABLE_RUNEWORDS.length})
+                    )
                   </button>
                 </div>
               </div>
@@ -226,43 +223,37 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
                   })}
                 </div>
               ) : (
-                <div className="rw-craft-grid">
-                  {VARIABLE_RUNEWORDS.filter((rw) =>
-                    selected.runewordAlbum[rw.id]?.collection.some((c) => c.isPerfect)
-                  ).map((rw) => {
-                    const rec = selected.runewordAlbum[rw.id];
-                    const perf = rec.collection.find((c) => c.isPerfect)!;
-                    const def = RUNEWORD_BY_ID[rw.id];
-                    const varObj = def.variants?.find((v) => v.key === perf.variantKey);
-                    const vars = varObj ? varObj.variables : def.variables;
-                    const icon = varObj ? varObj.icon : def.icon;
-
-                    return (
-                      <div
-                        key={rw.id}
-                        className="mcard rw rw-wide perfect-glow"
-                        style={{ padding: 8, textAlign: 'left' }}
-                      >
-                        <div style={{ fontSize: 12, fontWeight: 700, color: '#ffd700' }}>
-                          ★ {rw.nameZh}
-                          {perf.variantLabel ? `·${perf.variantLabel}` : ''}
-                        </div>
-                        <div style={{ fontSize: 10, color: '#d8b56c', marginBottom: 4 }}>
-                          满变收藏 ×{rec.collection.filter((c) => c.isPerfect).length}
-                        </div>
-                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                          <img src={assetUrl(icon)} alt="" style={{ width: 32, height: 38, objectFit: 'contain' }} />
-                          <div style={{ fontSize: 10, color: '#ffe69b', lineHeight: 1.4 }}>
-                            {vars.map((v) => (
-                              <div key={v.key}>
-                                {v.label}: <strong>{perf.rolls[v.key]}{v.unit}</strong>
+                <div className="medal-grid">
+                  {evaluateMedals({
+                    level: selected.level,
+                    setAlbum: selected.setAlbum,
+                    runewordAlbum: selected.runewordAlbum,
+                  })
+                    .filter((m) => m.unlocked)
+                    .map((m) => {
+                      const meta = MEDAL_TIER_META[m.tier];
+                      return (
+                        <div key={m.id} className={`medal-card medal-${m.tier} unlocked`}>
+                          <div className="medal-card-top">
+                            <span style={{ color: meta.color }}>
+                              {meta.emoji} {meta.label}
+                            </span>
+                            <span style={{ color: '#7eff7e', fontWeight: 700 }}>{m.progressText}</span>
+                          </div>
+                          <div className="medal-card-body">
+                            <div className="medal-icon-wrap">
+                              <img src={assetUrl(m.icon)} alt={m.title} />
+                            </div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div className="medal-title" style={{ color: meta.color }}>
+                                {m.title}
                               </div>
-                            ))}
+                              <div className="medal-sub">{m.subtitle}</div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
                 </div>
               )}
             </div>

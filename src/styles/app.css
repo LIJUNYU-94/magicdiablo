@@ -1978,3 +1978,128 @@ button {
   border: 2px solid #f0b942;
   box-shadow: 0 0 16px rgba(240, 185, 66, 0.35);
 }
+
+/* ===== HONOR MEDALS WALL ===== */
+.medal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 10px;
+}
+
+.medal-card {
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid #423426;
+  background: linear-gradient(180deg, #1b1512, #100c0b);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.medal-card.locked {
+  opacity: 0.62;
+}
+
+.medal-card.unlocked {
+  opacity: 1;
+}
+
+.medal-card.medal-silver.unlocked {
+  border-color: #a9bed6;
+  background: linear-gradient(160deg, rgba(169, 190, 214, 0.16), #121012 75%);
+  box-shadow: 0 0 14px rgba(169, 190, 214, 0.22);
+}
+
+.medal-card.medal-gold.unlocked {
+  border-color: #f0c14b;
+  background: linear-gradient(160deg, rgba(240, 193, 75, 0.2), #15100b 75%);
+  box-shadow: 0 0 18px rgba(240, 193, 75, 0.3);
+}
+
+.medal-card.medal-platinum.unlocked {
+  border-color: #63d2ff;
+  background: linear-gradient(160deg, rgba(99, 210, 255, 0.18), #0e1318 75%);
+  box-shadow: 0 0 18px rgba(99, 210, 255, 0.28);
+}
+
+.medal-card.medal-diamond.unlocked {
+  border-color: #d088ff;
+  background: linear-gradient(160deg, rgba(208, 136, 255, 0.22), #150e1a 75%);
+  box-shadow: 0 0 22px rgba(208, 136, 255, 0.36);
+}
+
+.medal-card.can-register {
+  opacity: 1;
+  border-color: #ffd700;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+}
+
+.medal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 9px;
+  font-size: 10.5px;
+  background: rgba(0, 0, 0, 0.52);
+}
+
+.medal-card-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.medal-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.medal-icon-wrap img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.medal-title {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.medal-sub {
+  font-size: 11px;
+  color: #9e8d74;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.cancel-slot-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 110, 110, 0.42);
+  background: rgba(95, 24, 24, 0.48);
+  color: #ffaaaa;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.cancel-slot-btn:hover {
+  background: rgba(145, 34, 34, 0.72);
+  border-color: #ff7a7a;
+  color: #fff;
+}

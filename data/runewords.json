@@ -47,7 +47,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/flail.jpg"
     },
     {
       "id": "fury",
@@ -66,7 +66,7 @@
       ],
       "craftTimeSeconds": 86400,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/claw.jpg"
     },
     {
       "id": "holy_thunder",
@@ -87,7 +87,7 @@
       ],
       "craftTimeSeconds": 3600,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/scepter.jpg"
     },
     {
       "id": "honor",
@@ -110,7 +110,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/scepter.jpg"
     },
     {
       "id": "kings_grace",
@@ -129,7 +129,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/scepter.jpg"
     },
     {
       "id": "leaf",
@@ -146,7 +146,7 @@
       ],
       "craftTimeSeconds": 3600,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/staff.jpg"
     },
     {
       "id": "lionheart",
@@ -201,7 +201,7 @@
       ],
       "craftTimeSeconds": 3600,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "melody",
@@ -220,7 +220,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "memory",
@@ -241,7 +241,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/staff.jpg"
     },
     {
       "id": "nadir",
@@ -370,7 +370,7 @@
       ],
       "craftTimeSeconds": 3600,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "strength",
@@ -387,7 +387,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/flail.jpg"
     },
     {
       "id": "venom",
@@ -406,7 +406,7 @@
       ],
       "craftTimeSeconds": 21600,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "wealth",
@@ -442,7 +442,7 @@
       ],
       "craftTimeSeconds": 10800,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/wand.jpg"
     },
     {
       "id": "zephyr",
@@ -459,7 +459,7 @@
       ],
       "craftTimeSeconds": 3600,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "beast",
@@ -497,7 +497,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "bramble",
@@ -569,7 +569,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "breath_of_the_dying",
@@ -609,7 +609,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "call_to_arms",
@@ -661,7 +661,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/flail.jpg"
     },
     {
       "id": "chains_of_honor",
@@ -709,7 +709,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/claw.jpg"
     },
     {
       "id": "crescent_moon",
@@ -743,7 +743,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/crystal_sword.jpg"
     },
     {
       "id": "death",
@@ -774,7 +774,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "delirium",
@@ -816,7 +816,7 @@
       ],
       "craftTimeSeconds": 86400,
       "variables": [],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/polearm.jpg"
     },
     {
       "id": "doom",
@@ -854,7 +854,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/polearm.jpg"
     },
     {
       "id": "dragon",
@@ -1099,7 +1099,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "enigma",
@@ -1157,7 +1157,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/flail.jpg"
     },
     {
       "id": "exile",
@@ -1229,7 +1229,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "famine",
@@ -1258,7 +1258,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "fortitude",
@@ -1447,7 +1447,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "harmony",
@@ -1483,7 +1483,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "heart_of_the_oak",
@@ -1512,7 +1512,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/flail.jpg"
     },
     {
       "id": "ice",
@@ -1548,7 +1548,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "infinity",
@@ -1584,7 +1584,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/polearm.jpg"
     },
     {
       "id": "insight",
@@ -1634,7 +1634,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/polearm.jpg"
     },
     {
       "id": "kingslayer",
@@ -1663,7 +1663,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "last_wish",
@@ -1773,7 +1773,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/axe.jpg"
     },
     {
       "id": "obedience",
@@ -1811,7 +1811,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/polearm.jpg"
     },
     {
       "id": "passion",
@@ -1847,7 +1847,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/crystal_sword.jpg"
     },
     {
       "id": "phoenix",
@@ -2005,7 +2005,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/polearm.jpg"
     },
     {
       "id": "prudence",
@@ -2066,7 +2066,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/scepter.jpg"
     },
     {
       "id": "sanctuary",
@@ -2170,7 +2170,7 @@
               "unit": ""
             }
           ],
-          "icon": "assets/icons/slots/slot_weapon.png"
+          "icon": "assets/icons/weapons/crystal_sword.jpg"
         },
         {
           "key": "shield",
@@ -2201,7 +2201,7 @@
           "icon": "assets/icons/slots/slot_shield.png"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/crystal_sword.jpg"
     },
     {
       "id": "splendor",
@@ -2291,7 +2291,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/crystal_sword.jpg"
     },
     {
       "id": "wind",
@@ -2316,7 +2316,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/flail.jpg"
     },
     {
       "id": "wrath",
@@ -2345,7 +2345,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "bone",
@@ -2581,7 +2581,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/bow.jpg"
     },
     {
       "id": "obsession",
@@ -2628,7 +2628,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/staff.jpg"
     },
     {
       "id": "pattern",
@@ -2655,7 +2655,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/claw.jpg"
     },
     {
       "id": "plague",
@@ -2696,7 +2696,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/claw.jpg"
     },
     {
       "id": "unbending_will",
@@ -2966,7 +2966,7 @@
               "unit": "%"
             }
           ],
-          "icon": "assets/icons/slots/slot_weapon.png"
+          "icon": "assets/icons/weapons/crystal_sword.jpg"
         },
         {
           "key": "armor",
@@ -2976,7 +2976,7 @@
         }
       ],
       "note": "第一步随机决定武器版或护甲版，第二步按对应形态掷变量（武器版含ED 180~200%，护甲版无随机变量）",
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/crystal_sword.jpg"
     },
     {
       "id": "metamorphosis",
@@ -3051,7 +3051,7 @@
           "unit": "%"
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/claw.jpg"
     },
     {
       "id": "temper",
@@ -3208,7 +3208,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/dagger.jpg"
     },
     {
       "id": "vigilance",
@@ -3295,7 +3295,7 @@
           "unit": ""
         }
       ],
-      "icon": "assets/icons/slots/slot_weapon.png"
+      "icon": "assets/icons/weapons/dagger.jpg"
     }
   ]
 }

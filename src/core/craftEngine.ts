@@ -11,8 +11,14 @@ import {
   SETS,
 } from './dataLoader';
 import { getLevelInfo } from './leveling';
-import { appendLog, settleState } from './timeEngine';
-import type { FurnaceTask, GameState, RecipeIngredient, RunewordDef } from './types';
+import { appendLog, rollRunewordInstance, settleState } from './timeEngine';
+import type {
+  FurnaceTask,
+  GameState,
+  RecipeIngredient,
+  RunewordDef,
+  RunewordInstance,
+} from './types';
 
 function makeTaskId(): string {
   return `task_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -155,6 +161,7 @@ export function craftSetItem(
   const def = SET_ITEM_BY_ID[setItemId];
   const setItems = { ...state.setItems };
   let runewords = [...state.runewords];
+  const consumedRunewords: RunewordInstance[] = [];
 
   for (const ing of def.recipe) {
     if (ing.type === 'set_item') {
@@ -164,6 +171,7 @@ export function craftSetItem(
       runewords = runewords.filter((rw) => {
         if (toRemove > 0 && rw.runewordId === ing.id && !rw.locked) {
           toRemove -= 1;
+          consumedRunewords.push(rw);
           return false;
         }
         return true;
@@ -183,6 +191,7 @@ export function craftSetItem(
       durationSeconds: def.craftTimeSeconds ?? 7200,
       startedAt: null,
       endsAt: null,
+      consumedRunewords: consumedRunewords.length > 0 ? consumedRunewords : undefined,
     },
     nowMs
   );
@@ -566,4 +575,86 @@ export function toggleRunewordLock(state: GameState, uid: string): GameState {
       rw.uid === uid ? { ...rw, locked: !rw.locked } : rw
     ),
   };
+}
+
+/**
+ * Cancel a queued or running furnace slot and refund 100% of consumed materials.
+ * Completed slots cannot be cancelled (they should be claimed).
+ */
+export function cancelFurnaceSlot(
+  state: GameState,
+  slotIndex: number,
+  nowMs = Date.now()
+): GameState | null {
+  const slots = [...(state.furnaceSlots ?? [])];
+  const task = slots[slotIndex];
+  if (!task || task.status === 'completed') return null;
+
+  const runes = { ...state.runes };
+  const setItems = { ...state.setItems };
+  const runewords = [...state.runewords];
+
+  if (task.kind === 'rune_upgrade') {
+    const targetId = Number(task.targetId);
+    const srcRune = RUNE_BY_ID[targetId - 1];
+    if (srcRune && srcRune.upgradeCount) {
+      runes[srcRune.id] = (runes[srcRune.id] ?? 0) + srcRune.upgradeCount;
+    }
+  } else if (task.kind === 'set_item') {
+    const def = SET_ITEM_BY_ID[task.targetId];
+    if (def) {
+      for (const ing of def.recipe) {
+        if (ing.type === 'set_item') {
+          setItems[ing.id] = (setItems[ing.id] ?? 0) + ing.count;
+        }
+      }
+      if (task.consumedRunewords && task.consumedRunewords.length > 0) {
+        runewords.push(...task.consumedRunewords);
+      } else {
+        // Fallback for legacy slots created before consumedRunewords tracking
+        for (const ing of def.recipe) {
+          if (ing.type === 'runeword') {
+            for (let k = 0; k < ing.count; k++) {
+              runewords.push(rollRunewordInstance(ing.id, nowMs));
+            }
+          }
+        }
+      }
+    }
+  } else if (task.kind === 'set_complete') {
+    const def = SET_BY_ID[task.targetId];
+    if (def) {
+      for (const it of def.items) {
+        setItems[it.id] = (setItems[it.id] ?? 0) + 1;
+      }
+    }
+  } else if (task.kind === 'runeword') {
+    const def = RUNEWORD_BY_ID[task.targetId];
+    if (def) {
+      const needed = getRuneCountsNeeded(def);
+      for (const [rid, cnt] of Object.entries(needed)) {
+        const id = Number(rid);
+        runes[id] = (runes[id] ?? 0) + cnt;
+      }
+    }
+  }
+
+  slots[slotIndex] = null;
+  let next: GameState = {
+    ...state,
+    runes,
+    setItems,
+    runewords,
+    furnaceSlots: slots,
+    logs: appendLog(
+      state,
+      'craft',
+      `已取消炼卡槽 ${slotIndex + 1}【${task.label}】，材料已全额退还仓库`,
+      undefined,
+      nowMs
+    ),
+  };
+  // Re-settle so any waiting queued slot immediately ignites if a running slot was freed
+  next = settleState(next, nowMs);
+  return next;
 }

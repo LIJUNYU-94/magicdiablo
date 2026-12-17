@@ -107,6 +107,8 @@ export interface FurnaceTask {
   status: FurnaceTaskStatus;
   startedAt: number | null;
   endsAt: number | null;
+  /** Exact runeword instances consumed (so cancel refunds identical rolls without re-rolling) */
+  consumedRunewords?: RunewordInstance[];
 }
 
 export interface ClaimedCraftResult {

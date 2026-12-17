@@ -23,6 +23,7 @@ import {
   type GlobalMerchantsPayload,
 } from './core/apiClient';
 import {
+  cancelFurnaceSlot,
   craftCompleteSet,
   craftRuneword,
   craftRuneUpgrade,
@@ -32,6 +33,7 @@ import {
 } from './core/craftEngine';
 import { runCountessChallenge, runCowSweep, runHellforgeClaim } from './core/dropEngine';
 import { getLevelInfo } from './core/leveling';
+import { ALL_PERFECT_MEDAL_RW_IDS } from './core/medalEngine';
 import {
   buyBulKathosItem,
   fulfillOrder,
@@ -341,6 +343,21 @@ export const App: React.FC = () => {
     else if (entry.kind === 'runeword') handleCraftRuneword(entry.targetId);
   };
 
+  const handleCancelSlot = (slotIdx: number) => {
+    const task = (state.furnaceSlots ?? [])[slotIdx];
+    if (!task || task.status === 'completed') return;
+    if (
+      task.status === 'running' &&
+      !window.confirm(`确认取消正在炼制的【${task.label}】吗？\n材料将 100% 退还仓库，但已消耗的炼制时间不会保留。`)
+    ) {
+      return;
+    }
+    const next = cancelFurnaceSlot(state, slotIdx, effectiveNow);
+    if (!next) return;
+    commitState(next);
+    showToast(`已取消【${task.label}】，材料已全额退还仓库`);
+  };
+
   // Manual claim of completed furnace slot!
   const handleClaimSlot = (slotIdx: number) => {
     const res = claimFurnaceSlot(state, slotIdx, effectiveNow);
@@ -467,7 +484,13 @@ export const App: React.FC = () => {
     return state.runewords.some((rw) => {
       const rec = state.runewordAlbum[rw.runewordId];
       if (!rec) return true;
-      if (rw.isPerfect && !rec.collection.some((c) => c.isPerfect)) return true;
+      if (
+        rw.isPerfect &&
+        ALL_PERFECT_MEDAL_RW_IDS.has(rw.runewordId) &&
+        !rec.collection.some((c) => c.isPerfect)
+      ) {
+        return true;
+      }
       return false;
     });
   }, [state.completeSets, state.setAlbum, state.runewords, state.runewordAlbum]);
@@ -717,6 +740,13 @@ export const App: React.FC = () => {
                           <div style={{ fontSize: 11.5, color: '#9e8d74', marginTop: 4 }}>
                             预计耗时 {formatDuration(task.durationSeconds * 1000)}
                           </div>
+                          <button
+                            type="button"
+                            className="cancel-slot-btn"
+                            onClick={() => handleCancelSlot(slotIdx)}
+                          >
+                            ✕ 取消排队并退还材料
+                          </button>
                         </div>
                       </div>
                     );
@@ -752,6 +782,13 @@ export const App: React.FC = () => {
                         <div style={{ fontSize: 12, color: '#ffe69b', fontFamily: 'monospace' }}>
                           剩余 {formatDuration(remain)}
                         </div>
+                        <button
+                          type="button"
+                          className="cancel-slot-btn"
+                          onClick={() => handleCancelSlot(slotIdx)}
+                        >
+                          ✕ 取消炼制并退还材料
+                        </button>
                         {session.role === 'admin' && (
                           <button
                             type="button"
