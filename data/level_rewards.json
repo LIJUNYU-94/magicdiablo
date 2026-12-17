@@ -3,7 +3,7 @@
   "rewards": {
     "2": {
       "level": 2,
-      "towerStamina": 5,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -22,7 +22,7 @@
     },
     "3": {
       "level": 3,
-      "towerStamina": 5,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -41,7 +41,7 @@
     },
     "4": {
       "level": 4,
-      "towerStamina": 5,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -79,7 +79,7 @@
     },
     "6": {
       "level": 6,
-      "towerStamina": 5,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -98,13 +98,13 @@
     },
     "7": {
       "level": 7,
-      "towerStamina": 5,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
         {
           "runeId": 9,
-          "count": 2
+          "count": 1
         },
         {
           "runeId": 8,
@@ -117,13 +117,13 @@
     },
     "8": {
       "level": 8,
-      "towerStamina": 8,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
         {
           "runeId": 10,
-          "count": 2
+          "count": 1
         },
         {
           "runeId": 9,
@@ -136,13 +136,13 @@
     },
     "9": {
       "level": 9,
-      "towerStamina": 8,
+      "towerStamina": 1,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
         {
           "runeId": 11,
-          "count": 2
+          "count": 1
         },
         {
           "runeId": 10,
@@ -155,25 +155,25 @@
     },
     "10": {
       "level": 10,
-      "towerStamina": 15,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 100,
       "fixedRunes": [
         {
           "runeId": 7,
-          "count": 2
+          "count": 1
         },
         {
           "runeId": 10,
-          "count": 2
+          "count": 1
         },
         {
           "runeId": 9,
-          "count": 2
+          "count": 1
         },
         {
           "runeId": 11,
-          "count": 2
+          "count": 1
         }
       ],
       "randomRunes": null,
@@ -182,7 +182,7 @@
     },
     "11": {
       "level": 11,
-      "towerStamina": 8,
+      "towerStamina": 3,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -197,7 +197,7 @@
     },
     "12": {
       "level": 12,
-      "towerStamina": 8,
+      "towerStamina": 3,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -212,7 +212,7 @@
     },
     "13": {
       "level": 13,
-      "towerStamina": 8,
+      "towerStamina": 3,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -227,7 +227,7 @@
     },
     "14": {
       "level": 14,
-      "towerStamina": 8,
+      "towerStamina": 3,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -242,7 +242,7 @@
     },
     "15": {
       "level": 15,
-      "towerStamina": 15,
+      "towerStamina": 10,
       "cowLegs": 0,
       "honor": 100,
       "fixedRunes": [
@@ -269,7 +269,7 @@
     },
     "16": {
       "level": 16,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -284,7 +284,7 @@
     },
     "17": {
       "level": 17,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -299,7 +299,7 @@
     },
     "18": {
       "level": 18,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -314,7 +314,7 @@
     },
     "19": {
       "level": 19,
-      "towerStamina": 8,
+      "towerStamina": 5,
       "cowLegs": 0,
       "honor": 20,
       "fixedRunes": [
@@ -347,8 +347,8 @@
     },
     "21": {
       "level": 21,
-      "towerStamina": 10,
-      "cowLegs": 10,
+      "towerStamina": 5,
+      "cowLegs": 1,
       "honor": 40,
       "fixedRunes": [],
       "randomRunes": {
@@ -364,8 +364,8 @@
     },
     "22": {
       "level": 22,
-      "towerStamina": 10,
-      "cowLegs": 10,
+      "towerStamina": 5,
+      "cowLegs": 1,
       "honor": 40,
       "fixedRunes": [
         {
@@ -382,8 +382,8 @@
     },
     "23": {
       "level": 23,
-      "towerStamina": 10,
-      "cowLegs": 10,
+      "towerStamina": 5,
+      "cowLegs": 1,
       "honor": 40,
       "fixedRunes": [],
       "randomRunes": {
@@ -399,8 +399,8 @@
     },
     "24": {
       "level": 24,
-      "towerStamina": 10,
-      "cowLegs": 10,
+      "towerStamina": 5,
+      "cowLegs": 1,
       "honor": 40,
       "fixedRunes": [
         {
@@ -417,8 +417,8 @@
     },
     "25": {
       "level": 25,
-      "towerStamina": 20,
-      "cowLegs": 10,
+      "towerStamina": 10,
+      "cowLegs": 1,
       "honor": 200,
       "fixedRunes": [
         {
