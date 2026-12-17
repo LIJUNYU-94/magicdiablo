@@ -213,6 +213,25 @@ export const App: React.FC = () => {
     [globalMerchants, state.saveSeed, localMerchantInfo.timedKey]
   );
 
+  const hasNewRegisterable = useMemo(() => {
+    const newSetReady = Object.entries(state.completeSets).some(
+      ([setId, qty]) => qty > 0 && !state.setAlbum[setId]
+    );
+    if (newSetReady) return true;
+    return state.runewords.some((rw) => {
+      const rec = state.runewordAlbum[rw.runewordId];
+      if (!rec) return true;
+      if (
+        rw.isPerfect &&
+        ALL_PERFECT_MEDAL_RW_IDS.has(rw.runewordId) &&
+        !rec.collection.some((c) => c.isPerfect)
+      ) {
+        return true;
+      }
+      return false;
+    });
+  }, [state.completeSets, state.setAlbum, state.runewords, state.runewordAlbum]);
+
   // Enforce login gate BEFORE entering the game!
   if (!session) {
     return (
@@ -475,25 +494,6 @@ export const App: React.FC = () => {
     Object.values(state.completeSets).filter((n) => n > 0).length +
     RUNES.filter((r) => (state.runes[r.id] ?? 0) > 0).length +
     state.runewords.length;
-
-  const hasNewRegisterable = useMemo(() => {
-    const newSetReady = Object.entries(state.completeSets).some(
-      ([setId, qty]) => qty > 0 && !state.setAlbum[setId]
-    );
-    if (newSetReady) return true;
-    return state.runewords.some((rw) => {
-      const rec = state.runewordAlbum[rw.runewordId];
-      if (!rec) return true;
-      if (
-        rw.isPerfect &&
-        ALL_PERFECT_MEDAL_RW_IDS.has(rw.runewordId) &&
-        !rec.collection.some((c) => c.isPerfect)
-      ) {
-        return true;
-      }
-      return false;
-    });
-  }, [state.completeSets, state.setAlbum, state.runewords, state.runewordAlbum]);
 
   const unifiedSlots = state.furnaceSlots ?? [null, null, null];
 
