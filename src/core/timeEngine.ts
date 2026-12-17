@@ -254,6 +254,14 @@ export function settleState(prev: GameState, nowMs: number): GameState {
     }
   }
 
+  // Keep slots naturally ordered: running -> queued -> completed (pending claim) -> idle(null)
+  const runningSlots = next.furnaceSlots.filter((t): t is FurnaceTask => t?.status === 'running');
+  const queuedSlots = next.furnaceSlots.filter((t): t is FurnaceTask => t?.status === 'queued');
+  const completedSlots = next.furnaceSlots.filter((t): t is FurnaceTask => t?.status === 'completed');
+  const orderedSlots: (FurnaceTask | null)[] = [...runningSlots, ...queuedSlots, ...completedSlots];
+  while (orderedSlots.length < info.totalSlots) orderedSlots.push(null);
+  next.furnaceSlots = orderedSlots;
+
   // 4. Merchant cycle rollover
   if (!isRollback) {
     const dailyKey = getDailyCycleKey(safeNow);
