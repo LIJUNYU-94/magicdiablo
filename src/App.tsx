@@ -33,6 +33,7 @@ import {
 } from './core/craftEngine';
 import { runCountessChallenge, runCowSweep, runHellforgeClaim } from './core/dropEngine';
 import { getLevelInfo } from './core/leveling';
+import { grantLevelUpRewards, type LevelUpRewardSummary } from './core/levelRewards';
 import { ALL_PERFECT_MEDAL_RW_IDS } from './core/medalEngine';
 import {
   buyBulKathosItem,
@@ -78,6 +79,7 @@ export const App: React.FC = () => {
     fromLevel: number;
     toLevel: number;
     unlocks: string[];
+    rewards?: LevelUpRewardSummary;
   } | null>(null);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
 
@@ -182,9 +184,16 @@ export const App: React.FC = () => {
   };
 
   const commitState = (next: GameState) => {
+    const now = Date.now() + timeOffsetMs;
     const prevLv = getLevelInfo(state.xp).level;
-    const settled = settleState(next, Date.now() + timeOffsetMs);
+    let settled = settleState(next, now);
     const nextLv = getLevelInfo(settled.xp).level;
+    let rewardSummary: LevelUpRewardSummary | undefined;
+    if (nextLv > prevLv) {
+      const granted = grantLevelUpRewards(settled, prevLv, nextLv, now);
+      settled = granted.nextState;
+      rewardSummary = granted.summary;
+    }
     storage.save(settled);
     setState(settled);
     if (nextLv > prevLv) {
@@ -193,6 +202,7 @@ export const App: React.FC = () => {
         fromLevel: prevLv,
         toLevel: nextLv,
         unlocks: collectUnlocks(prevLv, nextLv),
+        rewards: rewardSummary,
       });
     }
   };
@@ -1007,7 +1017,7 @@ export const App: React.FC = () => {
             </div>
 
             {levelUpPopup.unlocks.length > 0 && (
-              <div className="unlock-box">
+              <div className="unlock-box" style={{ marginBottom: 12 }}>
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: '#ffd700', marginBottom: 6 }}>
                   🎉 新功能与里程碑已解锁：
                 </div>
@@ -1016,6 +1026,89 @@ export const App: React.FC = () => {
                     {u}
                   </div>
                 ))}
+              </div>
+            )}
+
+            {levelUpPopup.rewards && (
+              <div
+                style={{
+                  textAlign: 'left',
+                  padding: '10px 12px',
+                  borderRadius: 8,
+                  background: 'rgba(18, 13, 11, 0.85)',
+                  border: '1px solid #6b5234',
+                }}
+              >
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#ffe69b', marginBottom: 8 }}>
+                  🎁 升级奖励已自动发放：
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                  {levelUpPopup.rewards.towerStamina > 0 && (
+                    <span className="status-mini-tag" style={{ color: '#ffb35c', borderColor: '#8d5b28' }}>
+                      高塔体力 +{levelUpPopup.rewards.towerStamina}
+                    </span>
+                  )}
+                  {levelUpPopup.rewards.cowLegs > 0 && (
+                    <span className="status-mini-tag" style={{ color: '#7eff7e', borderColor: '#2d7a2d' }}>
+                      牛腿 +{levelUpPopup.rewards.cowLegs}
+                    </span>
+                  )}
+                  {levelUpPopup.rewards.honor > 0 && (
+                    <span className="status-mini-tag" style={{ color: '#ffd700', borderColor: '#b38d2b' }}>
+                      荣誉 +{levelUpPopup.rewards.honor}
+                    </span>
+                  )}
+                </div>
+
+                {levelUpPopup.rewards.runes.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
+                    {levelUpPopup.rewards.runes.map((r) => (
+                      <div
+                        key={r.runeId}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          padding: '3px 7px',
+                          borderRadius: 6,
+                          background: '#17110e',
+                          border: '1px solid #5a4630',
+                          fontSize: 11.5,
+                          color: '#ffb35c',
+                        }}
+                      >
+                        <img src={assetUrl(r.icon)} alt="" style={{ width: 16, height: 16, objectFit: 'contain' }} />
+                        <span>{r.nameZh}</span>
+                        <strong>×{r.count}</strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {levelUpPopup.rewards.setItems.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {levelUpPopup.rewards.setItems.map((it) => (
+                      <div
+                        key={it.id}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          padding: '3px 7px',
+                          borderRadius: 6,
+                          background: '#101910',
+                          border: '1px solid #2d7a2d',
+                          fontSize: 11.5,
+                          color: '#7eff7e',
+                        }}
+                      >
+                        <img src={assetUrl(it.icon)} alt="" style={{ width: 16, height: 18, objectFit: 'contain' }} />
+                        <span>{it.nameZh}</span>
+                        <strong>×{it.count}</strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 

@@ -4,6 +4,7 @@ import runewordsJson from '../../data/runewords.json';
 import merchantsJson from '../../data/merchants.json';
 import balanceJson from '../../data/balance.json';
 import manifestJson from '../../data/assets_manifest.json';
+import levelRewardsJson from '../../data/level_rewards.json';
 import type { MerchantDef, RuneDef, RunewordDef, SetDef, SetItemDef } from './types';
 
 export const RUNES: RuneDef[] = runesJson.runes as RuneDef[];
@@ -36,6 +37,19 @@ export const MERCHANT_BY_ID: Record<string, MerchantDef> = Object.fromEntries(
 
 export const BALANCE = balanceJson;
 export const ASSETS = manifestJson;
+export const LEVEL_REWARDS = levelRewardsJson.rewards as Record<
+  string,
+  {
+    level: number;
+    towerStamina: number;
+    cowLegs: number;
+    honor: number;
+    fixedRunes: { runeId: number; count: number }[];
+    randomRunes: { minId: number; maxId: number; count: number } | null;
+    randomSets: { tier: 'normal' | 'exceptional' | 'elite_class'; count: number } | null;
+    note: string;
+  }
+>;
 
 export function assetUrl(relPath: string): string {
   return relPath.startsWith('/') ? relPath : `/${relPath}`;

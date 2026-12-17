@@ -1,0 +1,1721 @@
+{
+  "version": 1,
+  "rewards": {
+    "2": {
+      "level": 2,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 1,
+          "count": 2
+        },
+        {
+          "runeId": 2,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "3": {
+      "level": 3,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 3,
+          "count": 2
+        },
+        {
+          "runeId": 4,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "4": {
+      "level": 4,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 5,
+          "count": 2
+        },
+        {
+          "runeId": 6,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "5": {
+      "level": 5,
+      "towerStamina": 15,
+      "cowLegs": 0,
+      "honor": 100,
+      "fixedRunes": [
+        {
+          "runeId": 7,
+          "count": 2
+        },
+        {
+          "runeId": 5,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "6": {
+      "level": 6,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 8,
+          "count": 2
+        },
+        {
+          "runeId": 3,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "7": {
+      "level": 7,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 9,
+          "count": 2
+        },
+        {
+          "runeId": 8,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "8": {
+      "level": 8,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 10,
+          "count": 2
+        },
+        {
+          "runeId": 9,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "9": {
+      "level": 9,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 11,
+          "count": 2
+        },
+        {
+          "runeId": 10,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "10": {
+      "level": 10,
+      "towerStamina": 15,
+      "cowLegs": 0,
+      "honor": 100,
+      "fixedRunes": [
+        {
+          "runeId": 7,
+          "count": 2
+        },
+        {
+          "runeId": 10,
+          "count": 2
+        },
+        {
+          "runeId": 9,
+          "count": 2
+        },
+        {
+          "runeId": 11,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": "前期里程碑"
+    },
+    "11": {
+      "level": 11,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 8,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "12": {
+      "level": 12,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 12,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "13": {
+      "level": 13,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 9,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "14": {
+      "level": 14,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 13,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "15": {
+      "level": 15,
+      "towerStamina": 15,
+      "cowLegs": 0,
+      "honor": 100,
+      "fixedRunes": [
+        {
+          "runeId": 8,
+          "count": 2
+        },
+        {
+          "runeId": 3,
+          "count": 2
+        },
+        {
+          "runeId": 7,
+          "count": 2
+        },
+        {
+          "runeId": 12,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "16": {
+      "level": 16,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 14,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "17": {
+      "level": 17,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 12,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "18": {
+      "level": 18,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 15,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "19": {
+      "level": 19,
+      "towerStamina": 8,
+      "cowLegs": 0,
+      "honor": 20,
+      "fixedRunes": [
+        {
+          "runeId": 14,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": null,
+      "note": ""
+    },
+    "20": {
+      "level": 20,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 200,
+      "fixedRunes": [
+        {
+          "runeId": 16,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "normal",
+        "count": 3
+      },
+      "note": "解锁【秘密奶牛关】"
+    },
+    "21": {
+      "level": 21,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 40,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 10,
+        "maxId": 17,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 1
+      },
+      "note": ""
+    },
+    "22": {
+      "level": 22,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 40,
+      "fixedRunes": [
+        {
+          "runeId": 17,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "normal",
+        "count": 1
+      },
+      "note": ""
+    },
+    "23": {
+      "level": 23,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 40,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 10,
+        "maxId": 17,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 1
+      },
+      "note": ""
+    },
+    "24": {
+      "level": 24,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 40,
+      "fixedRunes": [
+        {
+          "runeId": 18,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "normal",
+        "count": 1
+      },
+      "note": ""
+    },
+    "25": {
+      "level": 25,
+      "towerStamina": 20,
+      "cowLegs": 10,
+      "honor": 200,
+      "fixedRunes": [
+        {
+          "runeId": 19,
+          "count": 2
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": "解锁【地狱熔炉】"
+    },
+    "26": {
+      "level": 26,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 300,
+      "fixedRunes": [
+        {
+          "runeId": 20,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": "解锁【噩梦】· 4槽2并发 · 蓝银边框"
+    },
+    "27": {
+      "level": 27,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "28": {
+      "level": 28,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "29": {
+      "level": 29,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "30": {
+      "level": 30,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 350,
+      "fixedRunes": [
+        {
+          "runeId": 21,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": "噩梦里程碑"
+    },
+    "31": {
+      "level": 31,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "32": {
+      "level": 32,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "33": {
+      "level": 33,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "34": {
+      "level": 34,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "35": {
+      "level": 35,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 150,
+      "fixedRunes": [
+        {
+          "runeId": 21,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "36": {
+      "level": 36,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "37": {
+      "level": 37,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "38": {
+      "level": 38,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "39": {
+      "level": 39,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "40": {
+      "level": 40,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 350,
+      "fixedRunes": [
+        {
+          "runeId": 22,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": "噩梦进阶里程碑"
+    },
+    "41": {
+      "level": 41,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "42": {
+      "level": 42,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "43": {
+      "level": 43,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "44": {
+      "level": 44,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "45": {
+      "level": 45,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 150,
+      "fixedRunes": [
+        {
+          "runeId": 22,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "46": {
+      "level": 46,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "47": {
+      "level": 47,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "48": {
+      "level": 48,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 14,
+        "maxId": 20,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "49": {
+      "level": 49,
+      "towerStamina": 8,
+      "cowLegs": 8,
+      "honor": 60,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 12,
+        "maxId": 19,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "normal",
+        "count": 2
+      },
+      "note": ""
+    },
+    "50": {
+      "level": 50,
+      "towerStamina": 20,
+      "cowLegs": 20,
+      "honor": 350,
+      "fixedRunes": [
+        {
+          "runeId": 23,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": "半百里程碑"
+    },
+    "51": {
+      "level": 51,
+      "towerStamina": 25,
+      "cowLegs": 25,
+      "honor": 500,
+      "fixedRunes": [
+        {
+          "runeId": 24,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": "解锁【地狱】· 5槽3并发 · 烈焰边框"
+    },
+    "52": {
+      "level": 52,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "53": {
+      "level": 53,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "54": {
+      "level": 54,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "55": {
+      "level": 55,
+      "towerStamina": 25,
+      "cowLegs": 25,
+      "honor": 250,
+      "fixedRunes": [
+        {
+          "runeId": 23,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "56": {
+      "level": 56,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "57": {
+      "level": 57,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "58": {
+      "level": 58,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "59": {
+      "level": 59,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "60": {
+      "level": 60,
+      "towerStamina": 25,
+      "cowLegs": 25,
+      "honor": 500,
+      "fixedRunes": [
+        {
+          "runeId": 24,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": "地狱里程碑"
+    },
+    "61": {
+      "level": 61,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "62": {
+      "level": 62,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "63": {
+      "level": 63,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "64": {
+      "level": 64,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "65": {
+      "level": 65,
+      "towerStamina": 25,
+      "cowLegs": 25,
+      "honor": 250,
+      "fixedRunes": [
+        {
+          "runeId": 25,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "66": {
+      "level": 66,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "67": {
+      "level": 67,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "68": {
+      "level": 68,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "69": {
+      "level": 69,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "70": {
+      "level": 70,
+      "towerStamina": 25,
+      "cowLegs": 25,
+      "honor": 500,
+      "fixedRunes": [
+        {
+          "runeId": 26,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": "地狱进阶里程碑"
+    },
+    "71": {
+      "level": 71,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "72": {
+      "level": 72,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "73": {
+      "level": 73,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "74": {
+      "level": 74,
+      "towerStamina": 10,
+      "cowLegs": 10,
+      "honor": 100,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 15,
+        "maxId": 21,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 1
+      },
+      "note": ""
+    },
+    "75": {
+      "level": 75,
+      "towerStamina": 35,
+      "cowLegs": 35,
+      "honor": 800,
+      "fixedRunes": [
+        {
+          "runeId": 27,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 2
+      },
+      "note": "解锁第 6 炼卡槽 · 赫拉迪克导师"
+    },
+    "76": {
+      "level": 76,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "77": {
+      "level": 77,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "78": {
+      "level": 78,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 20,
+        "maxId": 25,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "79": {
+      "level": 79,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "80": {
+      "level": 80,
+      "towerStamina": 35,
+      "cowLegs": 35,
+      "honor": 600,
+      "fixedRunes": [
+        {
+          "runeId": 28,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": "高阶里程碑"
+    },
+    "81": {
+      "level": 81,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 20,
+        "maxId": 25,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "82": {
+      "level": 82,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "83": {
+      "level": 83,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "84": {
+      "level": 84,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 20,
+        "maxId": 25,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "85": {
+      "level": 85,
+      "towerStamina": 35,
+      "cowLegs": 35,
+      "honor": 600,
+      "fixedRunes": [
+        {
+          "runeId": 29,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": "高阶里程碑"
+    },
+    "86": {
+      "level": 86,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "87": {
+      "level": 87,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 20,
+        "maxId": 25,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "88": {
+      "level": 88,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "89": {
+      "level": 89,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "90": {
+      "level": 90,
+      "towerStamina": 35,
+      "cowLegs": 35,
+      "honor": 1500,
+      "fixedRunes": [
+        {
+          "runeId": 30,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 2
+      },
+      "note": "解锁第 7 炼卡槽 · 暗金荣耀边框"
+    },
+    "91": {
+      "level": 91,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "92": {
+      "level": 92,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "93": {
+      "level": 93,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 20,
+        "maxId": 25,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "94": {
+      "level": 94,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "95": {
+      "level": 95,
+      "towerStamina": 35,
+      "cowLegs": 35,
+      "honor": 600,
+      "fixedRunes": [
+        {
+          "runeId": 31,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 2
+      },
+      "note": "冲刺满级里程碑"
+    },
+    "96": {
+      "level": 96,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 20,
+        "maxId": 25,
+        "count": 1
+      },
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "97": {
+      "level": 97,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [],
+      "randomRunes": {
+        "minId": 18,
+        "maxId": 23,
+        "count": 2
+      },
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 1
+      },
+      "note": ""
+    },
+    "98": {
+      "level": 98,
+      "towerStamina": 15,
+      "cowLegs": 15,
+      "honor": 180,
+      "fixedRunes": [
+        {
+          "runeId": 32,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "exceptional",
+        "count": 2
+      },
+      "note": ""
+    },
+    "99": {
+      "level": 99,
+      "towerStamina": 40,
+      "cowLegs": 40,
+      "honor": 5000,
+      "fixedRunes": [
+        {
+          "runeId": 33,
+          "count": 1
+        },
+        {
+          "runeId": 30,
+          "count": 1
+        },
+        {
+          "runeId": 31,
+          "count": 1
+        }
+      ],
+      "randomRunes": null,
+      "randomSets": {
+        "tier": "elite_class",
+        "count": 3
+      },
+      "note": "满级传奇 · 白金勋章"
+    }
+  }
+}
