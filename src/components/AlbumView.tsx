@@ -240,9 +240,11 @@ export const AlbumView: React.FC<Props> = ({
               return (
                 <div
                   key={rw.id}
-                  className={`mcard rw rw-wide clickable-card ${rec ? '' : 'low-stock'} ${
-                    displayInst?.isPerfect ? 'perfect-glow' : ''
-                  } ${whCount > 0 ? 'can-register' : ''}`}
+                  className={`mcard rw rw-wide clickable-card ${
+                    rec ? 'rw-registered' : 'rw-unregistered'
+                  } ${displayInst?.isPerfect ? 'perfect-glow' : ''} ${
+                    whCount > 0 ? 'can-register' : ''
+                  }`}
                   onClick={() => {
                     setActiveRwId(rw.id);
                     setSwapTargetAlbumUid(null);

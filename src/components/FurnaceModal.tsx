@@ -740,7 +740,12 @@ export const FurnaceModal: React.FC<Props> = ({
                   const albumCnt = state.runewordAlbum[rw.id]?.count ?? 0;
 
                   return (
-                    <div key={rw.id} className={`mcard rw rw-wide ${canMake ? 'ready' : 'low-stock'}`}>
+                    <div
+                      key={rw.id}
+                      className={`mcard rw rw-wide ${
+                        albumCnt > 0 ? 'rw-registered' : 'rw-unregistered'
+                      } ${canMake ? 'ready' : ''}`}
+                    >
                       <div className="mcard-top">
                         <span>{albumCnt === 0 ? '★ 未入册' : `入册 ${albumCnt} 次`}</span>
                         <span>{hrs}h</span>

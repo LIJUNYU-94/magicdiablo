@@ -1911,3 +1911,70 @@ button {
   from { opacity: 0; transform: translate(-50%, -12px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* ===== ALBUM TAB PULSE & RUNEWORD REGISTERED/UNREGISTERED BORDER DISTINCTION ===== */
+.main-tab {
+  position: relative;
+}
+
+.main-tab.tab-new-pulse {
+  border-color: #ffd700;
+  color: #fff3c4;
+  animation: tabNewPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tabNewPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.85), inset 0 0 10px rgba(255, 215, 0, 0.25);
+  }
+}
+
+.tab-new-dot {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: linear-gradient(180deg, #ff4d2e, #b81d0a);
+  border: 1px solid #ffe599;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 0 5px;
+  border-radius: 8px;
+  line-height: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Unregistered Runeword: muted dark slate/ash border */
+.mcard.rw.rw-unregistered {
+  border: 1.5px dashed #524b46;
+  background: linear-gradient(180deg, #191615 0%, #0e0c0b 100%);
+  opacity: 0.76;
+}
+
+.mcard.rw.rw-unregistered .mcard-top {
+  color: #968b7e;
+}
+
+/* Registered Runeword: vibrant emerald-gold illuminated border */
+.mcard.rw.rw-registered {
+  border: 2px solid #35c458;
+  background: linear-gradient(180deg, #16291a 0%, #0c160e 100%);
+  box-shadow: 0 0 14px rgba(53, 196, 88, 0.24);
+  opacity: 1;
+}
+
+.mcard.rw.rw-registered .mcard-top {
+  background: rgba(16, 56, 24, 0.75);
+  color: #8fff9e;
+}
+
+/* Ready to craft / register highlight stays prominent */
+.mcard.rw.rw-unregistered.ready,
+.mcard.rw.rw-unregistered.can-register {
+  opacity: 1;
+  border: 2px solid #f0b942;
+  box-shadow: 0 0 16px rgba(240, 185, 66, 0.35);
+}

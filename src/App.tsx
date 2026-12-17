@@ -454,6 +454,14 @@ export const App: React.FC = () => {
     RUNES.filter((r) => (state.runes[r.id] ?? 0) > 0).length +
     state.runewords.length;
 
+  const hasNewRegisterable = useMemo(() => {
+    const newSetReady = Object.entries(state.completeSets).some(
+      ([setId, qty]) => qty > 0 && !state.setAlbum[setId]
+    );
+    if (newSetReady) return true;
+    return state.runewords.some((rw) => !state.runewordAlbum[rw.runewordId]);
+  }, [state.completeSets, state.setAlbum, state.runewords, state.runewordAlbum]);
+
   const unifiedSlots = state.furnaceSlots ?? [null, null, null];
 
   return (
@@ -486,10 +494,13 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
-              className={`main-tab ${activeTab === 'album' ? 'active' : ''}`}
+              className={`main-tab ${activeTab === 'album' ? 'active' : ''} ${
+                hasNewRegisterable ? 'tab-new-pulse' : ''
+              }`}
               onClick={() => setActiveTab('album')}
             >
               图鉴 ({Object.keys(state.setAlbum).length}/{SETS.length})
+              {hasNewRegisterable && <span className="tab-new-dot">新</span>}
             </button>
           </nav>
         </div>
