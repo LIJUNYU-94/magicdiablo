@@ -95,10 +95,22 @@ export const FurnaceModal: React.FC<Props> = ({
     );
   }, [currentSet, focusedPieceId, state]);
 
-  const setsInTier = useMemo(
-    () => SETS.filter((s) => s.tier === setTierFilter),
-    [setTierFilter]
-  );
+  const setsInTier = useMemo(() => {
+    return SETS.filter((s) => s.tier === setTierFilter).sort((a, b) => {
+      const aUnreg = (state.setAlbum[a.id]?.count ?? 0) === 0 ? 0 : 1;
+      const bUnreg = (state.setAlbum[b.id]?.count ?? 0) === 0 ? 0 : 1;
+      if (aUnreg !== bUnreg) return aUnreg - bUnreg;
+      const aAny =
+        canCraftCompleteSet(state, a.id) || a.items.some((it) => canCraftSetItem(state, it.id))
+          ? 0
+          : 1;
+      const bAny =
+        canCraftCompleteSet(state, b.id) || b.items.some((it) => canCraftSetItem(state, it.id))
+          ? 0
+          : 1;
+      return aAny - bAny;
+    });
+  }, [setTierFilter, state]);
 
   const filteredRunewords = useMemo(() => {
     const q = rwSearch.trim().toLowerCase();
@@ -425,6 +437,8 @@ export const FurnaceModal: React.FC<Props> = ({
                 <div className="album-set-grid">
                   {setsInTier.map((s) => {
                     const ownedCount = s.items.filter((it) => (state.setItems[it.id] ?? 0) >= 1).length;
+                    const albumCnt = state.setAlbum[s.id]?.count ?? 0;
+                    const completeOwned = state.completeSets[s.id] ?? 0;
                     const anyCraftable =
                       canCraftCompleteSet(state, s.id) ||
                       s.items.some((it) => canCraftSetItem(state, it.id));
@@ -444,7 +458,7 @@ export const FurnaceModal: React.FC<Props> = ({
                             {anyCraftable ? '✨ 有可合成项' : `${s.items.length} 件套`}
                           </span>
                           <span>
-                            库存 {ownedCount}/{s.items.length}
+                            散件 {ownedCount}/{s.items.length}
                           </span>
                         </div>
                         <div
@@ -467,7 +481,14 @@ export const FurnaceModal: React.FC<Props> = ({
                           <div style={{ fontSize: 13, fontWeight: 700, color: '#7eff7e' }}>
                             {s.nameZh}
                           </div>
-                          <div style={{ fontSize: 10, color: '#9e8d74' }}>{s.nameEn}</div>
+                          <div style={{ display: 'flex', justifyContent: 'center', gap: 5, flexWrap: 'wrap', marginTop: 4 }}>
+                            <span className={`status-mini-tag ${albumCnt === 0 ? 'new-tag' : 'album-tag'}`}>
+                              {albumCnt === 0 ? '★ 未入册' : `已入册 ${albumCnt} 次`}
+                            </span>
+                            {completeOwned > 0 && (
+                              <span className="status-mini-tag">整套卡 ×{completeOwned}</span>
+                            )}
+                          </div>
                         </div>
                       </button>
                     );
@@ -519,8 +540,19 @@ export const FurnaceModal: React.FC<Props> = ({
                       <div className="mcard-name" style={{ fontSize: 13.5, color: '#7eff7e' }}>
                         {currentSet.nameZh}
                       </div>
-                      <div style={{ fontSize: 10, color: '#b49b76', marginTop: 2 }}>
-                        仓库整套卡：{state.completeSets[currentSet.id] ?? 0} 套
+                      <div style={{ display: 'flex', justifyContent: 'center', gap: 5, flexWrap: 'wrap', marginTop: 4 }}>
+                        <span className="status-mini-tag">
+                          整套卡 ×{state.completeSets[currentSet.id] ?? 0}
+                        </span>
+                        <span
+                          className={`status-mini-tag ${
+                            (state.setAlbum[currentSet.id]?.count ?? 0) === 0 ? 'new-tag' : 'album-tag'
+                          }`}
+                        >
+                          {(state.setAlbum[currentSet.id]?.count ?? 0) === 0
+                            ? '★ 未入册'
+                            : `已入册 ${state.setAlbum[currentSet.id]?.count} 次`}
+                        </span>
                       </div>
                       {canCraftCompleteSet(state, currentSet.id) && (
                         <button
