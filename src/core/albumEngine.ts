@@ -1,5 +1,5 @@
 import { BALANCE, RUNEWORD_BY_ID, SET_BY_ID } from './dataLoader';
-import { appendLog } from './timeEngine';
+import { appendLog, getRunewordTierHoursKey } from './timeEngine';
 import type { GameState } from './types';
 
 export function getSetAlbumXp(setId: string): number {
@@ -24,9 +24,9 @@ export function getSetAlbumXp(setId: string): number {
 export function getRunewordAlbumXp(runewordId: string): number {
   const def = RUNEWORD_BY_ID[runewordId];
   if (!def) return 600;
-  const hrs = String(Math.round(def.craftTimeSeconds / 3600));
+  const tierKey = getRunewordTierHoursKey(def.runeIds);
   const map = BALANCE.xpRewards.albumRegister.runewordByHours as Record<string, number>;
-  return map[hrs] ?? 1800;
+  return map[tierKey] ?? 1800;
 }
 
 export function canRegisterCompleteSet(state: GameState, setId: string): boolean {

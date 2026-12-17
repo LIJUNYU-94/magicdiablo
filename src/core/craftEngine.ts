@@ -11,7 +11,7 @@ import {
   SETS,
 } from './dataLoader';
 import { getLevelInfo } from './leveling';
-import { appendLog, rollRunewordInstance, settleState } from './timeEngine';
+import { appendLog, formatCraftDuration, rollRunewordInstance, settleState } from './timeEngine';
 import type {
   FurnaceTask,
   GameState,
@@ -132,7 +132,7 @@ export function craftRuneUpgrade(
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡槽：${def.nameZh} ×${def.upgradeCount} → ${targetRune.nameZh} (${Math.round((def.upgradeTimeSeconds ?? 300) / 60)}分钟)`,
+    `投入炼卡槽：${def.nameZh} ×${def.upgradeCount} → ${targetRune.nameZh} (${formatCraftDuration(def.upgradeTimeSeconds ?? 300)})`,
     'orange',
     nowMs
   );
@@ -198,7 +198,7 @@ export function craftSetItem(
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡槽：开始炼制绿装【${def.nameZh}】(${Math.round((def.craftTimeSeconds ?? 7200) / 3600)}小时)`,
+    `投入炼卡槽：开始炼制绿装【${def.nameZh}】(${formatCraftDuration(def.craftTimeSeconds ?? 900)})`,
     'green',
     nowMs
   );
@@ -248,7 +248,7 @@ export function craftCompleteSet(
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡槽：合成整套入册卡【${def.nameZh}】(${Math.round(def.completeCraftTimeSeconds / 3600)}小时)`,
+    `投入炼卡槽：合成整套入册卡【${def.nameZh}】(${formatCraftDuration(def.completeCraftTimeSeconds)})`,
     'gold',
     nowMs
   );
@@ -301,7 +301,7 @@ export function craftRuneword(
   next.logs = appendLog(
     next,
     'craft',
-    `投入炼卡槽：制作符文之语【${def.nameZh}】(${Math.round(def.craftTimeSeconds / 3600)}小时)`,
+    `投入炼卡槽：制作符文之语【${def.nameZh}】(${formatCraftDuration(def.craftTimeSeconds)})`,
     'gold',
     nowMs
   );
@@ -375,7 +375,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         label: `★ ${s.nameZh}（完整套装）`,
         subLabel: '整套入册卡',
         icon: s.items[0].icon,
-        timeText: `${Math.round(s.completeCraftTimeSeconds / 3600)}小时`,
+        timeText: formatCraftDuration(s.completeCraftTimeSeconds),
         canCraft: hasSlot,
         ...getTargetStatus(state, 'set_complete', s.id),
         ingredients: s.items.map((it) => ({
@@ -398,7 +398,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         label: it.nameZh,
         subLabel: `${parent.nameZh} · ${it.slot}`,
         icon: it.icon,
-        timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
+        timeText: formatCraftDuration(it.craftTimeSeconds ?? 900),
         canCraft: hasSlot,
         ...getTargetStatus(state, 'set_item', it.id),
         ingredients: it.recipe.map((ing) => ({
@@ -421,7 +421,7 @@ export function getAllCraftableNow(state: GameState): CraftableEntry[] {
         label: `${rw.nameZh} (${rw.nameEn})`,
         subLabel: rw.runes.join(' + '),
         icon: rw.icon,
-        timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
+        timeText: formatCraftDuration(rw.craftTimeSeconds),
         canCraft: hasSlot,
         ...getTargetStatus(state, 'runeword', rw.id),
         ingredients: Object.entries(needed).map(([rid, cnt]) => {
@@ -471,7 +471,7 @@ export function getAllRecipesUsingItem(
         label: `★ ${parent.nameZh}（完整套装）`,
         subLabel: '整套合成 → 图鉴入册',
         icon: parent.items[0].icon,
-        timeText: `${Math.round(parent.completeCraftTimeSeconds / 3600)}小时`,
+        timeText: formatCraftDuration(parent.completeCraftTimeSeconds),
         canCraft: canCraftCompleteSet(state, parent.id),
         ...getTargetStatus(state, 'set_complete', parent.id),
         ingredients: parent.items.map((it) => ({
@@ -491,7 +491,7 @@ export function getAllRecipesUsingItem(
           label: it.nameZh,
           subLabel: `${p.nameZh} · ${it.slot}`,
           icon: it.icon,
-          timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
+          timeText: formatCraftDuration(it.craftTimeSeconds ?? 900),
           canCraft: canCraftSetItem(state, it.id),
           ...getTargetStatus(state, 'set_item', it.id),
           ingredients: it.recipe.map((ing) => ({
@@ -514,7 +514,7 @@ export function getAllRecipesUsingItem(
         label: `升级为 ${nextR.nameZh} (#${nextR.id})`,
         subLabel: `${r.nameZh} ×${r.upgradeCount}`,
         icon: nextR.icon,
-        timeText: r.requiresFurnace ? `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)}分钟` : '⚡ 瞬间完成',
+        timeText: r.requiresFurnace ? formatCraftDuration(r.upgradeTimeSeconds ?? 300) : '⚡ 瞬间完成',
         canCraft: canUpgradeRune(state, rid),
         ...getTargetStatus(state, 'rune_upgrade', String(rid)),
         ingredients: [
@@ -531,7 +531,7 @@ export function getAllRecipesUsingItem(
           label: `${rw.nameZh} (${rw.nameEn})`,
           subLabel: rw.runes.join(' + '),
           icon: rw.icon,
-          timeText: `${Math.round(rw.craftTimeSeconds / 3600)}小时`,
+          timeText: formatCraftDuration(rw.craftTimeSeconds),
           canCraft: canCraftRuneword(state, rw.id),
           ...getTargetStatus(state, 'runeword', rw.id),
           ingredients: Object.entries(needed).map(([k, cnt]) => {
@@ -551,7 +551,7 @@ export function getAllRecipesUsingItem(
           label: it.nameZh,
           subLabel: `${p.nameZh} · ${it.slot}`,
           icon: it.icon,
-          timeText: `${Math.round((it.craftTimeSeconds ?? 7200) / 3600)}小时`,
+          timeText: formatCraftDuration(it.craftTimeSeconds ?? 900),
           canCraft: canCraftSetItem(state, it.id),
           ...getTargetStatus(state, 'set_item', it.id),
           ingredients: it.recipe.map((ing) => ({

@@ -119,8 +119,8 @@
       "upgradeTo": 11,
       "upgradeCount": 3,
       "originalGemTier": "chipped",
-      "upgradeTimeSeconds": 300,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_10_thul.png"
     },
     {
@@ -131,8 +131,8 @@
       "upgradeTo": 12,
       "upgradeCount": 3,
       "originalGemTier": "chipped",
-      "upgradeTimeSeconds": 300,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_11_amn.png"
     },
     {
@@ -143,8 +143,8 @@
       "upgradeTo": 13,
       "upgradeCount": 3,
       "originalGemTier": "chipped",
-      "upgradeTimeSeconds": 300,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_12_sol.png"
     },
     {
@@ -155,8 +155,8 @@
       "upgradeTo": 14,
       "upgradeCount": 3,
       "originalGemTier": "chipped",
-      "upgradeTimeSeconds": 300,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_13_shael.png"
     },
     {
@@ -167,8 +167,8 @@
       "upgradeTo": 15,
       "upgradeCount": 3,
       "originalGemTier": "chipped",
-      "upgradeTimeSeconds": 300,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_14_dol.png"
     },
     {
@@ -179,8 +179,8 @@
       "upgradeTo": 16,
       "upgradeCount": 3,
       "originalGemTier": "chipped",
-      "upgradeTimeSeconds": 300,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_15_hel.png"
     },
     {
@@ -191,8 +191,8 @@
       "upgradeTo": 17,
       "upgradeCount": 3,
       "originalGemTier": "flawed",
-      "upgradeTimeSeconds": 600,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_16_io.png"
     },
     {
@@ -203,8 +203,8 @@
       "upgradeTo": 18,
       "upgradeCount": 3,
       "originalGemTier": "flawed",
-      "upgradeTimeSeconds": 600,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_17_lum.png"
     },
     {
@@ -215,8 +215,8 @@
       "upgradeTo": 19,
       "upgradeCount": 3,
       "originalGemTier": "flawed",
-      "upgradeTimeSeconds": 600,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_18_ko.png"
     },
     {
@@ -227,8 +227,8 @@
       "upgradeTo": 20,
       "upgradeCount": 3,
       "originalGemTier": "flawed",
-      "upgradeTimeSeconds": 600,
-      "requiresFurnace": true,
+      "upgradeTimeSeconds": 0,
+      "requiresFurnace": false,
       "icon": "assets/icons/runes/rune_19_fal.png"
     },
     {
@@ -239,7 +239,7 @@
       "upgradeTo": 21,
       "upgradeCount": 3,
       "originalGemTier": "flawed",
-      "upgradeTimeSeconds": 600,
+      "upgradeTimeSeconds": 300,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_20_lem.png"
     },
@@ -251,7 +251,7 @@
       "upgradeTo": 22,
       "upgradeCount": 2,
       "originalGemTier": "flawed",
-      "upgradeTimeSeconds": 600,
+      "upgradeTimeSeconds": 300,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_21_pul.png"
     },
@@ -263,7 +263,7 @@
       "upgradeTo": 23,
       "upgradeCount": 2,
       "originalGemTier": "normal",
-      "upgradeTimeSeconds": 1200,
+      "upgradeTimeSeconds": 600,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_22_um.png"
     },
@@ -275,7 +275,7 @@
       "upgradeTo": 24,
       "upgradeCount": 2,
       "originalGemTier": "normal",
-      "upgradeTimeSeconds": 1200,
+      "upgradeTimeSeconds": 600,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_23_mal.png"
     },
@@ -287,7 +287,7 @@
       "upgradeTo": 25,
       "upgradeCount": 2,
       "originalGemTier": "normal",
-      "upgradeTimeSeconds": 1200,
+      "upgradeTimeSeconds": 600,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_24_ist.png"
     },
@@ -299,7 +299,7 @@
       "upgradeTo": 26,
       "upgradeCount": 2,
       "originalGemTier": "normal",
-      "upgradeTimeSeconds": 1200,
+      "upgradeTimeSeconds": 600,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_25_gul.png"
     },
@@ -311,7 +311,7 @@
       "upgradeTo": 27,
       "upgradeCount": 2,
       "originalGemTier": "normal",
-      "upgradeTimeSeconds": 1200,
+      "upgradeTimeSeconds": 600,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_26_vex.png"
     },
@@ -323,7 +323,7 @@
       "upgradeTo": 28,
       "upgradeCount": 2,
       "originalGemTier": "normal",
-      "upgradeTimeSeconds": 1200,
+      "upgradeTimeSeconds": 600,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_27_ohm.png"
     },
@@ -335,7 +335,7 @@
       "upgradeTo": 29,
       "upgradeCount": 2,
       "originalGemTier": "flawless",
-      "upgradeTimeSeconds": 1800,
+      "upgradeTimeSeconds": 1200,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_28_lo.png"
     },
@@ -347,7 +347,7 @@
       "upgradeTo": 30,
       "upgradeCount": 2,
       "originalGemTier": "flawless",
-      "upgradeTimeSeconds": 1800,
+      "upgradeTimeSeconds": 1200,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_29_sur.png"
     },
@@ -359,7 +359,7 @@
       "upgradeTo": 31,
       "upgradeCount": 2,
       "originalGemTier": "flawless",
-      "upgradeTimeSeconds": 1800,
+      "upgradeTimeSeconds": 1200,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_30_ber.png"
     },
@@ -371,7 +371,7 @@
       "upgradeTo": 32,
       "upgradeCount": 2,
       "originalGemTier": "flawless",
-      "upgradeTimeSeconds": 1800,
+      "upgradeTimeSeconds": 1200,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_31_jah.png"
     },
@@ -383,7 +383,7 @@
       "upgradeTo": 33,
       "upgradeCount": 2,
       "originalGemTier": "flawless",
-      "upgradeTimeSeconds": 1800,
+      "upgradeTimeSeconds": 1200,
       "requiresFurnace": true,
       "icon": "assets/icons/runes/rune_32_cham.png"
     },

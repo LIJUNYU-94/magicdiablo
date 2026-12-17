@@ -364,7 +364,7 @@ export function claimFurnaceSlot(
     const inst = rollRunewordInstance(task.targetId, nowMs);
     next.runewords = [inst, ...next.runewords];
     const def = RUNEWORD_BY_ID[task.targetId];
-    const hoursKey = String(Math.round(def.craftTimeSeconds / 3600)) as keyof typeof BALANCE.xpRewards.craftComplete.runewordByHours;
+    const hoursKey = getRunewordTierHoursKey(def.runeIds);
     const xpGain = BALANCE.xpRewards.craftComplete.runewordByHours[hoursKey] ?? 100;
     next.xp += xpGain;
     const varTxt = inst.variantLabel ? `·${inst.variantLabel}` : '';
@@ -415,6 +415,7 @@ export function createInitialState(nowMs = Date.now()): GameState {
     timedCycleKey: timedKey,
     completedTimedOrderIds: [],
     muted: false,
+    tutorialSeen: false,
     lastSettledAt: nowMs,
     logs: [
       {
@@ -434,4 +435,29 @@ export function formatDuration(ms: number): string {
   const m = Math.floor((totalSec % 3600) / 60);
   const s = totalSec % 60;
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+export function formatCraftDuration(seconds: number): string {
+  if (seconds <= 0) return '瞬间';
+  if (seconds < 60) return `${seconds}秒`;
+  if (seconds < 3600) {
+    const mins = Math.floor(seconds / 60);
+    const remSec = seconds % 60;
+    return remSec > 0 ? `${mins}分${remSec}秒` : `${mins}分钟`;
+  }
+  const hrs = Math.floor(seconds / 3600);
+  const remMin = Math.round((seconds % 3600) / 60);
+  return remMin > 0 ? `${hrs}小时${remMin}分` : `${hrs}小时`;
+}
+
+/** Map runeword highest rune id to original XP tier key ('1'|'3'|'6'|'12'|'24') so XP stays stable */
+export function getRunewordTierHoursKey(
+  runeIds: number[]
+): keyof typeof BALANCE.xpRewards.craftComplete.runewordByHours {
+  const mx = Math.max(...runeIds);
+  if (mx <= 12) return '1';
+  if (mx <= 19) return '3';
+  if (mx <= 25) return '6';
+  if (mx <= 29) return '12';
+  return '24';
 }

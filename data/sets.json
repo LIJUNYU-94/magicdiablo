@@ -57,7 +57,7 @@
           "icon": "assets/icons/sets/angelic_wings.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "arcannas_tricks",
@@ -108,7 +108,7 @@
           "icon": "assets/icons/sets/arcannas_sign.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "arctic_gear",
@@ -159,7 +159,7 @@
           "icon": "assets/icons/sets/arctic_mitts.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "banes_garments",
@@ -200,7 +200,7 @@
           "icon": "assets/icons/sets/banes_authority.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "berserkers_arsenal",
@@ -241,7 +241,7 @@
           "icon": "assets/icons/sets/berserkers_headgear.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "cathans_traps",
@@ -302,7 +302,7 @@
           "icon": "assets/icons/sets/cathans_visage.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "civerbs_vestments",
@@ -343,7 +343,7 @@
           "icon": "assets/icons/sets/civerbs_ward.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "cleglaws_brace",
@@ -384,7 +384,7 @@
           "icon": "assets/icons/sets/cleglaws_tooth.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "deaths_disguise",
@@ -425,7 +425,7 @@
           "icon": "assets/icons/sets/deaths_touch.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "hsarus_defense",
@@ -466,7 +466,7 @@
           "icon": "assets/icons/sets/hsarus_iron_stay.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "infernal_tools",
@@ -507,7 +507,7 @@
           "icon": "assets/icons/sets/infernal_torch.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "irathas_finery",
@@ -558,7 +558,7 @@
           "icon": "assets/icons/sets/irathas_cuff.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "isenharts_armory",
@@ -609,7 +609,7 @@
           "icon": "assets/icons/sets/isenharts_parry.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "milabregas_regalia",
@@ -660,7 +660,7 @@
           "icon": "assets/icons/sets/milabregas_rod.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "sigons_complete_steel",
@@ -731,7 +731,7 @@
           "icon": "assets/icons/sets/sigons_wrap.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "tancreds_battlegear",
@@ -792,7 +792,7 @@
           "icon": "assets/icons/sets/tancreds_weird.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "vidalas_rig",
@@ -843,7 +843,7 @@
           "icon": "assets/icons/sets/vidalas_snare.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 7200
+      "completeCraftTimeSeconds": 3600
     },
     {
       "id": "bul_kathos_children",
@@ -875,7 +875,7 @@
           "icon": "assets/icons/sets/bul_kathos_tribal_guardian.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "cow_kings_leathers",
@@ -917,7 +917,7 @@
           "icon": "assets/icons/sets/cow_kings_horns.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "heavens_brethren",
@@ -933,7 +933,7 @@
           "nameZh": "檀君的教诲",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -954,7 +954,7 @@
           "nameZh": "解慕漱的坚定",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -975,7 +975,7 @@
           "nameZh": "温达尔的全能",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -996,7 +996,7 @@
           "nameZh": "太白的荣耀",
           "slot": "Shield",
           "craftable": true,
-          "craftTimeSeconds": 14400,
+          "craftTimeSeconds": 1200,
           "recipe": [
             {
               "type": "set_item",
@@ -1017,7 +1017,7 @@
           "icon": "assets/icons/sets/taebaeks_glory.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "hwanins_majesty",
@@ -1033,7 +1033,7 @@
           "nameZh": "桓因的祝福",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1054,7 +1054,7 @@
           "nameZh": "桓因的正义",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1075,7 +1075,7 @@
           "nameZh": "桓因的庇护",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1096,7 +1096,7 @@
           "nameZh": "桓因的光辉",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1112,7 +1112,7 @@
           "icon": "assets/icons/sets/hwanins_splendor.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "najs_ancient_vestige",
@@ -1128,7 +1128,7 @@
           "nameZh": "娜吉的头环",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1149,7 +1149,7 @@
           "nameZh": "娜吉的轻铠甲",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 14400,
+          "craftTimeSeconds": 1200,
           "recipe": [
             {
               "type": "set_item",
@@ -1175,7 +1175,7 @@
           "nameZh": "娜吉的解密杖",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 14400,
+          "craftTimeSeconds": 1200,
           "recipe": [
             {
               "type": "set_item",
@@ -1196,7 +1196,7 @@
           "icon": "assets/icons/sets/najs_puzzler.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "orphans_call",
@@ -1212,7 +1212,7 @@
           "nameZh": "吉永之脸",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 14400,
+          "craftTimeSeconds": 1200,
           "recipe": [
             {
               "type": "set_item",
@@ -1238,7 +1238,7 @@
           "nameZh": "马格纳斯之皮",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1259,7 +1259,7 @@
           "nameZh": "惠斯坦的防卫",
           "slot": "Shield",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1280,7 +1280,7 @@
           "nameZh": "威廉的自尊",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1296,7 +1296,7 @@
           "icon": "assets/icons/sets/wilhelms_pride.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "sanders_folly",
@@ -1312,7 +1312,7 @@
           "nameZh": "山德的典范",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1333,7 +1333,7 @@
           "nameZh": "山德的碎石",
           "slot": "Boots",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1354,7 +1354,7 @@
           "nameZh": "山德的迷信",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1375,7 +1375,7 @@
           "nameZh": "山德的禁忌",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1391,7 +1391,7 @@
           "icon": "assets/icons/sets/sanders_taboo.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "sazabis_grand_tribute",
@@ -1407,7 +1407,7 @@
           "nameZh": "沙撒璧的钴蓝救赎者",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 14400,
+          "craftTimeSeconds": 1200,
           "recipe": [
             {
               "type": "set_item",
@@ -1433,7 +1433,7 @@
           "nameZh": "沙撒璧的鬼魂释放者",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1454,7 +1454,7 @@
           "nameZh": "沙撒璧的精神之鞘",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1470,7 +1470,7 @@
           "icon": "assets/icons/sets/sazabis_mental_sheath.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "the_disciple",
@@ -1486,7 +1486,7 @@
           "nameZh": "信条",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1507,7 +1507,7 @@
           "nameZh": "黑暗信徒",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1528,7 +1528,7 @@
           "nameZh": "安置之手",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 10800,
+          "craftTimeSeconds": 900,
           "recipe": [
             {
               "type": "set_item",
@@ -1549,7 +1549,7 @@
           "nameZh": "成年礼",
           "slot": "Boots",
           "craftable": true,
-          "craftTimeSeconds": 7200,
+          "craftTimeSeconds": 600,
           "recipe": [
             {
               "type": "set_item",
@@ -1570,7 +1570,7 @@
           "nameZh": "念珠",
           "slot": "Amulet",
           "craftable": true,
-          "craftTimeSeconds": 14400,
+          "craftTimeSeconds": 1200,
           "recipe": [
             {
               "type": "set_item",
@@ -1591,7 +1591,7 @@
           "icon": "assets/icons/sets/telling_of_beads.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 14400
+      "completeCraftTimeSeconds": 7200
     },
     {
       "id": "aldurs_watchtower",
@@ -1607,7 +1607,7 @@
           "nameZh": "艾尔多的成长",
           "slot": "Boots",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -1633,7 +1633,7 @@
           "nameZh": "艾尔多的欺瞒",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -1659,7 +1659,7 @@
           "nameZh": "艾尔多的律动",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -1685,7 +1685,7 @@
           "nameZh": "艾尔多的冷酷凝视",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -1706,7 +1706,7 @@
           "icon": "assets/icons/sets/aldurs_stony_gaze.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "griswolds_legacy",
@@ -1722,7 +1722,7 @@
           "nameZh": "格瑞斯华尔德之心",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -1748,7 +1748,7 @@
           "nameZh": "格瑞斯华尔德的荣耀",
           "slot": "Shield",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -1774,7 +1774,7 @@
           "nameZh": "格瑞斯华尔德的救赎",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 43200,
+          "craftTimeSeconds": 3600,
           "recipe": [
             {
               "type": "set_item",
@@ -1800,7 +1800,7 @@
           "nameZh": "格瑞斯华尔德的勇气",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -1816,7 +1816,7 @@
           "icon": "assets/icons/sets/griswolds_valor.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "horazons_splendor",
@@ -1832,7 +1832,7 @@
           "nameZh": "霍拉松的面容",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -1858,7 +1858,7 @@
           "nameZh": "霍拉松的统治",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 43200,
+          "craftTimeSeconds": 3600,
           "recipe": [
             {
               "type": "set_item",
@@ -1884,7 +1884,7 @@
           "nameZh": "霍拉松之握",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -1905,7 +1905,7 @@
           "nameZh": "霍拉松的遗产",
           "slot": "Boots",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -1931,7 +1931,7 @@
           "nameZh": "霍拉松的秘典",
           "slot": "Offhand",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -1952,7 +1952,7 @@
           "icon": "assets/icons/sets/horazons_secrets.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "immortal_king",
@@ -1968,7 +1968,7 @@
           "nameZh": "不朽之王的琐事",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -1989,7 +1989,7 @@
           "nameZh": "不朽之王的熔炉",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2010,7 +2010,7 @@
           "nameZh": "不朽之王的支柱",
           "slot": "Boots",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2031,7 +2031,7 @@
           "nameZh": "不朽之王的灵魂牢笼",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 43200,
+          "craftTimeSeconds": 3600,
           "recipe": [
             {
               "type": "set_item",
@@ -2057,7 +2057,7 @@
           "nameZh": "不朽之王的碎魂者",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2083,7 +2083,7 @@
           "nameZh": "不朽之王的意志",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -2099,7 +2099,7 @@
           "icon": "assets/icons/sets/immortal_kings_will.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "mavinas_battle_hymn",
@@ -2115,7 +2115,7 @@
           "nameZh": "马维娜的施法者",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2141,7 +2141,7 @@
           "nameZh": "马维娜的拥抱",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2167,7 +2167,7 @@
           "nameZh": "马维娜的冰冷之握",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2188,7 +2188,7 @@
           "nameZh": "马维娜的信条",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2209,7 +2209,7 @@
           "nameZh": "马维娜的真实之眼",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2230,7 +2230,7 @@
           "icon": "assets/icons/sets/mavinas_true_sight.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "natalyas_odium",
@@ -2246,7 +2246,7 @@
           "nameZh": "娜塔亚的记号",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2272,7 +2272,7 @@
           "nameZh": "娜塔亚的影子",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2298,7 +2298,7 @@
           "nameZh": "娜塔亚的灵魂",
           "slot": "Boots",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2319,7 +2319,7 @@
           "nameZh": "娜塔亚的图腾",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -2335,7 +2335,7 @@
           "icon": "assets/icons/sets/natalyas_totem.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "tal_rashas_wrappings",
@@ -2351,7 +2351,7 @@
           "nameZh": "塔·拉夏的判决",
           "slot": "Amulet",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2377,7 +2377,7 @@
           "nameZh": "塔·拉夏的精细织物",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2398,7 +2398,7 @@
           "nameZh": "塔·拉夏的守护",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 43200,
+          "craftTimeSeconds": 3600,
           "recipe": [
             {
               "type": "set_item",
@@ -2424,7 +2424,7 @@
           "nameZh": "塔·拉夏的赫拉迪克纹章",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -2445,7 +2445,7 @@
           "nameZh": "塔·拉夏的无眼之墙",
           "slot": "Weapon",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2466,7 +2466,7 @@
           "icon": "assets/icons/sets/tal_rashas_lidless_eye.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     },
     {
       "id": "trang_ouls_avatar",
@@ -2482,7 +2482,7 @@
           "nameZh": "塔格奥之爪",
           "slot": "Gloves",
           "craftable": true,
-          "craftTimeSeconds": 21600,
+          "craftTimeSeconds": 1800,
           "recipe": [
             {
               "type": "set_item",
@@ -2503,7 +2503,7 @@
           "nameZh": "塔格奥之束带",
           "slot": "Belt",
           "craftable": true,
-          "craftTimeSeconds": 28800,
+          "craftTimeSeconds": 2400,
           "recipe": [
             {
               "type": "set_item",
@@ -2529,7 +2529,7 @@
           "nameZh": "塔格奥之外装",
           "slot": "Helm",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2555,7 +2555,7 @@
           "nameZh": "塔格奥之鳞",
           "slot": "Armor",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2581,7 +2581,7 @@
           "nameZh": "塔格奥之翼",
           "slot": "Shield",
           "craftable": true,
-          "craftTimeSeconds": 36000,
+          "craftTimeSeconds": 3000,
           "recipe": [
             {
               "type": "set_item",
@@ -2602,7 +2602,7 @@
           "icon": "assets/icons/sets/trang_ouls_wing.jpg"
         }
       ],
-      "completeCraftTimeSeconds": 21600
+      "completeCraftTimeSeconds": 10800
     }
   ]
 }

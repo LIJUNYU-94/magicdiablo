@@ -22,6 +22,7 @@ import {
   hasFreeFurnaceSlot,
   type CraftableEntry,
 } from '../core/craftEngine';
+import { formatCraftDuration } from '../core/timeEngine';
 import type { GameState, RecipeIngredient, SetDef, SetTier } from '../core/types';
 
 type CraftMode = 'craftable' | 'sets' | 'runes' | 'runewords';
@@ -151,14 +152,14 @@ export const FurnaceModal: React.FC<Props> = ({
       const parent = SET_ITEM_PARENT[ing.id];
       const tierClass = parent.tier === 'exceptional' ? 'exc' : 'norm';
       const canCraftThis = canCraftSetItem(state, item.id);
-      const hrs = item.craftTimeSeconds ? Math.round(item.craftTimeSeconds / 3600) : null;
+      const timeLabel = item.craftTimeSeconds ? formatCraftDuration(item.craftTimeSeconds) : null;
 
       return (
         <div key={`${keyPrefix}-${ing.id}`} className="focus-branch-col">
           <div className={`mcard ${tierClass} ${enough ? 'has-stock' : 'low-stock'}`} style={{ width: 112 }}>
             <div className="mcard-top">
               <span className="ellipsis-text">{SLOT_ZH[item.slot] ?? item.slot}</span>
-              {hrs !== null && <span>{hrs}h</span>}
+              {timeLabel !== null && <span>{timeLabel}</span>}
             </div>
             <div className="mcard-art">
               <img src={assetUrl(item.icon)} alt={item.nameZh} />
@@ -180,7 +181,7 @@ export const FurnaceModal: React.FC<Props> = ({
                   style={{ width: '100%' }}
                   onClick={() => onCraftSetItem(item.id)}
                 >
-                  合成 ({hrs}h)
+                  合成 ({timeLabel})
                 </button>
               )}
             </div>
@@ -199,14 +200,14 @@ export const FurnaceModal: React.FC<Props> = ({
     } else {
       const rw = RUNEWORD_BY_ID[ing.id];
       const canCraftRw = canCraftRuneword(state, rw.id);
-      const hrs = Math.round(rw.craftTimeSeconds / 3600);
+      const rwTime = formatCraftDuration(rw.craftTimeSeconds);
       const neededRunes = getRuneCountsNeeded(rw);
       return (
         <div key={`${keyPrefix}-rw-${ing.id}`} className="focus-branch-col">
           <div className={`mcard rw ${enough ? 'has-stock' : 'low-stock'}`} style={{ width: 118 }}>
             <div className="mcard-top">
               <span>符文之语</span>
-              <span>{hrs}h</span>
+              <span>{rwTime}</span>
             </div>
             <div className="mcard-art">
               <img src={assetUrl(rw.icon)} alt={rw.nameZh} />
@@ -240,7 +241,7 @@ export const FurnaceModal: React.FC<Props> = ({
                   style={{ width: '100%' }}
                   onClick={() => onCraftRuneword(rw.id)}
                 >
-                  制作 ({hrs}h)
+                  制作 ({rwTime})
                 </button>
               )}
             </div>
@@ -518,7 +519,7 @@ export const FurnaceModal: React.FC<Props> = ({
                   <div className={`mcard master ${canCraftCompleteSet(state, currentSet.id) ? 'ready' : ''}`}>
                     <div className="mcard-top">
                       <span>★ 完整套装卡</span>
-                      <span>{Math.round(currentSet.completeCraftTimeSeconds / 3600)}h</span>
+                      <span>{formatCraftDuration(currentSet.completeCraftTimeSeconds)}</span>
                     </div>
                     <div
                       className="master-mosaic-mini"
@@ -560,7 +561,7 @@ export const FurnaceModal: React.FC<Props> = ({
                           className="mini-craft-btn master-btn"
                           onClick={() => onCraftCompleteSet(currentSet.id)}
                         >
-                          合成整套 ({Math.round(currentSet.completeCraftTimeSeconds / 3600)}h)
+                          合成整套 ({formatCraftDuration(currentSet.completeCraftTimeSeconds)})
                         </button>
                       )}
                     </div>
@@ -574,8 +575,8 @@ export const FurnaceModal: React.FC<Props> = ({
                   {currentSet.items.map((piece) => {
                     const owned = state.setItems[piece.id] ?? 0;
                     const canCraftPiece = canCraftSetItem(state, piece.id);
-                    const hrs = piece.craftTimeSeconds
-                      ? Math.round(piece.craftTimeSeconds / 3600)
+                    const pieceTime = piece.craftTimeSeconds
+                      ? formatCraftDuration(piece.craftTimeSeconds)
                       : null;
                     const isFocused = focusedPiece?.id === piece.id;
 
@@ -589,7 +590,7 @@ export const FurnaceModal: React.FC<Props> = ({
                       >
                         <div className="mcard-top">
                           <span>{SLOT_ZH[piece.slot] ?? piece.slot}</span>
-                          {hrs !== null && <span>{hrs}h</span>}
+                          {pieceTime !== null && <span>{pieceTime}</span>}
                         </div>
                         <div className="mcard-art elite-art">
                           <img src={assetUrl(piece.icon)} alt={piece.nameZh} />
@@ -609,7 +610,7 @@ export const FurnaceModal: React.FC<Props> = ({
                                 onCraftSetItem(piece.id);
                               }}
                             >
-                              合成 ({hrs}h)
+                              合成 ({pieceTime})
                             </button>
                           )}
                         </div>
@@ -637,7 +638,7 @@ export const FurnaceModal: React.FC<Props> = ({
                           style={{ padding: '6px 16px', fontSize: 12.5, flex: 'none' }}
                           onClick={() => onCraftSetItem(focusedPiece.id)}
                         >
-                          投入炼卡 · {focusedPiece.nameZh} ({Math.round((focusedPiece.craftTimeSeconds ?? 7200) / 3600)}h)
+                          投入炼卡 · {focusedPiece.nameZh} ({formatCraftDuration(focusedPiece.craftTimeSeconds ?? 900)})
                         </button>
                       )}
                     </div>
@@ -671,7 +672,7 @@ export const FurnaceModal: React.FC<Props> = ({
                 const canUp = canUpgradeRune(state, r.id);
                 const timeTxt = !r.requiresFurnace
                   ? '⚡ 瞬间完成'
-                  : `${Math.round((r.upgradeTimeSeconds ?? 300) / 60)} 分钟`;
+                  : formatCraftDuration(r.upgradeTimeSeconds ?? 300);
 
                 return (
                   <div key={r.id} className={`rune-up-card ${canUp ? 'ready' : ''}`}>
@@ -735,7 +736,7 @@ export const FurnaceModal: React.FC<Props> = ({
                 {filteredRunewords.map((rw) => {
                   const canMake = canCraftRuneword(state, rw.id);
                   const needed = getRuneCountsNeeded(rw);
-                  const hrs = Math.round(rw.craftTimeSeconds / 3600);
+                  const rwTime = formatCraftDuration(rw.craftTimeSeconds);
                   const ownedTotal = state.runewords.filter((x) => x.runewordId === rw.id).length;
                   const albumCnt = state.runewordAlbum[rw.id]?.count ?? 0;
 
@@ -748,7 +749,7 @@ export const FurnaceModal: React.FC<Props> = ({
                     >
                       <div className="mcard-top">
                         <span>{albumCnt === 0 ? '★ 未入册' : `入册 ${albumCnt} 次`}</span>
-                        <span>{hrs}h</span>
+                        <span>{rwTime}</span>
                       </div>
                       <div className="mcard-art" style={{ height: 56 }}>
                         <img src={assetUrl(rw.icon)} alt={rw.nameZh} />
@@ -783,7 +784,7 @@ export const FurnaceModal: React.FC<Props> = ({
                             style={{ width: '100%', marginTop: 5 }}
                             onClick={() => onCraftRuneword(rw.id)}
                           >
-                            制作 ({hrs}h)
+                            制作 ({rwTime})
                           </button>
                         )}
                       </div>

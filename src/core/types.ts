@@ -187,6 +187,7 @@ export interface GameState {
   completedTimedOrderIds: string[];
 
   muted: boolean;
+  tutorialSeen?: boolean;
   lastSettledAt: number;
   logs: LogEntry[];
 }

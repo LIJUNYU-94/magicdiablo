@@ -58,6 +58,7 @@ import { ChallengeModal, type ChallengeKind } from './components/ChallengeModal'
 import { DevModeBar } from './components/DevModeBar';
 import { FurnaceModal } from './components/FurnaceModal';
 import { MerchantModal } from './components/MerchantModal';
+import { OnboardingModal } from './components/OnboardingModal';
 import { VisitAlbumModal } from './components/VisitAlbumModal';
 import { WarehouseView } from './components/WarehouseView';
 
@@ -89,6 +90,7 @@ export const App: React.FC = () => {
   };
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [globalMerchants, setGlobalMerchants] = useState<GlobalMerchantsPayload | null>(null);
 
   const effectiveNow = nowMs + timeOffsetMs;
@@ -105,6 +107,9 @@ export const App: React.FC = () => {
         const settled = settleState(res.state, Date.now() + timeOffsetMs);
         setState(settled);
         storage.save(settled);
+        if (settled.tutorialSeen === false || (!settled.tutorialSeen && settled.xp === 0)) {
+          setGuideOpen(true);
+        }
         if (res.role !== session.role) {
           const updated: AuthSession = { ...session, role: res.role };
           setSession(updated);
@@ -241,6 +246,9 @@ export const App: React.FC = () => {
           setSession(newSession);
           setState(settled);
           storage.save(settled);
+          if (settled.tutorialSeen === false || (!settled.tutorialSeen && settled.xp === 0)) {
+            setGuideOpen(true);
+          }
         }}
       />
     );
@@ -630,6 +638,15 @@ export const App: React.FC = () => {
             <img src={assetUrl(ASSETS.resources.honor_badge)} alt="荣誉" />
             荣誉 <strong>{state.honor.toLocaleString()}</strong>
           </div>
+
+          <button
+            type="button"
+            className="pill clickable"
+            onClick={() => setGuideOpen(true)}
+            title="新人指引与玩法说明"
+          >
+            ❓ 指南
+          </button>
 
           <button
             type="button"
@@ -1050,6 +1067,18 @@ export const App: React.FC = () => {
 
       {/* VISIT OTHER PLAYERS' ALBUMS MODAL */}
       {visitModalOpen && <VisitAlbumModal onClose={() => setVisitModalOpen(false)} />}
+
+      {/* NEW PLAYER ONBOARDING GUIDE */}
+      {guideOpen && (
+        <OnboardingModal
+          onClose={() => {
+            setGuideOpen(false);
+            if (!state.tutorialSeen) {
+              commitState({ ...state, tutorialSeen: true });
+            }
+          }}
+        />
+      )}
 
       {/* TOP TOAST NOTIFICATION (ABOVE ALL MODALS!) */}
       {toast && (

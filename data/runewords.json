@@ -26,7 +26,7 @@
         9,
         7
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 45,
       "variables": [],
       "icon": "assets/icons/slots/slot_shield.png"
     },
@@ -45,7 +45,7 @@
         16,
         4
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [],
       "icon": "assets/icons/weapons/flail.jpg"
     },
@@ -64,7 +64,7 @@
         25,
         5
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [],
       "icon": "assets/icons/weapons/claw.jpg"
     },
@@ -85,7 +85,7 @@
         9,
         7
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 45,
       "variables": [],
       "icon": "assets/icons/weapons/scepter.jpg"
     },
@@ -108,7 +108,7 @@
         3,
         12
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 60,
       "variables": [],
       "icon": "assets/icons/weapons/scepter.jpg"
     },
@@ -127,7 +127,7 @@
         8,
         10
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 55,
       "variables": [],
       "icon": "assets/icons/weapons/scepter.jpg"
     },
@@ -144,7 +144,7 @@
         3,
         8
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 24,
       "variables": [],
       "icon": "assets/icons/weapons/staff.jpg"
     },
@@ -163,7 +163,7 @@
         17,
         19
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 720,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -180,7 +180,7 @@
         9,
         12
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 60,
       "variables": [],
       "icon": "assets/icons/slots/slot_helm.png"
     },
@@ -199,7 +199,7 @@
         1,
         5
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 18,
       "variables": [],
       "icon": "assets/icons/weapons/axe.jpg"
     },
@@ -218,7 +218,7 @@
         18,
         4
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 720,
       "variables": [],
       "icon": "assets/icons/weapons/bow.jpg"
     },
@@ -239,7 +239,7 @@
         12,
         5
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [],
       "icon": "assets/icons/weapons/staff.jpg"
     },
@@ -256,7 +256,7 @@
         4,
         3
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 12,
       "variables": [],
       "icon": "assets/icons/slots/slot_helm.png"
     },
@@ -275,7 +275,7 @@
         12,
         6
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 60,
       "variables": [],
       "icon": "assets/icons/slots/slot_helm.png"
     },
@@ -292,7 +292,7 @@
         13,
         5
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 180,
       "variables": [],
       "icon": "assets/icons/slots/slot_shield.png"
     },
@@ -317,7 +317,7 @@
         3,
         26
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [],
       "icon": "assets/icons/slots/slot_weapon.png"
     },
@@ -334,7 +334,7 @@
         4,
         17
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -351,7 +351,7 @@
         7,
         5
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 21,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -368,7 +368,7 @@
         3,
         1
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 9,
       "variables": [],
       "icon": "assets/icons/weapons/axe.jpg"
     },
@@ -385,7 +385,7 @@
         11,
         3
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 55,
       "variables": [],
       "icon": "assets/icons/weapons/flail.jpg"
     },
@@ -404,7 +404,7 @@
         14,
         23
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [],
       "icon": "assets/icons/weapons/axe.jpg"
     },
@@ -423,7 +423,7 @@
         18,
         3
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -440,7 +440,7 @@
         14,
         16
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [],
       "icon": "assets/icons/weapons/wand.jpg"
     },
@@ -457,7 +457,7 @@
         9,
         5
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 45,
       "variables": [],
       "icon": "assets/icons/weapons/bow.jpg"
     },
@@ -480,7 +480,7 @@
         23,
         17
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "ed",
@@ -516,7 +516,7 @@
         29,
         5
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "thorns_aura",
@@ -552,7 +552,7 @@
         23,
         25
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "ed",
@@ -592,7 +592,7 @@
         33,
         5
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 43200,
       "variables": [
         {
           "key": "ed",
@@ -630,7 +630,7 @@
         24,
         27
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 14400,
       "variables": [
         {
           "key": "ed",
@@ -680,7 +680,7 @@
         30,
         24
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 21600,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -699,7 +699,7 @@
         27,
         22
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 14400,
       "variables": [
         {
           "key": "ed",
@@ -726,7 +726,7 @@
         22,
         3
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "ed",
@@ -764,7 +764,7 @@
         9,
         25
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "ed",
@@ -791,7 +791,7 @@
         24,
         16
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [],
       "icon": "assets/icons/slots/slot_helm.png"
     },
@@ -814,7 +814,7 @@
         31,
         18
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [],
       "icon": "assets/icons/weapons/polearm.jpg"
     },
@@ -837,7 +837,7 @@
         28,
         32
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "ed",
@@ -871,7 +871,7 @@
         28,
         12
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "all_attr",
@@ -928,7 +928,7 @@
         31,
         21
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "fhr",
@@ -1048,7 +1048,7 @@
         22,
         10
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "ed",
@@ -1082,7 +1082,7 @@
         7,
         11
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 55,
       "variables": [
         {
           "key": "dmg_to_demons",
@@ -1116,7 +1116,7 @@
         6,
         30
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "def",
@@ -1147,7 +1147,7 @@
         12,
         29
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "ed",
@@ -1176,7 +1176,7 @@
         24,
         14
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 14400,
       "variables": [
         {
           "key": "defiance_aura",
@@ -1212,7 +1212,7 @@
         20,
         2
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "fanaticism_aura",
@@ -1248,7 +1248,7 @@
         9,
         31
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "ed",
@@ -1277,7 +1277,7 @@
         14,
         28
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 14400,
       "variables": [
         {
           "key": "all_res",
@@ -1356,7 +1356,7 @@
         22,
         21
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "edef",
@@ -1387,7 +1387,7 @@
         23,
         8
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 14400,
       "variables": [
         {
           "key": "ias",
@@ -1437,7 +1437,7 @@
         11,
         28
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "ed",
@@ -1466,7 +1466,7 @@
         12,
         18
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 720,
       "variables": [
         {
           "key": "ed",
@@ -1502,7 +1502,7 @@
         21,
         10
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "all_res",
@@ -1531,7 +1531,7 @@
         31,
         28
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "ed",
@@ -1567,7 +1567,7 @@
         30,
         24
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "ed",
@@ -1603,7 +1603,7 @@
         7,
         12
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 60,
       "variables": [
         {
           "key": "meditation_aura",
@@ -1653,7 +1653,7 @@
         25,
         19
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "ed",
@@ -1686,7 +1686,7 @@
         31,
         30
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "ed",
@@ -1720,7 +1720,7 @@
         20,
         18
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "sanctuary_aura",
@@ -1756,7 +1756,7 @@
         23,
         17
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "ed",
@@ -1794,7 +1794,7 @@
         5,
         19
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 720,
       "variables": [
         {
           "key": "def",
@@ -1830,7 +1830,7 @@
         2,
         20
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "ed",
@@ -1866,7 +1866,7 @@
         28,
         31
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "redemption_aura",
@@ -1988,7 +1988,7 @@
         16,
         28
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "concentration_aura",
@@ -2020,7 +2020,7 @@
         23,
         3
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "edef",
@@ -2056,7 +2056,7 @@
         20,
         25
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "all_attr",
@@ -2083,7 +2083,7 @@
         18,
         23
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "edef",
@@ -2119,7 +2119,7 @@
         9,
         11
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 55,
       "variables": [
         {
           "key": "fcr",
@@ -2216,7 +2216,7 @@
         5,
         17
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [
         {
           "key": "edef",
@@ -2245,7 +2245,7 @@
         21,
         17
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "edef",
@@ -2274,7 +2274,7 @@
         1,
         2
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "dmg_to_demons",
@@ -2306,7 +2306,7 @@
         29,
         1
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "ed",
@@ -2335,7 +2335,7 @@
         30,
         23
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 21600,
       "variables": [
         {
           "key": "dmg_to_undead",
@@ -2362,7 +2362,7 @@
         22,
         22
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "mana",
@@ -2389,7 +2389,7 @@
         8,
         12
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -2408,7 +2408,7 @@
         11,
         4
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 180,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -2427,7 +2427,7 @@
         10,
         11
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 180,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -2446,7 +2446,7 @@
         25,
         2
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "life",
@@ -2473,7 +2473,7 @@
         23,
         6
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "mana",
@@ -2500,7 +2500,7 @@
         10,
         20
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [],
       "icon": "assets/icons/slots/slot_armor.png"
     },
@@ -2519,7 +2519,7 @@
         21,
         26
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "resist_fire_aura",
@@ -2564,7 +2564,7 @@
         10,
         6
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "concentration_aura",
@@ -2604,7 +2604,7 @@
         16,
         4
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 43200,
       "variables": [
         {
           "key": "max_life_pct",
@@ -2645,7 +2645,7 @@
         9,
         10
       ],
-      "craftTimeSeconds": 3600,
+      "craftTimeSeconds": 50,
       "variables": [
         {
           "key": "ed",
@@ -2672,7 +2672,7 @@
         13,
         22
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "cleansing_aura",
@@ -2719,7 +2719,7 @@
         1,
         15
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 720,
       "variables": [
         {
           "key": "ias",
@@ -2760,7 +2760,7 @@
         6,
         2
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 3600,
       "variables": [
         {
           "key": "ar_bonus",
@@ -2794,7 +2794,7 @@
         16,
         12
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [
         {
           "key": "life_leech",
@@ -2835,7 +2835,7 @@
         16,
         7
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [
         {
           "key": "edef",
@@ -2869,7 +2869,7 @@
         16,
         9
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [
         {
           "key": "edef",
@@ -2910,7 +2910,7 @@
         16,
         10
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [
         {
           "key": "edef",
@@ -2951,7 +2951,7 @@
         18,
         2
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 720,
       "variables": [],
       "variants": [
         {
@@ -2993,7 +2993,7 @@
         32,
         19
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 28800,
       "variables": [
         {
           "key": "edef",
@@ -3020,7 +3020,7 @@
         25,
         11
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "ed",
@@ -3068,7 +3068,7 @@
         16,
         8
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 360,
       "variables": [
         {
           "key": "edef",
@@ -3109,7 +3109,7 @@
         13,
         8
       ],
-      "craftTimeSeconds": 10800,
+      "craftTimeSeconds": 180,
       "variables": [
         {
           "key": "edef",
@@ -3136,7 +3136,7 @@
         8,
         16
       ],
-      "craftTimeSeconds": 21600,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "edef",
@@ -3177,7 +3177,7 @@
         13,
         27
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 14400,
       "variables": [
         {
           "key": "ed",
@@ -3223,7 +3223,7 @@
         14,
         25
       ],
-      "craftTimeSeconds": 43200,
+      "craftTimeSeconds": 7200,
       "variables": [
         {
           "key": "edef",
@@ -3271,7 +3271,7 @@
         33,
         24
       ],
-      "craftTimeSeconds": 86400,
+      "craftTimeSeconds": 43200,
       "variables": [
         {
           "key": "magic_skill_dmg",
