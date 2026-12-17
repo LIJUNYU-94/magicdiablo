@@ -17,10 +17,16 @@ interface Props {
   onClose: () => void;
 }
 
+const VARIABLE_RUNEWORDS = RUNEWORDS.filter(
+  (rw) =>
+    (rw.variables && rw.variables.length > 0) ||
+    Boolean(rw.variants && rw.variants.some((v) => v.variables && v.variables.length > 0))
+);
+
 export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
   const [players, setPlayers] = useState<PlayerSummary[]>([]);
   const [selected, setSelected] = useState<PublicPlayerAlbum | null>(null);
-  const [tab, setTab] = useState<'sets' | 'runewords'>('sets');
+  const [tab, setTab] = useState<'sets' | 'runewords' | 'perfect'>('sets');
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
 
@@ -138,6 +144,18 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
                   >
                     符文之语展示 ({Object.keys(selected.runewordAlbum).length}/98)
                   </button>
+                  <button
+                    className={`fmodal-tab ${tab === 'perfect' ? 'active' : ''}`}
+                    onClick={() => setTab('perfect')}
+                  >
+                    ★ 极品图鉴 (
+                    {
+                      VARIABLE_RUNEWORDS.filter((rw) =>
+                        selected.runewordAlbum[rw.id]?.collection.some((c) => c.isPerfect)
+                      ).length
+                    }
+                    /{VARIABLE_RUNEWORDS.length})
+                  </button>
                 </div>
               </div>
 
@@ -166,7 +184,7 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
                     );
                   })}
                 </div>
-              ) : (
+              ) : tab === 'runewords' ? (
                 <div className="rw-craft-grid">
                   {RUNEWORDS.filter((rw) => Boolean(selected.runewordAlbum[rw.id])).map((rw) => {
                     const rec = selected.runewordAlbum[rw.id];
@@ -201,6 +219,45 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
                                     {v.label}: <strong>{disp?.rolls[v.key]}{v.unit}</strong>
                                   </div>
                                 ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="rw-craft-grid">
+                  {VARIABLE_RUNEWORDS.filter((rw) =>
+                    selected.runewordAlbum[rw.id]?.collection.some((c) => c.isPerfect)
+                  ).map((rw) => {
+                    const rec = selected.runewordAlbum[rw.id];
+                    const perf = rec.collection.find((c) => c.isPerfect)!;
+                    const def = RUNEWORD_BY_ID[rw.id];
+                    const varObj = def.variants?.find((v) => v.key === perf.variantKey);
+                    const vars = varObj ? varObj.variables : def.variables;
+                    const icon = varObj ? varObj.icon : def.icon;
+
+                    return (
+                      <div
+                        key={rw.id}
+                        className="mcard rw rw-wide perfect-glow"
+                        style={{ padding: 8, textAlign: 'left' }}
+                      >
+                        <div style={{ fontSize: 12, fontWeight: 700, color: '#ffd700' }}>
+                          ★ {rw.nameZh}
+                          {perf.variantLabel ? `·${perf.variantLabel}` : ''}
+                        </div>
+                        <div style={{ fontSize: 10, color: '#d8b56c', marginBottom: 4 }}>
+                          满变收藏 ×{rec.collection.filter((c) => c.isPerfect).length}
+                        </div>
+                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                          <img src={assetUrl(icon)} alt="" style={{ width: 32, height: 38, objectFit: 'contain' }} />
+                          <div style={{ fontSize: 10, color: '#ffe69b', lineHeight: 1.4 }}>
+                            {vars.map((v) => (
+                              <div key={v.key}>
+                                {v.label}: <strong>{perf.rolls[v.key]}{v.unit}</strong>
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </div>

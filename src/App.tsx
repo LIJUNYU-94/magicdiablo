@@ -464,7 +464,12 @@ export const App: React.FC = () => {
       ([setId, qty]) => qty > 0 && !state.setAlbum[setId]
     );
     if (newSetReady) return true;
-    return state.runewords.some((rw) => !state.runewordAlbum[rw.runewordId]);
+    return state.runewords.some((rw) => {
+      const rec = state.runewordAlbum[rw.runewordId];
+      if (!rec) return true;
+      if (rw.isPerfect && !rec.collection.some((c) => c.isPerfect)) return true;
+      return false;
+    });
   }, [state.completeSets, state.setAlbum, state.runewords, state.runewordAlbum]);
 
   const unifiedSlots = state.furnaceSlots ?? [null, null, null];

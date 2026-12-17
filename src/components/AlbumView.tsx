@@ -15,7 +15,17 @@ import {
 import type { LevelInfo } from '../core/leveling';
 import type { GameState, RunewordDef, RunewordInstance } from '../core/types';
 
-type AlbumTab = 'sets' | 'runewords';
+type AlbumTab = 'sets' | 'runewords' | 'perfect';
+type SetFilterMode = 'all' | 'unregistered' | 'owned' | 'registerable';
+type RwFilterMode = 'all' | 'unregistered' | 'owned' | 'registerable';
+
+function hasVariables(rw: RunewordDef): boolean {
+  if (rw.variables && rw.variables.length > 0) return true;
+  if (rw.variants && rw.variants.some((v) => v.variables && v.variables.length > 0)) return true;
+  return false;
+}
+
+const VARIABLE_RUNEWORDS: RunewordDef[] = RUNEWORDS.filter(hasVariables);
 
 interface Props {
   state: GameState;
@@ -48,17 +58,56 @@ export const AlbumView: React.FC<Props> = ({
     return uniq.size;
   }, [state.runewords, state.runewordAlbum]);
 
-  const [tab, setTab] = useState<AlbumTab>(() =>
-    newSetCount === 0 && newRwCount > 0 ? 'runewords' : 'sets'
-  );
+  const perfectLitSet = useMemo(() => {
+    const lit = new Set<string>();
+    for (const rw of VARIABLE_RUNEWORDS) {
+      const rec = state.runewordAlbum[rw.id];
+      if (rec?.collection.some((c) => c.isPerfect)) {
+        lit.add(rw.id);
+      }
+    }
+    return lit;
+  }, [state.runewordAlbum]);
+
+  const newPerfectCount = useMemo(() => {
+    const uniq = new Set<string>();
+    for (const w of state.runewords) {
+      if (w.isPerfect && !perfectLitSet.has(w.runewordId)) {
+        uniq.add(w.runewordId);
+      }
+    }
+    return uniq.size;
+  }, [state.runewords, perfectLitSet]);
+
+  const [tab, setTab] = useState<AlbumTab>(() => {
+    if (newSetCount > 0) return 'sets';
+    if (newRwCount > 0) return 'runewords';
+    if (newPerfectCount > 0) return 'perfect';
+    return 'sets';
+  });
+  const [setFilterMode, setSetFilterMode] = useState<SetFilterMode>('all');
   const [rwQuery, setRwQuery] = useState('');
-  const [rwFilterMode, setRwFilterMode] = useState<'all' | 'owned' | 'registerable'>('all');
+  const [rwFilterMode, setRwFilterMode] = useState<RwFilterMode>('all');
+  const [perfectQuery, setPerfectQuery] = useState('');
+  const [perfectFilterMode, setPerfectFilterMode] = useState<RwFilterMode>('all');
   const [activeRwId, setActiveRwId] = useState<string | null>(null);
   const [swapTargetAlbumUid, setSwapTargetAlbumUid] = useState<string | null>(null);
 
   const frameUrl = assetUrl(ASSETS.ui.frames[levelInfo.frame]);
   const completedSetCount = Object.keys(state.setAlbum).length;
   const completedRwCount = Object.keys(state.runewordAlbum).length;
+  const completedPerfectCount = perfectLitSet.size;
+
+  const filteredSets = useMemo(() => {
+    return SETS.filter((s) => {
+      const inAlbum = Boolean(state.setAlbum[s.id]);
+      const canReg = canRegisterCompleteSet(state, s.id);
+      if (setFilterMode === 'owned' && !inAlbum) return false;
+      if (setFilterMode === 'unregistered' && inAlbum) return false;
+      if (setFilterMode === 'registerable' && !canReg) return false;
+      return true;
+    });
+  }, [setFilterMode, state]);
 
   const filteredRws = useMemo(() => {
     const q = rwQuery.trim().toLowerCase();
@@ -66,11 +115,25 @@ export const AlbumView: React.FC<Props> = ({
       const inAlbum = Boolean(state.runewordAlbum[rw.id]);
       const inWarehouse = state.runewords.some((w) => w.runewordId === rw.id);
       if (rwFilterMode === 'owned' && !inAlbum) return false;
+      if (rwFilterMode === 'unregistered' && inAlbum) return false;
       if (rwFilterMode === 'registerable' && !inWarehouse) return false;
       if (!q) return true;
       return rw.nameZh.toLowerCase().includes(q) || rw.nameEn.toLowerCase().includes(q);
     });
   }, [rwQuery, rwFilterMode, state.runewordAlbum, state.runewords]);
+
+  const filteredPerfectRws = useMemo(() => {
+    const q = perfectQuery.trim().toLowerCase();
+    return VARIABLE_RUNEWORDS.filter((rw) => {
+      const isLit = perfectLitSet.has(rw.id);
+      const hasWhPerfect = state.runewords.some((w) => w.runewordId === rw.id && w.isPerfect);
+      if (perfectFilterMode === 'owned' && !isLit) return false;
+      if (perfectFilterMode === 'unregistered' && isLit) return false;
+      if (perfectFilterMode === 'registerable' && !hasWhPerfect) return false;
+      if (!q) return true;
+      return rw.nameZh.toLowerCase().includes(q) || rw.nameEn.toLowerCase().includes(q);
+    });
+  }, [perfectQuery, perfectFilterMode, perfectLitSet, state.runewords]);
 
   const activeRwDef: RunewordDef | null = activeRwId ? RUNEWORD_BY_ID[activeRwId] : null;
   const activeRwRec = activeRwId ? state.runewordAlbum[activeRwId] : undefined;
@@ -123,8 +186,10 @@ export const AlbumView: React.FC<Props> = ({
           </div>
           <div style={{ fontSize: 12, color: '#b49b76', marginTop: 3 }}>
             绿装图鉴 <strong style={{ color: '#7eff7e' }}>{completedSetCount}/{SETS.length}</strong>
-            {' · '}符文之语图鉴{' '}
+            {' · '}符文之语{' '}
             <strong style={{ color: '#f7e1b2' }}>{completedRwCount}/{RUNEWORDS.length}</strong>
+            {' · '}极品图鉴{' '}
+            <strong style={{ color: '#ffd700' }}>{completedPerfectCount}/{VARIABLE_RUNEWORDS.length}</strong>
             {' · '}荣誉 <strong style={{ color: '#ffe69b' }}>{state.honor.toLocaleString()}</strong>
           </div>
         </div>
@@ -148,6 +213,15 @@ export const AlbumView: React.FC<Props> = ({
             {newRwCount > 0 && <span className="tab-new-dot">新 {newRwCount}</span>}
           </button>
           <button
+            className={`fmodal-tab ${tab === 'perfect' ? 'active' : ''} ${
+              newPerfectCount > 0 ? 'tab-new-pulse' : ''
+            }`}
+            onClick={() => setTab('perfect')}
+          >
+            ★ 极品图鉴 ({completedPerfectCount}/{VARIABLE_RUNEWORDS.length})
+            {newPerfectCount > 0 && <span className="tab-new-dot">新 {newPerfectCount}</span>}
+          </button>
+          <button
             className="fmodal-tab"
             style={{ borderColor: '#d8b56c', color: '#ffe69b' }}
             onClick={onOpenVisitModal}
@@ -159,8 +233,38 @@ export const AlbumView: React.FC<Props> = ({
 
       {/* TAB 1: 34 GREEN SETS ALBUM */}
       {tab === 'sets' && (
-        <div className="album-set-grid">
-          {SETS.map((s) => {
+        <div>
+          <div className="set-picker-bar" style={{ marginBottom: 12 }}>
+            <div className="fmodal-tabs">
+              <button
+                className={`fmodal-tab ${setFilterMode === 'all' ? 'active' : ''}`}
+                onClick={() => setSetFilterMode('all')}
+              >
+                全部 ({SETS.length})
+              </button>
+              <button
+                className={`fmodal-tab ${setFilterMode === 'unregistered' ? 'active' : ''}`}
+                onClick={() => setSetFilterMode('unregistered')}
+              >
+                未入册 ({SETS.length - completedSetCount})
+              </button>
+              <button
+                className={`fmodal-tab ${setFilterMode === 'owned' ? 'active' : ''}`}
+                onClick={() => setSetFilterMode('owned')}
+              >
+                已入册 ({completedSetCount})
+              </button>
+              <button
+                className={`fmodal-tab ${setFilterMode === 'registerable' ? 'active' : ''}`}
+                onClick={() => setSetFilterMode('registerable')}
+              >
+                仓库可入册
+              </button>
+            </div>
+          </div>
+
+          <div className="album-set-grid">
+            {filteredSets.map((s) => {
             const rec = state.setAlbum[s.id];
             const readyFull = state.completeSets[s.id] ?? 0;
             const canReg = canRegisterCompleteSet(state, s.id);
@@ -212,6 +316,7 @@ export const AlbumView: React.FC<Props> = ({
               </div>
             );
           })}
+          </div>
         </div>
       )}
 
@@ -231,6 +336,12 @@ export const AlbumView: React.FC<Props> = ({
                 onClick={() => setRwFilterMode('all')}
               >
                 全部 (98)
+              </button>
+              <button
+                className={`fmodal-tab ${rwFilterMode === 'unregistered' ? 'active' : ''}`}
+                onClick={() => setRwFilterMode('unregistered')}
+              >
+                未入册 ({RUNEWORDS.length - completedRwCount})
               </button>
               <button
                 className={`fmodal-tab ${rwFilterMode === 'owned' ? 'active' : ''}`}
@@ -292,6 +403,110 @@ export const AlbumView: React.FC<Props> = ({
                       {displayInst?.isPerfect ? '★ ' : ''}
                       {rw.nameZh}
                       {displayInst?.variantLabel ? `·${displayInst.variantLabel}` : ''}
+                    </div>
+                    <div style={{ fontSize: 9.5, color: '#9e8d74' }}>{rw.nameEn}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: PERFECT (MAX-ROLL) RUNEWORDS ALBUM */}
+      {tab === 'perfect' && (
+        <div>
+          <div className="set-picker-bar" style={{ marginBottom: 12 }}>
+            <input
+              className="dark-input"
+              value={perfectQuery}
+              onChange={(e) => setPerfectQuery(e.target.value)}
+              placeholder="搜索极品图鉴（仅含带变量符文之语）..."
+            />
+            <div className="fmodal-tabs">
+              <button
+                className={`fmodal-tab ${perfectFilterMode === 'all' ? 'active' : ''}`}
+                onClick={() => setPerfectFilterMode('all')}
+              >
+                全部 ({VARIABLE_RUNEWORDS.length})
+              </button>
+              <button
+                className={`fmodal-tab ${perfectFilterMode === 'unregistered' ? 'active' : ''}`}
+                onClick={() => setPerfectFilterMode('unregistered')}
+              >
+                未点亮 ({VARIABLE_RUNEWORDS.length - completedPerfectCount})
+              </button>
+              <button
+                className={`fmodal-tab ${perfectFilterMode === 'owned' ? 'active' : ''}`}
+                onClick={() => setPerfectFilterMode('owned')}
+              >
+                已点亮 ({completedPerfectCount})
+              </button>
+              <button
+                className={`fmodal-tab ${perfectFilterMode === 'registerable' ? 'active' : ''}`}
+                onClick={() => setPerfectFilterMode('registerable')}
+              >
+                仓库有极品
+              </button>
+            </div>
+          </div>
+
+          <div className="rw-craft-grid">
+            {filteredPerfectRws.map((rw) => {
+              const rec = state.runewordAlbum[rw.id];
+              const perfectInsts = rec?.collection.filter((c) => c.isPerfect) ?? [];
+              const isLit = perfectInsts.length > 0;
+              const bestInst = perfectInsts[0];
+              const whPerfectCount = state.runewords.filter(
+                (w) => w.runewordId === rw.id && w.isPerfect
+              ).length;
+              const dispIcon =
+                bestInst?.variantKey && rw.variants
+                  ? rw.variants.find((v) => v.key === bestInst.variantKey)?.icon ?? rw.icon
+                  : rw.icon;
+
+              return (
+                <div
+                  key={rw.id}
+                  className={`mcard rw rw-wide clickable-card ${
+                    isLit ? 'rw-registered perfect-glow' : 'rw-unregistered'
+                  } ${whPerfectCount > 0 ? 'can-register' : ''}`}
+                  onClick={() => {
+                    setActiveRwId(rw.id);
+                    setSwapTargetAlbumUid(null);
+                  }}
+                >
+                  <div className="mcard-top">
+                    <span style={{ color: isLit ? '#ffd700' : undefined }}>
+                      {isLit ? `★ 满变 ×${perfectInsts.length}` : '未点亮'}
+                    </span>
+                    <span>{whPerfectCount > 0 ? `仓极品:${whPerfectCount}` : ''}</span>
+                  </div>
+                  <div className="mcard-art" style={{ height: 56 }}>
+                    <img
+                      src={assetUrl(dispIcon)}
+                      alt={rw.nameZh}
+                      style={{ filter: isLit ? 'none' : 'grayscale(1) opacity(0.35)' }}
+                    />
+                    {whPerfectCount > 0 && (
+                      <span className="stock-pill ok">
+                        {isLit ? `极品×${whPerfectCount}` : `可点亮×${whPerfectCount}`}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mcard-runes">
+                    {rw.runeIds.map((rid, idx) => (
+                      <img key={`${rid}-${idx}`} src={assetUrl(RUNE_BY_ID[rid].icon)} alt="" />
+                    ))}
+                  </div>
+                  <div className="mcard-foot">
+                    <div
+                      className="mcard-name"
+                      style={{ fontSize: 12, color: isLit ? '#ffd700' : undefined }}
+                    >
+                      {isLit ? '★ ' : ''}
+                      {rw.nameZh}
+                      {bestInst?.variantLabel ? `·${bestInst.variantLabel}` : ''}
                     </div>
                     <div style={{ fontSize: 9.5, color: '#9e8d74' }}>{rw.nameEn}</div>
                   </div>
