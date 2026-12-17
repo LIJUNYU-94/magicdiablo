@@ -22,7 +22,7 @@ interface Props {
 const META: Record<ChallengeKind, { title: string; subtitle: string; banner: string }> = {
   cow: {
     title: '秘密奶牛关',
-    subtitle: '消耗牛腿扫荡绿色装备 · 牛魔王套装专属产地',
+    subtitle: '消耗牛腿扫荡绿色装备 · 牛魔王专属产地 · Bonus 65% 出符文',
     banner: '/assets/banners/cow_level_portal.png',
   },
   countess: {

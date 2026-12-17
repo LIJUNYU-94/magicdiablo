@@ -61,7 +61,8 @@ function rollCowSetItem(difficulty: Difficulty, level: number, isBonus: boolean)
   const w = BALANCE.dropRates.cowLevel.tierWeights[difficulty];
   const wNorm = w.normal;
   const wExc = w.exceptional * factor;
-  const wElite = w.elite_partial * factor;
+  const eliteLevelBoost = 1 + Math.max(0, level - 51) * 0.026;
+  const wElite = w.elite_partial * eliteLevelBoost;
   const roll = Math.random() * (wNorm + wExc + wElite);
 
   let picked: SetItemDef;
@@ -91,11 +92,48 @@ function rollCowSetItem(difficulty: Difficulty, level: number, isBonus: boolean)
   };
 }
 
+function rollCowBonusRune(difficulty: Difficulty, level: number): DropOutcome {
+  const maxId = BALANCE.dropRates.cowLevel.bonusRuneMaxId[difficulty];
+  const baseDecay = BALANCE.dropRates.cowLevel.bonusRuneDecayBase[difficulty];
+  const decay = Math.min(0.8, baseDecay + (level - 1) * 0.0004);
+
+  const weights: number[] = [];
+  let sum = 0;
+  for (let id = 1; id <= maxId; id++) {
+    const wt = Math.pow(decay, id - 1);
+    weights.push(wt);
+    sum += wt;
+  }
+
+  let r = Math.random() * sum;
+  let chosenId = 1;
+  for (let i = 0; i < weights.length; i++) {
+    r -= weights[i];
+    if (r <= 0) {
+      chosenId = i + 1;
+      break;
+    }
+  }
+
+  const rune = RUNE_BY_ID[chosenId];
+  return {
+    kind: 'rune',
+    id: String(rune.id),
+    nameZh: `${rune.nameZh} (#${rune.id})`,
+    nameEn: rune.nameEn,
+    icon: rune.icon,
+    isBonus: true,
+    isRare: chosenId >= 20,
+    tierLabel: chosenId >= 25 ? '牛场极品高符' : chosenId >= 20 ? '牛场高阶符文' : '牛场 Bonus 符文',
+  };
+}
+
 function rollCountessRune(difficulty: Difficulty, level: number, isBonus: boolean): DropOutcome {
   const maxId = BALANCE.dropRates.countess.maxRuneId[difficulty];
   const baseDecay = BALANCE.dropRates.countess.decayBase[difficulty];
   // Higher player level gently flattens decay so higher runes drop more often
-  const decay = Math.min(0.93, baseDecay + (level - 1) * 0.0005);
+  const slope = difficulty === 'hell' ? 0.00065 : 0.0005;
+  const decay = Math.min(0.88, baseDecay + (level - 1) * slope);
 
   const weights: number[] = [];
   let sum = 0;
@@ -145,6 +183,7 @@ export function runCowSweep(
     cowLegLastTickAt:
       state.cowLegs >= BALANCE.stamina.cowLegMax ? nowMs : state.cowLegLastTickAt,
     setItems: { ...state.setItems },
+    runes: { ...state.runes },
     logs: [...state.logs],
   };
 
@@ -155,22 +194,33 @@ export function runCowSweep(
     next.setItems[mainDrop.id] = (next.setItems[mainDrop.id] ?? 0) + 1;
 
     if (Math.random() < bonusChance) {
-      const bonus = rollCowSetItem(difficulty, level, true);
-      drops.push(bonus);
-      next.setItems[bonus.id] = (next.setItems[bonus.id] ?? 0) + 1;
+      if (Math.random() < BALANCE.dropRates.cowLevel.bonusRuneChance) {
+        const bRune = rollCowBonusRune(difficulty, level);
+        drops.push(bRune);
+        const brid = Number(bRune.id);
+        next.runes[brid] = (next.runes[brid] ?? 0) + 1;
+      } else {
+        const bonus = rollCowSetItem(difficulty, level, true);
+        drops.push(bonus);
+        next.setItems[bonus.id] = (next.setItems[bonus.id] ?? 0) + 1;
+      }
     }
   }
 
   const xpGained = BALANCE.xpRewards.daily.cow[difficulty] * actual;
   next.xp += xpGained;
 
+  const setCount = drops.filter((d) => d.kind === 'set_item').length;
+  const runeCount = drops.filter((d) => d.kind === 'rune').length;
   const bonusCount = drops.filter((d) => d.isBonus).length;
   const rareNames = drops.filter((d) => d.isRare).map((d) => d.nameZh);
   const rareNote = rareNames.length > 0 ? `（稀有：${rareNames.join('、')}）` : '';
+  const lootSummary =
+    runeCount > 0 ? `${setCount} 件绿装 + ${runeCount} 颗符文` : `${setCount} 件绿装`;
   next.logs = appendLog(
     next,
     'drop',
-    `奶牛关(${difficulty}) 扫荡 ×${actual}：获得 ${drops.length} 件绿装${bonusCount > 0 ? ` [Bonus ×${bonusCount}]` : ''}${rareNote} +${xpGained} EXP`,
+    `奶牛关(${difficulty}) 扫荡 ×${actual}：获得 ${lootSummary}${bonusCount > 0 ? ` [Bonus ×${bonusCount}]` : ''}${rareNote} +${xpGained} EXP`,
     rareNames.length > 0 ? 'bonus' : 'green',
     nowMs
   );

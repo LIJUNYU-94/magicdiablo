@@ -305,8 +305,19 @@
         "hell": {
           "normal": 64.0,
           "exceptional": 28.0,
-          "elite_partial": 3.0
+          "elite_partial": 1.12
         }
+      },
+      "bonusRuneChance": 0.65,
+      "bonusRuneMaxId": {
+        "normal": 12,
+        "nightmare": 26,
+        "hell": 33
+      },
+      "bonusRuneDecayBase": {
+        "normal": 0.74,
+        "nightmare": 0.74,
+        "hell": 0.74
       },
       "excludedEliteInCow": [
         "mavinas_true_sight",
@@ -328,7 +339,7 @@
       "decayBase": {
         "normal": 0.78,
         "nightmare": 0.84,
-        "hell": 0.87
+        "hell": 0.77
       }
     },
     "hellforge": {
