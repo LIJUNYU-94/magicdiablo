@@ -190,6 +190,20 @@ app.put('/api/state', (req, res) => {
     res.status(400).json({ error: '无效存档数据' });
     return;
   }
+  // Guard against stale tabs / cached local saves overwriting a newly reset cloud save!
+  if (
+    typeof user.state?.saveSeed === 'number' &&
+    typeof incoming.saveSeed === 'number' &&
+    incoming.saveSeed !== user.state.saveSeed
+  ) {
+    res.status(409).json({
+      error: '云端存档已重置，请同步最新存档',
+      code: 'STALE_SAVE_SEED',
+      state: user.state,
+      serverTime: Date.now(),
+    });
+    return;
+  }
   const now = Date.now();
   user.state = incoming;
   user.updatedAt = now;

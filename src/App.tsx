@@ -69,6 +69,7 @@ export const App: React.FC = () => {
   const [timeOffsetMs, setTimeOffsetMs] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [session, setSession] = useState<AuthSession | null>(() => getSavedSession());
+  const [cloudHydrated, setCloudHydrated] = useState(false);
   const [state, setState] = useState<GameState>(() => storage.load(Date.now()));
   const [activeTab, setActiveTab] = useState<MainTab>('furnace');
   const [challengeModal, setChallengeModal] = useState<ChallengeKind | null>(null);
@@ -103,12 +104,19 @@ export const App: React.FC = () => {
 
   // Hydrate cloud state & authoritative role when logged in
   useEffect(() => {
-    if (!session) return;
+    if (!session) {
+      setCloudHydrated(false);
+      return;
+    }
+    let cancelled = false;
+    setCloudHydrated(false);
     apiLoadState()
       .then((res) => {
+        if (cancelled) return;
         const settled = settleState(res.state, Date.now() + timeOffsetMs);
         setState(settled);
         storage.save(settled);
+        setCloudHydrated(true);
         if (settled.tutorialSeen === false || (!settled.tutorialSeen && settled.xp === 0)) {
           setGuideOpen(true);
         }
@@ -119,8 +127,11 @@ export const App: React.FC = () => {
         }
       })
       .catch(() => {
-        // Keep cached state if temporarily offline
+        // Keep cached state if temporarily offline; do not auto-overwrite cloud until hydrated
       });
+    return () => {
+      cancelled = true;
+    };
   }, [session?.token]);
 
   // Global unified merchants from server
@@ -142,9 +153,9 @@ export const App: React.FC = () => {
     };
   }, [session, timeOffsetMs]);
 
-  // 1s ticker + auto-settle
+  // 1s ticker + auto-settle (only after cloud state is hydrated!)
   useEffect(() => {
-    if (!session) return;
+    if (!session || !cloudHydrated) return;
     const id = window.setInterval(() => {
       const current = Date.now();
       setNowMs(current);
@@ -157,16 +168,28 @@ export const App: React.FC = () => {
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [session, timeOffsetMs]);
+  }, [session, cloudHydrated, timeOffsetMs]);
 
-  // Debounced cloud sync
+  // Debounced cloud sync (strictly gated on cloudHydrated + handles 409 reset conflict)
   useEffect(() => {
-    if (!session) return;
+    if (!session || !cloudHydrated) return;
     const t = window.setTimeout(() => {
-      apiSaveState(state).catch(() => {});
+      apiSaveState(state)
+        .then((res) => {
+          if (res?.conflict && res.state) {
+            const settled = settleState(res.state, Date.now() + timeOffsetMs);
+            setState(settled);
+            storage.save(settled);
+            if (settled.tutorialSeen === false || (!settled.tutorialSeen && settled.xp === 0)) {
+              setGuideOpen(true);
+            }
+            showToast('检测到云端存档已重置，已自动同步最新进度');
+          }
+        })
+        .catch(() => {});
     }, 700);
     return () => window.clearTimeout(t);
-  }, [state, session]);
+  }, [state, session, cloudHydrated]);
 
   const collectUnlocks = (fromLv: number, toLv: number): string[] => {
     const list: string[] = [];
@@ -1153,8 +1176,13 @@ export const App: React.FC = () => {
             setSession(newSession);
             setState(settled);
             storage.save(settled);
+            setCloudHydrated(true);
           }}
-          onLogout={() => setSession(null)}
+          onLogout={() => {
+            storage.clear();
+            setCloudHydrated(false);
+            setSession(null);
+          }}
         />
       )}
 

@@ -148,11 +148,29 @@ export async function apiLoadState(): Promise<{
   return { ...res, role };
 }
 
-export async function apiSaveState(state: GameState): Promise<void> {
-  await apiFetch('/api/state', {
+export async function apiSaveState(
+  state: GameState
+): Promise<{ conflict?: boolean; state?: GameState }> {
+  const session = getSavedSession();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (session?.token) {
+    headers['Authorization'] = `Bearer ${session.token}`;
+  }
+  const resp = await fetch('/api/state', {
     method: 'PUT',
+    headers,
     body: JSON.stringify({ state }),
   });
+  const data = await resp.json().catch(() => ({}));
+  if (resp.status === 409 && data.code === 'STALE_SAVE_SEED' && data.state) {
+    return { conflict: true, state: data.state as GameState };
+  }
+  if (!resp.ok) {
+    throw new Error(data.error || `保存失败 (${resp.status})`);
+  }
+  return {};
 }
 
 export async function apiGetGlobalMerchants(offsetMs = 0): Promise<GlobalMerchantsPayload> {

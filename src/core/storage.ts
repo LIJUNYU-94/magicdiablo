@@ -7,6 +7,7 @@ export interface GameStorageAdapter {
   load(nowMs?: number): GameState;
   save(state: GameState): void;
   reset(nowMs?: number): GameState;
+  clear(): void;
 }
 
 class LocalStorageAdapter implements GameStorageAdapter {
@@ -41,6 +42,14 @@ class LocalStorageAdapter implements GameStorageAdapter {
     const fresh = createInitialState(nowMs);
     this.save(fresh);
     return fresh;
+  }
+
+  clear(): void {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore
+    }
   }
 }
 
