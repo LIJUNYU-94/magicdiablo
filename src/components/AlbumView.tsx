@@ -32,6 +32,7 @@ interface Props {
   onRegisterRuneword: (warehouseUid: string) => void;
   onSetDisplayRuneword: (runewordId: string, albumUid: string) => void;
   onSwapRuneword: (runewordId: string, albumUid: string, warehouseUid: string) => void;
+  onOpenSetTree: (setId: string) => void;
   onOpenVisitModal: () => void;
 }
 
@@ -42,6 +43,7 @@ export const AlbumView: React.FC<Props> = ({
   onRegisterRuneword,
   onSetDisplayRuneword,
   onSwapRuneword,
+  onOpenSetTree,
   onOpenVisitModal,
 }) => {
   const newSetCount = useMemo(
@@ -253,7 +255,9 @@ export const AlbumView: React.FC<Props> = ({
             return (
               <div
                 key={s.id}
-                className={`album-set-card ${rec ? 'unlocked' : 'locked-album'} ${canReg ? 'can-register' : ''}`}
+                className={`album-set-card clickable-card ${rec ? 'unlocked' : 'locked-album'} ${canReg ? 'can-register' : ''}`}
+                onClick={() => onOpenSetTree(s.id)}
+                title="点击查看套装合成路线与收集进度"
               >
                 <div className="album-card-top">
                   <span>{tierTag}</span>
@@ -277,15 +281,24 @@ export const AlbumView: React.FC<Props> = ({
                     {s.nameZh}
                   </div>
                   <div style={{ fontSize: 10, color: '#8f7d65', marginTop: 2 }}>
-                    {rec
-                      ? `首次：${new Date(rec.firstRegisteredAt).toLocaleDateString('zh-CN')}`
-                      : '尚未入册'}
+                    {s.id === 'bul_kathos_children' ? (
+                      <span style={{ color: '#ffd86b' }}>🛡️ 仅野蛮人商人荣誉兑换</span>
+                    ) : s.id === 'cow_kings_leathers' ? (
+                      <span style={{ color: '#9ee8ff' }}>🐄 仅限秘密奶牛关掉落</span>
+                    ) : rec ? (
+                      `首次：${new Date(rec.firstRegisteredAt).toLocaleDateString('zh-CN')}`
+                    ) : (
+                      '点击查看合成路线'
+                    )}
                   </div>
                   {canReg && (
                     <button
                       className="mini-craft-btn master-btn"
                       style={{ marginTop: 7 }}
-                      onClick={() => onRegisterSet(s.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onRegisterSet(s.id);
+                      }}
                     >
                       ★ 整套入册 (+{xpReward.toLocaleString()} EXP · 仓:{readyFull})
                     </button>

@@ -76,6 +76,7 @@ export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<MainTab>('furnace');
   const [challengeModal, setChallengeModal] = useState<ChallengeKind | null>(null);
   const [furnaceModalOpen, setFurnaceModalOpen] = useState(false);
+  const [furnaceInitialSetId, setFurnaceInitialSetId] = useState<string | null>(null);
   const [merchantModalMode, setMerchantModalMode] = useState<'daily' | 'timed' | null>(null);
   const [claimedPopup, setClaimedPopup] = useState<ClaimedCraftResult | null>(null);
   const [levelUpPopup, setLevelUpPopup] = useState<{
@@ -730,7 +731,10 @@ export const App: React.FC = () => {
                       <div
                         key={slotIdx}
                         className="furnace-card idle"
-                        onClick={() => setFurnaceModalOpen(true)}
+                        onClick={() => {
+                          setFurnaceInitialSetId(null);
+                          setFurnaceModalOpen(true);
+                        }}
                         style={{ cursor: 'pointer' }}
                       >
                         <div className="furnace-slot-tag">炼卡槽 {slotIdx + 1} · 空闲</div>
@@ -890,6 +894,10 @@ export const App: React.FC = () => {
               onRegisterRuneword={handleRegisterRuneword}
               onSetDisplayRuneword={handleSetDisplayRuneword}
               onSwapRuneword={handleSwapRuneword}
+              onOpenSetTree={(setId) => {
+                setFurnaceInitialSetId(setId);
+                setFurnaceModalOpen(true);
+              }}
               onOpenVisitModal={() => setVisitModalOpen(true)}
             />
           )}
@@ -952,7 +960,11 @@ export const App: React.FC = () => {
       {furnaceModalOpen && (
         <FurnaceModal
           state={state}
-          onClose={() => setFurnaceModalOpen(false)}
+          initialSetId={furnaceInitialSetId}
+          onClose={() => {
+            setFurnaceModalOpen(false);
+            setFurnaceInitialSetId(null);
+          }}
           onCraftSetItem={handleCraftSetItem}
           onCraftCompleteSet={handleCraftCompleteSet}
           onUpgradeRune={handleUpgradeRune}

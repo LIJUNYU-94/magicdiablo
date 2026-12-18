@@ -30,6 +30,7 @@ type CraftableFilter = 'all' | 'unregistered' | 'set_complete' | 'set_item';
 
 interface Props {
   state: GameState;
+  initialSetId?: string | null;
   onClose: () => void;
   onCraftSetItem: (setItemId: string) => void;
   onCraftCompleteSet: (setId: string) => void;
@@ -52,17 +53,20 @@ const SLOT_ZH: Record<string, string> = {
 
 export const FurnaceModal: React.FC<Props> = ({
   state,
+  initialSetId = null,
   onClose,
   onCraftSetItem,
   onCraftCompleteSet,
   onUpgradeRune,
   onCraftRuneword,
 }) => {
-  // Default opens directly on "✨ 当前可合成" so the player immediately sees what can be crafted!
-  const [mode, setMode] = useState<CraftMode>('craftable');
+  // Default opens directly on "✨ 当前可合成" unless jumped from Album to a specific set!
+  const [mode, setMode] = useState<CraftMode>(() => (initialSetId ? 'sets' : 'craftable'));
   const [craftableFilter, setCraftableFilter] = useState<CraftableFilter>('all');
-  const [setTierFilter, setSetTierFilter] = useState<SetTier>('elite_class');
-  const [selectedSetId, setSelectedSetId] = useState<string | null>(null);
+  const [setTierFilter, setSetTierFilter] = useState<SetTier>(() =>
+    initialSetId && SET_BY_ID[initialSetId] ? SET_BY_ID[initialSetId].tier : 'elite_class'
+  );
+  const [selectedSetId, setSelectedSetId] = useState<string | null>(() => initialSetId);
   const [focusedPieceId, setFocusedPieceId] = useState<string | null>(null);
   const [rwSearch, setRwSearch] = useState('');
   const [onlyCraftableRw, setOnlyCraftableRw] = useState(false);
@@ -644,8 +648,12 @@ export const FurnaceModal: React.FC<Props> = ({
                     </div>
 
                     {!focusedPiece.craftable || focusedPiece.recipe.length === 0 ? (
-                      <div style={{ textAlign: 'center', padding: '18px 0', color: '#9e8d74', fontSize: 13 }}>
-                        此件为基础/独占绿装，无需下级合成（可通过奶牛关 / 地狱熔炉 Bonus / 荣誉商店获取）。
+                      <div style={{ textAlign: 'center', padding: '18px 0', color: currentSet.id === 'bul_kathos_children' ? '#ffd86b' : '#9e8d74', fontSize: 13 }}>
+                        {currentSet.id === 'bul_kathos_children'
+                          ? '🛡️ 布尔凯索专属装备：不可合成，仅可通过「野蛮人商人」荣誉商店兑换（每件 5,000 荣誉点）。'
+                          : currentSet.id === 'cow_kings_leathers'
+                            ? '🐄 牛魔王专属装备：不可合成，仅限「秘密奶牛关」掉落。'
+                            : '此件为基础绿装，无需下级合成（可通过秘密奶牛关、地狱熔炉 Bonus 或升级奖励获取）。'}
                       </div>
                     ) : (
                       <div className="focus-tree-root">

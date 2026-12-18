@@ -299,12 +299,12 @@
         },
         "nightmare": {
           "normal": 84.0,
-          "exceptional": 13.0,
+          "exceptional": 5.0,
           "elite_partial": 0.0
         },
         "hell": {
           "normal": 64.0,
-          "exceptional": 28.0,
+          "exceptional": 8.0,
           "elite_partial": 1.12
         }
       },
