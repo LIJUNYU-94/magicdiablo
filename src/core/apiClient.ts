@@ -1,4 +1,4 @@
-import type { MerchantOrder } from './merchantEngine';
+import type { MerchantBracket, MerchantOrder } from './merchantEngine';
 import type { GameState, MerchantDef, RunewordAlbumRecord, SetAlbumRecord } from './types';
 
 const TOKEN_KEY = 'horadric_auth_token';
@@ -16,6 +16,7 @@ export interface AuthSession {
 export interface GlobalMerchantsPayload {
   serverTime: number;
   globalSeed: number;
+  bracket?: MerchantBracket;
   dailyKey: string;
   timedKey: string;
   nextTimedRefreshAt: number;
@@ -173,8 +174,13 @@ export async function apiSaveState(
   return {};
 }
 
-export async function apiGetGlobalMerchants(offsetMs = 0): Promise<GlobalMerchantsPayload> {
-  return apiFetch(`/api/merchants/global?offsetMs=${encodeURIComponent(String(offsetMs))}`);
+export async function apiGetGlobalMerchants(
+  offsetMs = 0,
+  level = 1
+): Promise<GlobalMerchantsPayload> {
+  return apiFetch(
+    `/api/merchants/global?offsetMs=${encodeURIComponent(String(offsetMs))}&level=${encodeURIComponent(String(level))}`
+  );
 }
 
 export async function apiListPlayers(): Promise<{ players: PlayerSummary[] }> {

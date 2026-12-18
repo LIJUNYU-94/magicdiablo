@@ -10,7 +10,11 @@ import {
   settleState,
 } from '../src/core/timeEngine.ts';
 import { getLevelInfo } from '../src/core/leveling.ts';
-import { generateDailyOrder, generateTimedOrders } from '../src/core/merchantEngine.ts';
+import {
+  generateDailyOrder,
+  generateTimedOrders,
+  getMerchantBracket,
+} from '../src/core/merchantEngine.ts';
 import type { GameState } from '../src/core/types.ts';
 
 const app = express();
@@ -211,18 +215,21 @@ app.put('/api/state', (req, res) => {
   res.json({ ok: true, serverTime: now });
 });
 
-// Global unified merchants & orders (shared across all players on the server!)
+// Global unified merchants & orders (synchronized per level bracket: Lv.1-29 / 30-59 / 60-99!)
 app.get('/api/merchants/global', (req, res) => {
   const db = loadDb();
   const offsetMs = Number(req.query.offsetMs || 0);
+  const rawLevel = Number(req.query.level || 1);
+  const level = Number.isFinite(rawLevel) && rawLevel >= 1 ? Math.floor(rawLevel) : 1;
   const effectiveNow = Date.now() + (Number.isFinite(offsetMs) ? offsetMs : 0);
   const info = getCycleMerchants(db.globalSeed, effectiveNow);
-  const dailyOrders = [generateDailyOrder(db.globalSeed, info.dailyKey)];
-  const timedOrders = generateTimedOrders(db.globalSeed, info.timedKey);
+  const dailyOrders = [generateDailyOrder(db.globalSeed, info.dailyKey, level)];
+  const timedOrders = generateTimedOrders(db.globalSeed, info.timedKey, level);
 
   res.json({
     serverTime: effectiveNow,
     globalSeed: db.globalSeed,
+    bracket: getMerchantBracket(level),
     ...info,
     dailyOrders,
     timedOrders,

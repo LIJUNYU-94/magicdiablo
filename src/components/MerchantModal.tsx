@@ -8,10 +8,13 @@ import {
 } from '../core/dataLoader';
 import {
   canFulfillOrder,
+  getMerchantBracket,
+  MERCHANT_BRACKET_LABEL,
   type MerchantOrder,
   type OrderRequirement,
   type OrderReward,
 } from '../core/merchantEngine';
+import { getLevelFromXp } from '../core/leveling';
 import { formatDuration } from '../core/timeEngine';
 import type { GameState, MerchantDef } from '../core/types';
 
@@ -139,6 +142,12 @@ export const MerchantModal: React.FC<Props> = ({
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <h2 style={{ color: '#ffe69b', fontSize: 19 }}>{merchant.nameZh}</h2>
                 <span style={{ fontSize: 12, color: '#b49b76' }}>· {merchant.title}</span>
+                <span
+                  className="status-mini-tag"
+                  style={{ fontSize: 11, padding: '2px 7px', color: '#9ee8ff', borderColor: '#3a7fa0' }}
+                >
+                  {MERCHANT_BRACKET_LABEL[getMerchantBracket(getLevelFromXp(state.xp))]}
+                </span>
                 {merchant.hasHonorShop && (
                   <span
                     className="honor-tag"

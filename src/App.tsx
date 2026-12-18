@@ -42,6 +42,7 @@ import {
   fulfillOrder,
   generateDailyOrder,
   generateTimedOrders,
+  getMerchantBracket,
   type MerchantOrder,
 } from './core/merchantEngine';
 import { sound } from './core/sound';
@@ -137,12 +138,15 @@ export const App: React.FC = () => {
     };
   }, [session?.token]);
 
-  // Global unified merchants from server
+  const levelInfo = useMemo(() => getLevelInfo(state.xp), [state.xp]);
+  const merchantBracket = getMerchantBracket(levelInfo.level);
+
+  // Global unified merchants from server (synchronized per level bracket!)
   useEffect(() => {
     if (!session) return;
     let active = true;
     const loadGlobal = () => {
-      apiGetGlobalMerchants(timeOffsetMs)
+      apiGetGlobalMerchants(timeOffsetMs, levelInfo.level)
         .then((res) => {
           if (active) setGlobalMerchants(res);
         })
@@ -154,7 +158,7 @@ export const App: React.FC = () => {
       active = false;
       window.clearInterval(timer);
     };
-  }, [session, timeOffsetMs]);
+  }, [session, timeOffsetMs, merchantBracket]);
 
   // 1s ticker + auto-settle (only after cloud state is hydrated!)
   useEffect(() => {
@@ -233,7 +237,6 @@ export const App: React.FC = () => {
     }
   };
 
-  const levelInfo = useMemo(() => getLevelInfo(state.xp), [state.xp]);
   const localMerchantInfo = useMemo(
     () => getCycleMerchants(state.saveSeed, effectiveNow),
     [state.saveSeed, effectiveNow]
@@ -241,17 +244,17 @@ export const App: React.FC = () => {
   const merchantInfo = globalMerchants ?? localMerchantInfo;
   const dailyOrders = useMemo(
     () =>
-      globalMerchants
+      globalMerchants && globalMerchants.bracket === merchantBracket
         ? globalMerchants.dailyOrders
-        : [generateDailyOrder(state.saveSeed, localMerchantInfo.dailyKey)],
-    [globalMerchants, state.saveSeed, localMerchantInfo.dailyKey]
+        : [generateDailyOrder(state.saveSeed, localMerchantInfo.dailyKey, levelInfo.level)],
+    [globalMerchants, merchantBracket, state.saveSeed, localMerchantInfo.dailyKey, levelInfo.level]
   );
   const timedOrders = useMemo(
     () =>
-      globalMerchants
+      globalMerchants && globalMerchants.bracket === merchantBracket
         ? globalMerchants.timedOrders
-        : generateTimedOrders(state.saveSeed, localMerchantInfo.timedKey),
-    [globalMerchants, state.saveSeed, localMerchantInfo.timedKey]
+        : generateTimedOrders(state.saveSeed, localMerchantInfo.timedKey, levelInfo.level),
+    [globalMerchants, merchantBracket, state.saveSeed, localMerchantInfo.timedKey, levelInfo.level]
   );
 
   const hasNewRegisterable = useMemo(() => {
