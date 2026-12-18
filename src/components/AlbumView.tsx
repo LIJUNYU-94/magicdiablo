@@ -143,8 +143,10 @@ export const AlbumView: React.FC<Props> = ({
                 color: isMax ? '#ffd700' : '#dcd0bc',
               }}
             >
-              {v.label}: {val}
-              {v.unit}
+              {v.label}: <strong>{val}{v.unit}</strong>{' '}
+              <span style={{ color: isMax ? '#ffe69b' : '#8f7d65', fontSize: 9.5 }}>
+                ({v.min}~{v.max}{v.unit})
+              </span>
             </span>
           );
         })}
@@ -559,6 +561,78 @@ export const AlbumView: React.FC<Props> = ({
               >
                 ✕
               </button>
+            </div>
+
+            {/* Variable Ranges Overview (helpful for both Runeword Album & Honor Medals!) */}
+            <div
+              style={{
+                marginBottom: 14,
+                padding: '9px 12px',
+                borderRadius: 8,
+                background: '#130e0b',
+                border: '1px solid #4d3c2b',
+              }}
+            >
+              <div style={{ fontSize: 12, fontWeight: 700, color: '#ffe69b', marginBottom: 6 }}>
+                变量范围（满变标准）
+              </div>
+              {activeRwDef.variants && activeRwDef.variants.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  {activeRwDef.variants.map((vr) => (
+                    <div key={vr.key} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+                      <span
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          color: '#9ee8ff',
+                          minWidth: 44,
+                        }}
+                      >
+                        [{vr.label}]
+                      </span>
+                      {vr.variables.length === 0 ? (
+                        <span style={{ fontSize: 11, color: '#8f7d65' }}>固定属性</span>
+                      ) : (
+                        vr.variables.map((v) => (
+                          <span
+                            key={v.key}
+                            style={{
+                              fontSize: 11,
+                              padding: '1px 6px',
+                              borderRadius: 4,
+                              background: 'rgba(255,215,0,0.08)',
+                              border: '1px solid #594630',
+                              color: '#e8dcc8',
+                            }}
+                          >
+                            {v.label}：<strong style={{ color: '#ffd86b' }}>{v.min}~{v.max}{v.unit}</strong>
+                          </span>
+                        ))
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : activeRwDef.variables.length === 0 ? (
+                <div style={{ fontSize: 11.5, color: '#8f7d65' }}>此符文之语为固定属性，无随机变量。</div>
+              ) : (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {activeRwDef.variables.map((v) => (
+                    <span
+                      key={v.key}
+                      style={{
+                        fontSize: 11,
+                        padding: '2px 7px',
+                        borderRadius: 4,
+                        background: 'rgba(255,215,0,0.08)',
+                        border: '1px solid #594630',
+                        color: '#e8dcc8',
+                      }}
+                    >
+                      {v.label}：<strong style={{ color: '#ffd86b' }}>{v.min}~{v.max}{v.unit}</strong>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Warehouse items available to register */}

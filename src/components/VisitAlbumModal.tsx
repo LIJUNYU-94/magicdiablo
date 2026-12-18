@@ -213,7 +213,10 @@ export const VisitAlbumModal: React.FC<Props> = ({ onClose }) => {
                               ? '固定属性'
                               : vars.map((v) => (
                                   <div key={v.key}>
-                                    {v.label}: <strong>{disp?.rolls[v.key]}{v.unit}</strong>
+                                    {v.label}: <strong>{disp?.rolls[v.key]}{v.unit}</strong>{' '}
+                                    <span style={{ color: '#8f7d65', fontSize: 9 }}>
+                                      ({v.min}~{v.max}{v.unit})
+                                    </span>
                                   </div>
                                 ))}
                           </div>
