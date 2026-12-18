@@ -352,7 +352,8 @@ export function claimFurnaceSlot(
   } else if (task.kind === 'set_complete') {
     next.completeSets[task.targetId] = (next.completeSets[task.targetId] ?? 0) + 1;
     const s = SET_BY_ID[task.targetId];
-    const xpGain = BALANCE.xpRewards.craftComplete.setComplete[s.tier];
+    const specialMap = BALANCE.xpRewards.craftComplete.setCompleteSpecial as Record<string, number>;
+    const xpGain = specialMap[task.targetId] ?? BALANCE.xpRewards.craftComplete.setComplete[s.tier];
     next.xp += xpGain;
     next.logs = appendLog(
       next,

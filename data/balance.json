@@ -218,6 +218,10 @@
         "exceptional": 250,
         "elite_class": 500
       },
+      "setCompleteSpecial": {
+        "cow_kings_leathers": 500,
+        "bul_kathos_children": 800
+      },
       "runewordByHours": {
         "1": 50,
         "3": 120,
@@ -239,8 +243,8 @@
         "5": 6000
       },
       "specialSet": {
-        "cow_kings_leathers": 8000,
-        "bul_kathos_children": 8000
+        "cow_kings_leathers": 15000,
+        "bul_kathos_children": 25000
       },
       "eliteClassSetByPieces": {
         "4": 15000,
