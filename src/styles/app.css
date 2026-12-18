@@ -2352,3 +2352,13 @@ button {
   color: #9e8d74;
   text-align: center;
 }
+
+/* ===== PWA STANDALONE SAFE-AREA SUPPORT (iPhone Dynamic Island / Notch / Home Bar) ===== */
+@media all and (display-mode: standalone) {
+  .topbar {
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+  .app-root {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
