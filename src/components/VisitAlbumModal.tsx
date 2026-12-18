@@ -129,36 +129,43 @@ export const VisitAlbumModal: React.FC<Props> = ({
   }, [selected]);
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div
-        className="modal-box furnace-modal-box"
-        style={{ maxWidth: 980 }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="fmodal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            {selected && (
-              <button
-                type="button"
-                className="fmodal-tab"
-                onClick={() => {
-                  setSelected(null);
-                  setSwapTarget(null);
-                }}
-              >
-                ← 返回玩家列表
-              </button>
-            )}
-            <h3 style={{ color: '#ffe69b', fontSize: 16 }}>
-              {selected ? `🌐 拜访玩家 · ${selected.username}` : '🌐 拜访本服其他玩家'}
-            </h3>
+    <div className="visit-full-view">
+      <div className="room-header" style={{ marginBottom: 14 }}>
+        <div>
+          <div className="room-title">
+            {selected ? `🌐 正在拜访 · ${selected.username}` : '🌐 拜访本服其他玩家'}
           </div>
-          <button type="button" className="modal-close" style={{ position: 'static' }} onClick={onClose}>
-            ✕
+          <div className="room-sub">
+            {selected
+              ? `Lv.${selected.level} ${selected.title} · 可查看对方炼卡室、动态、换卡箱、图鉴与荣誉勋章`
+              : '点击任意玩家即可进入对方的全屏主页，查看炼卡进度、动态、换卡箱与收藏图鉴'}
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          {selected && (
+            <button
+              type="button"
+              className="fmodal-tab"
+              onClick={() => {
+                setSelected(null);
+                setSwapTarget(null);
+              }}
+            >
+              ← 切换其他玩家
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ padding: '7px 14px', fontSize: 12.5 }}
+            onClick={onClose}
+          >
+            🏠 返回我的炼卡室
           </button>
         </div>
+      </div>
 
-        <div className="fmodal-body">
+      <div>
           {err && <div style={{ color: '#ff7070', fontSize: 13, marginBottom: 12 }}>{err}</div>}
           {loading ? (
             <div style={{ color: '#9e8d74', fontSize: 13 }}>加载中...</div>
@@ -267,9 +274,9 @@ export const VisitAlbumModal: React.FC<Props> = ({
                       const task = (selected.furnaceSlots ?? [])[idx] ?? null;
                       if (!task) {
                         return (
-                          <div key={idx} className="furnace-card idle" style={{ minHeight: 160 }}>
+                          <div key={idx} className="furnace-card idle">
                             <div className="furnace-slot-tag">炼卡槽 {idx + 1} · 空闲</div>
-                            <div className="furnace-img-wrap" style={{ height: 74 }}>
+                            <div className="furnace-img-wrap">
                               <img src={assetUrl(ASSETS.entries.furnace)} alt="空闲" />
                             </div>
                             <div style={{ fontSize: 11.5, color: '#7c6c58' }}>暂无炼制任务</div>
@@ -278,30 +285,30 @@ export const VisitAlbumModal: React.FC<Props> = ({
                       }
                       if (task.status === 'completed') {
                         return (
-                          <div key={idx} className="furnace-card completed" style={{ minHeight: 160 }}>
+                          <div key={idx} className="furnace-card completed">
                             <div className="furnace-slot-tag" style={{ color: '#ffd700' }}>
                               炼卡槽 {idx + 1} · ✨ 炼制完成
                             </div>
-                            <div className="furnace-img-wrap completed-wrap" style={{ height: 74 }}>
-                              <img src={assetUrl(task.icon)} alt={task.label} style={{ objectFit: 'contain', padding: 6 }} />
+                            <div className="furnace-img-wrap completed-wrap">
+                              <img src={assetUrl(task.icon)} alt={task.label} style={{ objectFit: 'contain', padding: 10 }} />
                             </div>
-                            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#ffd700' }}>{task.label}</div>
-                            <div style={{ fontSize: 11, color: '#d8b56c' }}>等待主人取出</div>
+                            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#ffd700' }}>{task.label}</div>
+                            <div style={{ fontSize: 11.5, color: '#d8b56c' }}>等待主人取出</div>
                           </div>
                         );
                       }
                       if (task.status === 'queued') {
                         return (
-                          <div key={idx} className="furnace-card queued" style={{ minHeight: 160 }}>
+                          <div key={idx} className="furnace-card queued">
                             <div className="furnace-slot-tag" style={{ color: '#58d1ff' }}>
                               炼卡槽 {idx + 1} · ⏳ 等待炼制
                             </div>
-                            <div className="furnace-img-wrap" style={{ height: 74 }}>
-                              <img src={assetUrl(task.icon)} alt={task.label} style={{ objectFit: 'contain', padding: 6, filter: 'none' }} />
+                            <div className="furnace-img-wrap">
+                              <img src={assetUrl(task.icon)} alt={task.label} style={{ objectFit: 'contain', padding: 12, filter: 'none' }} />
                             </div>
-                            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#bceeff' }}>{task.label}</div>
-                            <div style={{ fontSize: 11, color: '#9e8d74' }}>
-                              耗时 {formatDuration(task.durationSeconds * 1000)}
+                            <div style={{ fontSize: 13, fontWeight: 700, color: '#bceeff' }}>{task.label}</div>
+                            <div style={{ fontSize: 11.5, color: '#9e8d74' }}>
+                              预计耗时 {formatDuration(task.durationSeconds * 1000)}
                             </div>
                           </div>
                         );
@@ -310,21 +317,21 @@ export const VisitAlbumModal: React.FC<Props> = ({
                       const total = Math.max(1, (task.endsAt ?? nowMs) - (task.startedAt ?? nowMs));
                       const pct = Math.min(100, ((total - remain) / total) * 100);
                       return (
-                        <div key={idx} className="furnace-card active" style={{ minHeight: 160 }}>
+                        <div key={idx} className="furnace-card active">
                           <div className="furnace-slot-tag" style={{ color: '#ffae42' }}>
                             炼卡槽 {idx + 1} · 🔥 炼制中
                           </div>
-                          <div className="furnace-img-wrap" style={{ height: 74 }}>
-                            <img src={assetUrl(task.icon)} alt={task.label} style={{ objectFit: 'contain', padding: 6 }} />
+                          <div className="furnace-img-wrap">
+                            <img src={assetUrl(task.icon)} alt={task.label} style={{ objectFit: 'contain', padding: 10 }} />
                           </div>
                           <div style={{ width: '100%' }}>
-                            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#7eff7e', marginBottom: 4 }}>
+                            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#7eff7e', marginBottom: 4 }}>
                               {task.label}
                             </div>
                             <div className="progress-track">
                               <div className="progress-fill" style={{ width: `${pct}%` }} />
                             </div>
-                            <div style={{ fontSize: 11.5, color: '#ffe69b', fontFamily: 'monospace' }}>
+                            <div style={{ fontSize: 12, color: '#ffe69b', fontFamily: 'monospace' }}>
                               剩余 {formatDuration(remain)}
                             </div>
                           </div>
@@ -522,10 +529,9 @@ export const VisitAlbumModal: React.FC<Props> = ({
               )}
             </div>
           )}
-        </div>
       </div>
 
-      {/* SECOND-LAYER PICKER FOR DIRECT SWAP INSIDE VISIT MODAL */}
+      {/* SECOND-LAYER PICKER FOR DIRECT SWAP INSIDE VISIT VIEW */}
       {selected && swapTarget && (
         <div
           className="modal-overlay"

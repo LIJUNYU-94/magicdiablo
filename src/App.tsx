@@ -576,24 +576,33 @@ export const App: React.FC = () => {
           <nav className="main-tabs">
             <button
               type="button"
-              className={`main-tab ${activeTab === 'furnace' ? 'active' : ''}`}
-              onClick={() => setActiveTab('furnace')}
+              className={`main-tab ${!visitModalOpen && activeTab === 'furnace' ? 'active' : ''}`}
+              onClick={() => {
+                setVisitModalOpen(false);
+                setActiveTab('furnace');
+              }}
             >
               炼卡炉
             </button>
             <button
               type="button"
-              className={`main-tab ${activeTab === 'warehouse' ? 'active' : ''}`}
-              onClick={() => setActiveTab('warehouse')}
+              className={`main-tab ${!visitModalOpen && activeTab === 'warehouse' ? 'active' : ''}`}
+              onClick={() => {
+                setVisitModalOpen(false);
+                setActiveTab('warehouse');
+              }}
             >
               仓库 ({totalWarehouseKinds})
             </button>
             <button
               type="button"
-              className={`main-tab ${activeTab === 'album' ? 'active' : ''} ${
+              className={`main-tab ${!visitModalOpen && activeTab === 'album' ? 'active' : ''} ${
                 hasNewRegisterable ? 'tab-new-pulse' : ''
               }`}
-              onClick={() => setActiveTab('album')}
+              onClick={() => {
+                setVisitModalOpen(false);
+                setActiveTab('album');
+              }}
             >
               图鉴 ({Object.keys(state.setAlbum).length}/{SETS.length})
               {hasNewRegisterable && <span className="tab-new-dot">新</span>}
@@ -738,7 +747,22 @@ export const App: React.FC = () => {
       {/* MAIN WORKSPACE */}
       <div className="workspace">
         <main className="main-stage">
-          {activeTab === 'furnace' && (
+          {visitModalOpen ? (
+            <VisitAlbumModal
+              state={state}
+              currentUsername={session.username}
+              nowMs={effectiveNow}
+              onClose={() => setVisitModalOpen(false)}
+              onStateSync={(nextState) => {
+                const settled = settleState(nextState, Date.now() + timeOffsetMs);
+                setState(settled);
+                storage.save(settled);
+              }}
+              onToast={showToast}
+            />
+          ) : (
+            <>
+              {activeTab === 'furnace' && (
             <>
               <div className="room-header">
                 <div>
@@ -946,6 +970,8 @@ export const App: React.FC = () => {
                 setFurnaceModalOpen(true);
               }}
             />
+          )}
+            </>
           )}
         </main>
 
@@ -1315,22 +1341,6 @@ export const App: React.FC = () => {
             setCloudHydrated(false);
             setSession(null);
           }}
-        />
-      )}
-
-      {/* VISIT OTHER PLAYERS MODAL (FURNACE, LOGS, TRADE BOX, ALBUM, MEDALS) */}
-      {visitModalOpen && (
-        <VisitAlbumModal
-          state={state}
-          currentUsername={session.username}
-          nowMs={effectiveNow}
-          onClose={() => setVisitModalOpen(false)}
-          onStateSync={(nextState) => {
-            const settled = settleState(nextState, Date.now() + timeOffsetMs);
-            setState(settled);
-            storage.save(settled);
-          }}
-          onToast={showToast}
         />
       )}
 

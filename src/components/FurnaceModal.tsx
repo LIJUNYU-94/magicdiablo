@@ -191,7 +191,7 @@ export const FurnaceModal: React.FC<Props> = ({
                   合成 ({timeLabel})
                 </button>
               )}
-              {owned === 0 && getTradeTier(item.id) !== null && (
+              {owned === 0 && getTradeTier(item.id) === 'normal' && (
                 <button
                   type="button"
                   className="tradebox-mini-link"
@@ -630,7 +630,7 @@ export const FurnaceModal: React.FC<Props> = ({
                               合成 ({pieceTime})
                             </button>
                           )}
-                          {owned === 0 && getTradeTier(piece.id) !== null && (
+                          {owned === 0 && getTradeTier(piece.id) === 'normal' && (
                             <button
                               type="button"
                               className="tradebox-mini-link"

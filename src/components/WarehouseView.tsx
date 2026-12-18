@@ -380,7 +380,7 @@ export const WarehouseView: React.FC<Props> = ({
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {detailModal.parentSet.items.map((it) => {
                       const cnt = state.setItems[it.id] ?? 0;
-                      const tradable = getTradeTier(it.id) !== null;
+                      const tradable = getTradeTier(it.id) === 'normal';
                       return (
                         <div
                           key={it.id}
