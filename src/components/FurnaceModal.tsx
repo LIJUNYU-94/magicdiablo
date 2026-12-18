@@ -23,6 +23,7 @@ import {
   type CraftableEntry,
 } from '../core/craftEngine';
 import { formatCraftDuration } from '../core/timeEngine';
+import { getTradeTier } from '../core/tradeBox';
 import type { GameState, RecipeIngredient, SetDef, SetTier } from '../core/types';
 
 type CraftMode = 'craftable' | 'sets' | 'runes' | 'runewords';
@@ -36,6 +37,7 @@ interface Props {
   onCraftCompleteSet: (setId: string) => void;
   onUpgradeRune: (runeId: number) => void;
   onCraftRuneword: (runewordId: string) => void;
+  onOpenTradeBoxBrowse: (searchItemId?: string | null) => void;
 }
 
 const SLOT_ZH: Record<string, string> = {
@@ -59,6 +61,7 @@ export const FurnaceModal: React.FC<Props> = ({
   onCraftCompleteSet,
   onUpgradeRune,
   onCraftRuneword,
+  onOpenTradeBoxBrowse,
 }) => {
   // Default opens directly on "✨ 当前可合成" unless jumped from Album to a specific set!
   const [mode, setMode] = useState<CraftMode>(() => (initialSetId ? 'sets' : 'craftable'));
@@ -186,6 +189,16 @@ export const FurnaceModal: React.FC<Props> = ({
                   onClick={() => onCraftSetItem(item.id)}
                 >
                   合成 ({timeLabel})
+                </button>
+              )}
+              {owned === 0 && getTradeTier(item.id) !== null && (
+                <button
+                  type="button"
+                  className="tradebox-mini-link"
+                  style={{ width: '100%', marginTop: 4 }}
+                  onClick={() => onOpenTradeBoxBrowse(item.id)}
+                >
+                  🔍 去换卡箱看看
                 </button>
               )}
             </div>
@@ -615,6 +628,19 @@ export const FurnaceModal: React.FC<Props> = ({
                               }}
                             >
                               合成 ({pieceTime})
+                            </button>
+                          )}
+                          {owned === 0 && getTradeTier(piece.id) !== null && (
+                            <button
+                              type="button"
+                              className="tradebox-mini-link"
+                              style={{ width: '100%', marginTop: 4 }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenTradeBoxBrowse(piece.id);
+                              }}
+                            >
+                              🔍 去换卡箱看看
                             </button>
                           )}
                         </div>

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { GameState } from '../src/core/types.ts';
+import type { TradeBoxLog, TradeBoxSlot } from '../src/core/tradeBox.ts';
 
 export type UserRole = 'admin' | 'player';
 
@@ -11,6 +12,8 @@ export interface UserRecord {
   createdAt: number;
   updatedAt: number;
   state: GameState;
+  tradeBox?: (TradeBoxSlot | null)[];
+  tradeLogs?: TradeBoxLog[];
 }
 
 export function getUserRole(user: Pick<UserRecord, 'username' | 'role'>): UserRole {

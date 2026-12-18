@@ -8,18 +8,36 @@ import {
   assetUrl,
 } from '../core/dataLoader';
 import { getAllRecipesUsingItem, type CraftableEntry } from '../core/craftEngine';
+import { getTradeTier } from '../core/tradeBox';
 import type { GameState, SetDef } from '../core/types';
+import { TradeBoxPanel } from './TradeBoxPanel';
 
-type SubTab = 'set_items' | 'complete_sets' | 'runes' | 'runewords';
+export type WarehouseSubTab = 'set_items' | 'complete_sets' | 'runes' | 'runewords';
 
 interface Props {
   state: GameState;
+  currentUsername: string;
+  nowMs: number;
+  initialSubTab?: WarehouseSubTab;
+  onStateSync: (nextState: GameState) => void;
+  onOpenTradeBoxBrowse: (searchItemId?: string | null) => void;
+  onToast: (text: string) => void;
   onToggleLock: (uid: string) => void;
   onQuickCraft: (entry: CraftableEntry) => void;
 }
 
-export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCraft }) => {
-  const [subTab, setSubTab] = useState<SubTab>('runes');
+export const WarehouseView: React.FC<Props> = ({
+  state,
+  currentUsername,
+  nowMs,
+  initialSubTab = 'runes',
+  onStateSync,
+  onOpenTradeBoxBrowse,
+  onToast,
+  onToggleLock,
+  onQuickCraft,
+}) => {
+  const [subTab, setSubTab] = useState<WarehouseSubTab>(initialSubTab);
   const [rwFilter, setRwFilter] = useState('');
   const [onlyPerfect, setOnlyPerfect] = useState(false);
   const [detailModal, setDetailModal] = useState<{
@@ -152,40 +170,50 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
       )}
 
       {subTab === 'set_items' && (
-        ownedSetItems.length === 0 ? (
-          <div style={{ color: '#8a7a64', fontSize: 13 }}>
-            暂无绿装散件（达到 Lv.20 解锁奶牛关后即可大量收集）。
-          </div>
-        ) : (
-          <div className="inv-grid">
-            {ownedSetItems.map(({ item, parent, qty }) => {
-              const recipes = getAllRecipesUsingItem(state, 'set_item', item.id);
-              const readyCount = recipes.filter((r) => r.canCraft).length;
-              return (
-                <div
-                  key={item.id}
-                  className={`inv-card green clickable-card ${readyCount > 0 ? 'can-craft-glow' : ''}`}
-                  onClick={() =>
-                    openDetail(
-                      'set_item',
-                      item.id,
-                      item.nameZh,
-                      `${parent.nameZh} · ${item.slot} · 持有 ${qty} 件`,
-                      item.icon,
-                      parent
-                    )
-                  }
-                >
-                  <span className="inv-qty">×{qty}</span>
-                  {readyCount > 0 && <span className="craft-dot">可合</span>}
-                  <img src={assetUrl(item.icon)} alt={item.nameZh} />
-                  <div style={{ fontSize: 11, color: '#7eff7e', marginTop: 4 }}>{item.nameZh}</div>
-                  <div style={{ fontSize: 9.5, color: '#9e8d74' }}>{parent.nameZh.slice(0, 5)}</div>
-                </div>
-              );
-            })}
-          </div>
-        )
+        <div>
+          <TradeBoxPanel
+            state={state}
+            currentUsername={currentUsername}
+            nowMs={nowMs}
+            onStateSync={onStateSync}
+            onOpenBrowse={onOpenTradeBoxBrowse}
+            onToast={onToast}
+          />
+          {ownedSetItems.length === 0 ? (
+            <div style={{ color: '#8a7a64', fontSize: 13 }}>
+              暂无绿装散件（达到 Lv.20 解锁奶牛关后即可大量收集）。
+            </div>
+          ) : (
+            <div className="inv-grid">
+              {ownedSetItems.map(({ item, parent, qty }) => {
+                const recipes = getAllRecipesUsingItem(state, 'set_item', item.id);
+                const readyCount = recipes.filter((r) => r.canCraft).length;
+                return (
+                  <div
+                    key={item.id}
+                    className={`inv-card green clickable-card ${readyCount > 0 ? 'can-craft-glow' : ''}`}
+                    onClick={() =>
+                      openDetail(
+                        'set_item',
+                        item.id,
+                        item.nameZh,
+                        `${parent.nameZh} · ${item.slot} · 持有 ${qty} 件`,
+                        item.icon,
+                        parent
+                      )
+                    }
+                  >
+                    <span className="inv-qty">×{qty}</span>
+                    {readyCount > 0 && <span className="craft-dot">可合</span>}
+                    <img src={assetUrl(item.icon)} alt={item.nameZh} />
+                    <div style={{ fontSize: 11, color: '#7eff7e', marginTop: 4 }}>{item.nameZh}</div>
+                    <div style={{ fontSize: 9.5, color: '#9e8d74' }}>{parent.nameZh.slice(0, 5)}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       )}
 
       {subTab === 'complete_sets' && (
@@ -352,16 +380,26 @@ export const WarehouseView: React.FC<Props> = ({ state, onToggleLock, onQuickCra
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     {detailModal.parentSet.items.map((it) => {
                       const cnt = state.setItems[it.id] ?? 0;
+                      const tradable = getTradeTier(it.id) !== null;
                       return (
                         <div
                           key={it.id}
                           className={`trade-chip ${cnt > 0 ? 'ok' : 'lack'}`}
-                          style={{ padding: '4px 8px' }}
+                          style={{ padding: '4px 8px', gap: 6 }}
                         >
                           <img src={assetUrl(it.icon)} alt="" />
                           <span>
                             {it.nameZh} ×{cnt}
                           </span>
+                          {cnt === 0 && tradable && (
+                            <button
+                              type="button"
+                              className="tradebox-mini-link"
+                              onClick={() => onOpenTradeBoxBrowse(it.id)}
+                            >
+                              🔍 换卡箱
+                            </button>
+                          )}
                         </div>
                       );
                     })}

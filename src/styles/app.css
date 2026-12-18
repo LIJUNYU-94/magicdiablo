@@ -2103,3 +2103,252 @@ button {
   border-color: #ff7a7a;
   color: #fff;
 }
+
+/* ===== GREEN SET TRADE BOX (DISTINCT EMERALD + GOLD CHEST UI) ===== */
+.tradebox-panel {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  border: 1.5px solid #2e8a64;
+  background: linear-gradient(145deg, rgba(16, 46, 36, 0.92), rgba(11, 22, 19, 0.96));
+  box-shadow: 0 0 22px rgba(46, 175, 118, 0.16), inset 0 1px 0 rgba(126, 255, 192, 0.12);
+}
+
+.tradebox-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tradebox-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #7effc0;
+}
+
+.tradebox-badge {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(126, 255, 192, 0.12);
+  border: 1px solid rgba(126, 255, 192, 0.35);
+  color: #b4f5d5;
+}
+
+.tradebox-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 980px) {
+  .tradebox-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .tradebox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tradebox-slot {
+  border-radius: 8px;
+  min-height: 112px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  position: relative;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tradebox-slot.empty {
+  border: 1.5px dashed #316954;
+  background: rgba(8, 22, 18, 0.55);
+  cursor: pointer;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tradebox-slot.empty:hover {
+  border-color: #63e0a8;
+  background: rgba(16, 44, 34, 0.72);
+}
+
+.tradebox-slot.empty.readonly {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.tradebox-slot-num {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 9.5px;
+  color: #5b8775;
+}
+
+.tradebox-slot.filled {
+  border: 1.5px solid #3c9b72;
+  background: linear-gradient(180deg, #132820, #0c1713);
+}
+
+.tradebox-slot.filled.locked {
+  border-color: #a68635;
+  background: linear-gradient(180deg, #221c12, #120f0b);
+}
+
+.tradebox-slot.filled.search-hit {
+  border-color: #ffd700;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+}
+
+.tradebox-slot-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: #82b59e;
+}
+
+.tradebox-slot-art {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.tradebox-slot-art img {
+  max-width: 40px;
+  max-height: 44px;
+  object-fit: contain;
+}
+
+.tradebox-slot-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7eff7e;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tradebox-slot-from {
+  font-size: 9.5px;
+  color: #d8b56c;
+  margin-top: 2px;
+}
+
+.tradebox-logs {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(95, 168, 136, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tradebox-log-line {
+  font-size: 11px;
+  color: #bfd9cb;
+}
+
+.tradebox-other-card {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid #306b54;
+  background: rgba(12, 26, 21, 0.85);
+}
+
+.tradebox-search-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #d8b56c;
+  background: rgba(45, 34, 14, 0.55);
+  font-size: 13px;
+  color: #f0e2c8;
+}
+
+.tradebox-mini-link {
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #3c9b72;
+  background: rgba(20, 62, 46, 0.72);
+  color: #8fffca;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.tradebox-mini-link:hover {
+  background: rgba(34, 98, 72, 0.9);
+  border-color: #7effc0;
+  color: #fff;
+}
+
+.warehouse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+}
+
+.wh-card {
+  border-radius: 7px;
+  padding: 7px;
+  border: 1px solid #3c5448;
+  background: linear-gradient(180deg, #16211c, #0f1613);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.wh-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #9ec4b0;
+}
+
+.wh-art {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wh-art img {
+  max-width: 38px;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+.wh-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7eff7e;
+  text-align: center;
+}
+
+.wh-sub {
+  font-size: 9.5px;
+  color: #9e8d74;
+  text-align: center;
+}

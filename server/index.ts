@@ -15,6 +15,14 @@ import {
   generateTimedOrders,
   getMerchantBracket,
 } from '../src/core/merchantEngine.ts';
+import {
+  getTradeTier,
+  normalizeTradeBox,
+  TRADE_BOX_SIZE,
+  TRADE_LOCK_MS,
+  type TradeBoxLog,
+} from '../src/core/tradeBox.ts';
+import { SET_ITEM_BY_ID } from '../src/core/dataLoader.ts';
 import type { GameState } from '../src/core/types.ts';
 
 const app = express();
@@ -260,6 +268,235 @@ app.post('/api/admin/reset-user', (req, res) => {
   target.updatedAt = now;
   saveDb(db);
   res.json({ ok: true, username: target.username, serverTime: now });
+});
+
+// ============================================================================
+// TRADE BOX APIs (8-slot green set item 1:1 same-tier instant swap!)
+// ============================================================================
+app.get('/api/tradebox/all', (req, res) => {
+  const callerKey = getAuthUsername(req);
+  if (!callerKey) {
+    res.status(401).json({ error: '未登录' });
+    return;
+  }
+  const db = loadDb();
+  const caller = db.users[callerKey];
+  if (!caller) {
+    res.status(404).json({ error: '账号不存在' });
+    return;
+  }
+  const now = Date.now();
+  const myBox = normalizeTradeBox(caller.tradeBox);
+  const myLogs = caller.tradeLogs ?? [];
+  const boxes = Object.values(db.users)
+    .map((u) => {
+      const lv = getLevelInfo(u.state.xp);
+      const slots = normalizeTradeBox(u.tradeBox);
+      return {
+        username: u.username,
+        level: lv.level,
+        title: lv.title,
+        slots,
+        filledCount: slots.filter(Boolean).length,
+      };
+    })
+    .sort((a, b) => b.filledCount - a.filledCount || b.level - a.level);
+
+  res.json({ myBox, myLogs, boxes, serverTime: now });
+});
+
+app.post('/api/tradebox/put', (req, res) => {
+  const callerKey = getAuthUsername(req);
+  if (!callerKey) {
+    res.status(401).json({ error: '未登录' });
+    return;
+  }
+  const db = loadDb();
+  const caller = db.users[callerKey];
+  if (!caller) {
+    res.status(404).json({ error: '账号不存在' });
+    return;
+  }
+  const slotIndex = Number(req.body?.slotIndex);
+  const setItemId = String(req.body?.setItemId ?? '').trim();
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= TRADE_BOX_SIZE) {
+    res.status(400).json({ error: '无效的换卡箱槽位' });
+    return;
+  }
+  const tier = getTradeTier(setItemId);
+  if (!tier || !SET_ITEM_BY_ID[setItemId]) {
+    res.status(400).json({ error: '该装备不可放入换卡箱（布尔凯索专属绿装禁止交易）' });
+    return;
+  }
+  const box = normalizeTradeBox(caller.tradeBox);
+  if (box[slotIndex]) {
+    res.status(400).json({ error: '该槽位已有装备，请先取回或选择空槽' });
+    return;
+  }
+  const owned = caller.state.setItems[setItemId] ?? 0;
+  if (owned < 1) {
+    res.status(400).json({ error: '仓库中该绿装库存不足' });
+    return;
+  }
+
+  const now = Date.now();
+  caller.state = {
+    ...caller.state,
+    setItems: { ...caller.state.setItems, [setItemId]: owned - 1 },
+  };
+  box[slotIndex] = { setItemId, placedAt: now, lockedUntil: 0 };
+  caller.tradeBox = box;
+  caller.updatedAt = now;
+  saveDb(db);
+  res.json({ myBox: box, state: caller.state, serverTime: now });
+});
+
+app.post('/api/tradebox/take', (req, res) => {
+  const callerKey = getAuthUsername(req);
+  if (!callerKey) {
+    res.status(401).json({ error: '未登录' });
+    return;
+  }
+  const db = loadDb();
+  const caller = db.users[callerKey];
+  if (!caller) {
+    res.status(404).json({ error: '账号不存在' });
+    return;
+  }
+  const slotIndex = Number(req.body?.slotIndex);
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= TRADE_BOX_SIZE) {
+    res.status(400).json({ error: '无效的换卡箱槽位' });
+    return;
+  }
+  const box = normalizeTradeBox(caller.tradeBox);
+  const slot = box[slotIndex];
+  if (!slot) {
+    res.status(400).json({ error: '该槽位为空' });
+    return;
+  }
+  const now = Date.now();
+  if (slot.lockedUntil > now) {
+    const remSec = Math.ceil((slot.lockedUntil - now) / 1000);
+    res.status(400).json({ error: `该槽位正在交易保护锁定中（剩余 ${remSec} 秒）` });
+    return;
+  }
+
+  caller.state = {
+    ...caller.state,
+    setItems: {
+      ...caller.state.setItems,
+      [slot.setItemId]: (caller.state.setItems[slot.setItemId] ?? 0) + 1,
+    },
+  };
+  box[slotIndex] = null;
+  caller.tradeBox = box;
+  caller.updatedAt = now;
+  saveDb(db);
+  res.json({ myBox: box, state: caller.state, serverTime: now });
+});
+
+app.post('/api/tradebox/swap', (req, res) => {
+  const callerKey = getAuthUsername(req);
+  if (!callerKey) {
+    res.status(401).json({ error: '未登录' });
+    return;
+  }
+  const db = loadDb();
+  const caller = db.users[callerKey];
+  if (!caller) {
+    res.status(404).json({ error: '账号不存在' });
+    return;
+  }
+  const targetKey = String(req.body?.targetUsername ?? '').trim().toLowerCase();
+  const slotIndex = Number(req.body?.slotIndex);
+  const offerSetItemId = String(req.body?.offerSetItemId ?? '').trim();
+
+  if (!targetKey || targetKey === callerKey) {
+    res.status(400).json({ error: '不能与自己的换卡箱交换' });
+    return;
+  }
+  const target = db.users[targetKey];
+  if (!target) {
+    res.status(404).json({ error: '目标玩家不存在' });
+    return;
+  }
+  if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= TRADE_BOX_SIZE) {
+    res.status(400).json({ error: '无效的槽位' });
+    return;
+  }
+
+  const targetBox = normalizeTradeBox(target.tradeBox);
+  const slot = targetBox[slotIndex];
+  if (!slot) {
+    res.status(409).json({ error: '对方该槽位已空，请刷新换卡箱' });
+    return;
+  }
+
+  const now = Date.now();
+  if (slot.lockedUntil > now) {
+    const remSec = Math.ceil((slot.lockedUntil - now) / 1000);
+    res.status(409).json({ error: `该槽位刚完成交换，保护锁定中（剩余 ${remSec} 秒）` });
+    return;
+  }
+
+  const targetTier = getTradeTier(slot.setItemId);
+  const offerTier = getTradeTier(offerSetItemId);
+  if (!targetTier || !offerTier || targetTier !== offerTier) {
+    res.status(400).json({ error: '仅允许同档位绿装 1:1 互换' });
+    return;
+  }
+  if (slot.setItemId === offerSetItemId) {
+    res.status(400).json({ error: '无需用同一件装备互换' });
+    return;
+  }
+
+  const callerOwned = caller.state.setItems[offerSetItemId] ?? 0;
+  if (callerOwned < 1) {
+    res.status(400).json({ error: '仓库中该装备库存不足' });
+    return;
+  }
+
+  const receivedId = slot.setItemId;
+  // Atomic swap: caller gives offerSetItemId from warehouse, receives receivedId to warehouse;
+  // target's tradeBox slot receives offerSetItemId with a 5-minute lock (target.state untouched!)
+  caller.state = {
+    ...caller.state,
+    setItems: {
+      ...caller.state.setItems,
+      [offerSetItemId]: callerOwned - 1,
+      [receivedId]: (caller.state.setItems[receivedId] ?? 0) + 1,
+    },
+  };
+  caller.updatedAt = now;
+
+  targetBox[slotIndex] = {
+    setItemId: offerSetItemId,
+    placedAt: now,
+    lockedUntil: now + TRADE_LOCK_MS,
+    lastTradedBy: caller.username,
+  };
+  target.tradeBox = targetBox;
+
+  const logEntry: TradeBoxLog = {
+    id: `tb_${now.toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+    timestamp: now,
+    buyer: caller.username,
+    seller: target.username,
+    buyerGaveId: offerSetItemId,
+    sellerGaveId: receivedId,
+  };
+  target.tradeLogs = [logEntry, ...(target.tradeLogs ?? [])].slice(0, 20);
+  caller.tradeLogs = [logEntry, ...(caller.tradeLogs ?? [])].slice(0, 20);
+
+  saveDb(db);
+  res.json({
+    ok: true,
+    state: caller.state,
+    targetBox,
+    receivedId,
+    gaveId: offerSetItemId,
+    serverTime: now,
+  });
 });
 
 // Public player directory for visiting other players' albums

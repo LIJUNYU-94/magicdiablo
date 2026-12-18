@@ -1,4 +1,5 @@
 import type { MerchantBracket, MerchantOrder } from './merchantEngine';
+import type { TradeBoxLog, TradeBoxSlot } from './tradeBox';
 import type { GameState, MerchantDef, RunewordAlbumRecord, SetAlbumRecord } from './types';
 
 const TOKEN_KEY = 'horadric_auth_token';
@@ -185,6 +186,62 @@ export async function apiGetGlobalMerchants(
 
 export async function apiListPlayers(): Promise<{ players: PlayerSummary[] }> {
   return apiFetch('/api/players');
+}
+
+export interface PlayerTradeBoxSummary {
+  username: string;
+  level: number;
+  title: string;
+  slots: (TradeBoxSlot | null)[];
+  filledCount: number;
+}
+
+export interface TradeBoxAllPayload {
+  myBox: (TradeBoxSlot | null)[];
+  myLogs: TradeBoxLog[];
+  boxes: PlayerTradeBoxSummary[];
+  serverTime: number;
+}
+
+export async function apiGetAllTradeBoxes(): Promise<TradeBoxAllPayload> {
+  return apiFetch('/api/tradebox/all');
+}
+
+export async function apiPutTradeBox(
+  slotIndex: number,
+  setItemId: string
+): Promise<{ myBox: (TradeBoxSlot | null)[]; state: GameState; serverTime: number }> {
+  return apiFetch('/api/tradebox/put', {
+    method: 'POST',
+    body: JSON.stringify({ slotIndex, setItemId }),
+  });
+}
+
+export async function apiTakeTradeBox(
+  slotIndex: number
+): Promise<{ myBox: (TradeBoxSlot | null)[]; state: GameState; serverTime: number }> {
+  return apiFetch('/api/tradebox/take', {
+    method: 'POST',
+    body: JSON.stringify({ slotIndex }),
+  });
+}
+
+export async function apiSwapTradeBox(
+  targetUsername: string,
+  slotIndex: number,
+  offerSetItemId: string
+): Promise<{
+  ok: boolean;
+  state: GameState;
+  targetBox: (TradeBoxSlot | null)[];
+  receivedId: string;
+  gaveId: string;
+  serverTime: number;
+}> {
+  return apiFetch('/api/tradebox/swap', {
+    method: 'POST',
+    body: JSON.stringify({ targetUsername, slotIndex, offerSetItemId }),
+  });
 }
 
 export async function apiGetPlayerAlbum(username: string): Promise<PublicPlayerAlbum> {

@@ -56,6 +56,11 @@ import {
 } from './core/timeEngine';
 import type { ClaimedCraftResult, Difficulty, DropOutcome, GameState } from './core/types';
 import { AlbumView } from './components/AlbumView';
+import {
+  AnnouncementModal,
+  markAnnouncementShown,
+  shouldAutoShowAnnouncement,
+} from './components/AnnouncementModal';
 import { AuthGate } from './components/AuthGate';
 import { AuthModal } from './components/AuthModal';
 import { ChallengeModal, type ChallengeKind } from './components/ChallengeModal';
@@ -63,8 +68,9 @@ import { DevModeBar } from './components/DevModeBar';
 import { FurnaceModal } from './components/FurnaceModal';
 import { MerchantModal } from './components/MerchantModal';
 import { OnboardingModal } from './components/OnboardingModal';
+import { TradeBoxBrowseModal } from './components/TradeBoxBrowseModal';
 import { VisitAlbumModal } from './components/VisitAlbumModal';
-import { WarehouseView } from './components/WarehouseView';
+import { WarehouseView, type WarehouseSubTab } from './components/WarehouseView';
 
 type MainTab = 'furnace' | 'warehouse' | 'album';
 
@@ -98,6 +104,10 @@ export const App: React.FC = () => {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [announcementOpen, setAnnouncementOpen] = useState(false);
+  const [warehouseSubTab, setWarehouseSubTab] = useState<WarehouseSubTab>('runes');
+  const [warehouseMountKey, setWarehouseMountKey] = useState(0);
+  const [tradeBoxBrowseItemId, setTradeBoxBrowseItemId] = useState<string | null | undefined>(undefined);
   const [globalMerchants, setGlobalMerchants] = useState<GlobalMerchantsPayload | null>(null);
 
   const effectiveNow = nowMs + timeOffsetMs;
@@ -123,6 +133,9 @@ export const App: React.FC = () => {
         setCloudHydrated(true);
         if (settled.tutorialSeen === false || (!settled.tutorialSeen && settled.xp === 0)) {
           setGuideOpen(true);
+        } else if (shouldAutoShowAnnouncement()) {
+          setAnnouncementOpen(true);
+          markAnnouncementShown();
         }
         if (res.role !== session.role) {
           const updated: AuthSession = { ...session, role: res.role };
@@ -287,6 +300,9 @@ export const App: React.FC = () => {
           storage.save(settled);
           if (settled.tutorialSeen === false || (!settled.tutorialSeen && settled.xp === 0)) {
             setGuideOpen(true);
+          } else if (shouldAutoShowAnnouncement()) {
+            setAnnouncementOpen(true);
+            markAnnouncementShown();
           }
         }}
       />
@@ -690,6 +706,18 @@ export const App: React.FC = () => {
           <button
             type="button"
             className="pill clickable"
+            onClick={() => {
+              setAnnouncementOpen(true);
+              markAnnouncementShown();
+            }}
+            title="查看更新公告与历史日志"
+          >
+            📢 公告
+          </button>
+
+          <button
+            type="button"
+            className="pill clickable"
             onClick={() => commitState({ ...state, muted: !state.muted })}
             title={state.muted ? '开启音效' : '静音'}
           >
@@ -883,7 +911,18 @@ export const App: React.FC = () => {
 
           {activeTab === 'warehouse' && (
             <WarehouseView
+              key={warehouseMountKey}
               state={state}
+              currentUsername={session.username}
+              nowMs={effectiveNow}
+              initialSubTab={warehouseSubTab}
+              onStateSync={(nextState) => {
+                const settled = settleState(nextState, Date.now() + timeOffsetMs);
+                setState(settled);
+                storage.save(settled);
+              }}
+              onOpenTradeBoxBrowse={(itemId) => setTradeBoxBrowseItemId(itemId ?? null)}
+              onToast={showToast}
               onToggleLock={(uid) => commitState(toggleRunewordLock(state, uid))}
               onQuickCraft={handleQuickCraft}
             />
@@ -972,6 +1011,7 @@ export const App: React.FC = () => {
           onCraftCompleteSet={handleCraftCompleteSet}
           onUpgradeRune={handleUpgradeRune}
           onCraftRuneword={handleCraftRuneword}
+          onOpenTradeBoxBrowse={(itemId) => setTradeBoxBrowseItemId(itemId ?? null)}
         />
       )}
 
@@ -1286,6 +1326,36 @@ export const App: React.FC = () => {
               commitState({ ...state, tutorialSeen: true });
             }
           }}
+        />
+      )}
+
+      {/* VERSION ANNOUNCEMENT & HISTORY MODAL */}
+      {announcementOpen && (
+        <AnnouncementModal
+          onClose={() => setAnnouncementOpen(false)}
+          onOpenTimedMerchant={() => setMerchantModalMode('timed')}
+          onOpenTradeBox={() => {
+            setWarehouseSubTab('set_items');
+            setWarehouseMountKey((k) => k + 1);
+            setActiveTab('warehouse');
+          }}
+        />
+      )}
+
+      {/* GLOBAL TRADE BOX BROWSER MODAL */}
+      {tradeBoxBrowseItemId !== undefined && (
+        <TradeBoxBrowseModal
+          state={state}
+          currentUsername={session.username}
+          nowMs={effectiveNow}
+          initialSearchItemId={tradeBoxBrowseItemId}
+          onClose={() => setTradeBoxBrowseItemId(undefined)}
+          onStateSync={(nextState) => {
+            const settled = settleState(nextState, Date.now() + timeOffsetMs);
+            setState(settled);
+            storage.save(settled);
+          }}
+          onToast={showToast}
         />
       )}
 
