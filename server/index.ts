@@ -520,7 +520,7 @@ app.get('/api/players', (_req, res) => {
   res.json({ players });
 });
 
-// Read-only view of another player's album
+// Read-only view of another player's full profile (furnace, logs, tradeBox, album)
 app.get('/api/players/:username/album', (req, res) => {
   const key = String(req.params.username || '').trim().toLowerCase();
   const db = loadDb();
@@ -529,15 +529,22 @@ app.get('/api/players/:username/album', (req, res) => {
     res.status(404).json({ error: '玩家不存在' });
     return;
   }
-  const lv = getLevelInfo(user.state.xp);
+  const now = Date.now();
+  const settled = settleState(user.state, now);
+  const lv = getLevelInfo(settled.xp);
   res.json({
     username: user.username,
     level: lv.level,
     title: lv.title,
     frame: lv.frame,
-    honor: user.state.honor,
-    setAlbum: user.state.setAlbum,
-    runewordAlbum: user.state.runewordAlbum,
+    honor: settled.honor,
+    totalSlots: lv.totalSlots,
+    furnaceSlots: settled.furnaceSlots ?? [],
+    logs: (settled.logs ?? []).slice(0, 25),
+    tradeBox: normalizeTradeBox(user.tradeBox),
+    setAlbum: settled.setAlbum,
+    runewordAlbum: settled.runewordAlbum,
+    serverTime: now,
   });
 });
 

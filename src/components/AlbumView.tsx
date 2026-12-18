@@ -33,7 +33,6 @@ interface Props {
   onSetDisplayRuneword: (runewordId: string, albumUid: string) => void;
   onSwapRuneword: (runewordId: string, albumUid: string, warehouseUid: string) => void;
   onOpenSetTree: (setId: string) => void;
-  onOpenVisitModal: () => void;
 }
 
 export const AlbumView: React.FC<Props> = ({
@@ -44,7 +43,6 @@ export const AlbumView: React.FC<Props> = ({
   onSetDisplayRuneword,
   onSwapRuneword,
   onOpenSetTree,
-  onOpenVisitModal,
 }) => {
   const newSetCount = useMemo(
     () => SETS.filter((s) => !state.setAlbum[s.id] && (state.completeSets[s.id] ?? 0) > 0).length,
@@ -202,13 +200,6 @@ export const AlbumView: React.FC<Props> = ({
           >
             🏅 荣誉勋章 ({unlockedMedalCount}/{medals.length})
             {newMedalCount > 0 && <span className="tab-new-dot">新 {newMedalCount}</span>}
-          </button>
-          <button
-            className="fmodal-tab"
-            style={{ borderColor: '#d8b56c', color: '#ffe69b' }}
-            onClick={onOpenVisitModal}
-          >
-            🌐 参观他人图鉴
           </button>
         </div>
       </div>

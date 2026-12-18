@@ -747,9 +747,14 @@ export const App: React.FC = () => {
                     共 {levelInfo.totalSlots} 个统一炼卡槽（同时炼制 {levelInfo.maxConcurrent} 个，其余自动排队 · 炼完后点击取出）
                   </div>
                 </div>
-                <div className="desktop-hint">
-                  云端自动存档
-                </div>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ padding: '7px 14px', fontSize: 12.5, flex: 'none' }}
+                  onClick={() => setVisitModalOpen(true)}
+                >
+                  🌐 拜访其他玩家
+                </button>
               </div>
 
               {/* UNIFIED IDENTICAL FURNACE SLOTS (NO SEPARATE QUEUE BOX!) */}
@@ -940,7 +945,6 @@ export const App: React.FC = () => {
                 setFurnaceInitialSetId(setId);
                 setFurnaceModalOpen(true);
               }}
-              onOpenVisitModal={() => setVisitModalOpen(true)}
             />
           )}
         </main>
@@ -1314,8 +1318,21 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* VISIT OTHER PLAYERS' ALBUMS MODAL */}
-      {visitModalOpen && <VisitAlbumModal onClose={() => setVisitModalOpen(false)} />}
+      {/* VISIT OTHER PLAYERS MODAL (FURNACE, LOGS, TRADE BOX, ALBUM, MEDALS) */}
+      {visitModalOpen && (
+        <VisitAlbumModal
+          state={state}
+          currentUsername={session.username}
+          nowMs={effectiveNow}
+          onClose={() => setVisitModalOpen(false)}
+          onStateSync={(nextState) => {
+            const settled = settleState(nextState, Date.now() + timeOffsetMs);
+            setState(settled);
+            storage.save(settled);
+          }}
+          onToast={showToast}
+        />
+      )}
 
       {/* NEW PLAYER ONBOARDING GUIDE */}
       {guideOpen && (

@@ -40,17 +40,23 @@ export function hashSeed(str: string): number {
   return h >>> 0;
 }
 
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000; // Japan Standard Time (UTC+9)
+
 export function getDailyCycleKey(nowMs: number): string {
-  const d = new Date(nowMs);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
+  const jst = new Date(nowMs + JST_OFFSET_MS);
+  const y = jst.getUTCFullYear();
+  const m = String(jst.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(jst.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
 
 export function getTimedCycleInfo(nowMs: number): { key: string; nextRefreshAt: number } {
-  const d = new Date(nowMs);
-  const h = d.getHours();
+  const jst = new Date(nowMs + JST_OFFSET_MS);
+  const y = jst.getUTCFullYear();
+  const mo = jst.getUTCMonth();
+  const date = jst.getUTCDate();
+  const h = jst.getUTCHours();
+
   let slotHour = 20;
   let dayOffset = 0;
   let nextHour = 8;
@@ -79,10 +85,10 @@ export function getTimedCycleInfo(nowMs: number): { key: string; nextRefreshAt: 
     nextDayOffset = 1;
   }
 
-  const slotDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + dayOffset, slotHour, 0, 0, 0);
-  const nextDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + nextDayOffset, nextHour, 0, 0, 0);
-  const key = `${getDailyCycleKey(slotDate.getTime())}_${String(slotHour).padStart(2, '0')}`;
-  return { key, nextRefreshAt: nextDate.getTime() };
+  const slotUtcMs = Date.UTC(y, mo, date + dayOffset, slotHour, 0, 0, 0) - JST_OFFSET_MS;
+  const nextUtcMs = Date.UTC(y, mo, date + nextDayOffset, nextHour, 0, 0, 0) - JST_OFFSET_MS;
+  const key = `${getDailyCycleKey(slotUtcMs)}_${String(slotHour).padStart(2, '0')}`;
+  return { key, nextRefreshAt: nextUtcMs };
 }
 
 export function getCycleMerchants(saveSeed: number, nowMs: number) {

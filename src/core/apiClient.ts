@@ -1,6 +1,13 @@
 import type { MerchantBracket, MerchantOrder } from './merchantEngine';
 import type { TradeBoxLog, TradeBoxSlot } from './tradeBox';
-import type { GameState, MerchantDef, RunewordAlbumRecord, SetAlbumRecord } from './types';
+import type {
+  FurnaceTask,
+  GameState,
+  LogEntry,
+  MerchantDef,
+  RunewordAlbumRecord,
+  SetAlbumRecord,
+} from './types';
 
 const TOKEN_KEY = 'horadric_auth_token';
 const USER_KEY = 'horadric_auth_username';
@@ -44,8 +51,13 @@ export interface PublicPlayerAlbum {
   title: string;
   frame: 'normal' | 'nightmare' | 'hell' | 'legend';
   honor: number;
+  totalSlots?: number;
+  furnaceSlots?: (FurnaceTask | null)[];
+  logs?: LogEntry[];
+  tradeBox?: (TradeBoxSlot | null)[];
   setAlbum: Record<string, SetAlbumRecord>;
   runewordAlbum: Record<string, RunewordAlbumRecord>;
+  serverTime?: number;
 }
 
 export function getSavedSession(): AuthSession | null {
